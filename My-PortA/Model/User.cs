@@ -24,4 +24,11 @@ public class User
         Role = role;
         PasswordHash = passwordHash;
     }
+    
+    // Modtager en færdig hash og gemmer den på brugerobjektet.
+   // Selve adgangskoden gemmes ikke her.
+    public void SetPasswordHash(string passwordHash)
+    {
+        PasswordHash = passwordHash;
+    }
 }
