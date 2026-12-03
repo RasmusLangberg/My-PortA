@@ -16,4 +16,13 @@ public partial class UserAdministrationPage : Page
         ((MainWindow)System.Windows.Application.Current.MainWindow)
             .VisHovedMenu();
     }
+
+    //Opretter CreateUserPage.
+    //Kaldes via Click="OpretBruger_Click" på knappen i UserAdministrationPage.xaml.
+  
+    private void OpretBruger_Click(
+        object sender, System.Windows.RoutedEventArgs e)
+    {
+        NavigationService.Navigate(new CreateUserPage());
+    }
 }

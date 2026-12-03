@@ -56,7 +56,7 @@
                     Margin="0,25,0,20">
 
             <Button Content="Opret bruger"
-                    Command="{Binding CreateCommand}"
+                    Click="OpretBruger_Click"
                     Width="150" Height="35" Margin="5"/>
 
             <Button Content="Rediger bruger"
