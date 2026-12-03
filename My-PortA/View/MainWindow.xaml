@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:My_PortA"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    
+
     <Grid Margin="30">
 
         <!--Cop/paste for comment -->

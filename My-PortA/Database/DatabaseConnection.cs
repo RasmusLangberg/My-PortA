@@ -14,8 +14,7 @@ namespace My_PortA.Database
 
        public static async void OpenConnectionAsync() 
         {
-            string connectionString = "Server = tcp:gruppe6.database.windows.net,1433;" + "Initial Catalog=DIT_DATABASENAVN;" + "User ID=ProgramUser;" + "Password=porta123!!;" + "Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;"; 
-
+            string connectionString = "Server=tcp:gruppe6.database.windows.net,1433;" + "Initial Catalog=MyportA;" + "Encrypt=True;" + "TrustServerCertificate=False;" + "Connection Timeout=30;" + "Authentication=\"Active Directory Default\";";
             await using var connection = new SqlConnection(connectionString);
 
             await connection.OpenAsync();
@@ -23,10 +22,20 @@ namespace My_PortA.Database
         }
 
 
+        public static async void OpenConnection()
+        {
+            string connectionString = "Server=tcp:gruppe6.database.windows.net,1433;" + "Initial Catalog=MyportA;" + "Encrypt=True;" + "TrustServerCertificate=False;" + "Connection Timeout=30;" + "Authentication=\"Active Directory Default\";";
+            using var connection = new SqlConnection(connectionString);
+
+            connection.Open();
+
+        }
 
 
-       
-
+        public void Connection(string connectionString)
+        {
+            using var connection = new SqlConnection(connectionString);
+        }
 
 
 
