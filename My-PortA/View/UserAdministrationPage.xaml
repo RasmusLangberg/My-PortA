@@ -7,6 +7,8 @@
       mc:Ignorable="d"
       Title="Brugeradministration" Height="450" Width="800" Background="White"
       FontFamily="Verdana">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
    <Grid Margin="30">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -75,4 +77,5 @@
                 HorizontalAlignment="Left"
                 Click="Tilbage_Click"/>
     </Grid>
+    </ScrollViewer>
 </Page>

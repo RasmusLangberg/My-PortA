@@ -1,4 +1,8 @@
 using System.Windows.Controls;
+using My_PortA.Database;
+using My_PortA.Repository;
+using My_PortA.ViewModel;
+using System.Windows;
 
 namespace My_PortA.View;
 
