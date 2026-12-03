@@ -1,0 +1,78 @@
+<Page x:Class="My_PortA.View.UserAdministrationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:My_PortA.View"
+      mc:Ignorable="d"
+      Title="Brugeradministration" Height="450" Width="800" Background="White"
+      FontFamily="Verdana">
+   <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Brugeradministration"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   Foreground="SteelBlue"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,30"/>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Users}"
+                  SelectedItem="{Binding SelectedUser, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  HeadersVisibility="Column"
+                  RowHeight="35"
+                  ColumnHeaderHeight="35"
+                  Background="White">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Brugernavn"
+                                    Binding="{Binding Username}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Fornavn"
+                                    Binding="{Binding FirstName}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Efternavn"
+                                    Binding="{Binding LastName}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Rolle"
+                                    Binding="{Binding Role}"
+                                    Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,25,0,20">
+
+            <Button Content="Opret bruger"
+                    Click="OpretBruger_Click"
+                    Width="150" Height="35" Margin="5"/>
+
+            <Button Content="Rediger bruger"
+                    Command="{Binding UpdateCommand}"
+                    Width="150" Height="35" Margin="5"/>
+
+            <Button Content="Slet bruger"
+                    Command="{Binding DeleteCommand}"
+                    Width="150" Height="35" Margin="5"/>
+        </StackPanel>
+
+        <Button Grid.Row="3"
+                Content="Tilbage"
+                Width="120"
+                Height="35"
+                HorizontalAlignment="Left"
+                Click="Tilbage_Click"/>
+    </Grid>
+</Page>
