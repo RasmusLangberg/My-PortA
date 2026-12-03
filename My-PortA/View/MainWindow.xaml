@@ -31,15 +31,15 @@
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
 
                 <!-- First two buttons -->
-                                                                                                                                 <Button Content="Produktliste" Width="140" Height="30" FontFamily="Verdana"  Margin="10" />
-                                                                                                                                 <Button Content="Brugeradministration" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Brugeradministration_Click"/>
+                <Button Content="Produkt Oversigt" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Produktoversigt_Click"/>
+                <Button Content="Administrer Produkt" Width="140" Height="30" FontFamily="Verdana" Margin="10"/>
 
             </StackPanel>
 
             <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
 
                 <!-- Next two buttons-->
-                <Button Content="xxxx" Width="140" Height="30" FontFamily="Verdana" Margin="10" />
+                <Button Content="Brugeradministration" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Brugeradministration_Click"/>
                 <Button Content="xxxx" Width="140" Height="30" FontFamily="Verdana" Margin="10"/>
 
             </StackPanel>
