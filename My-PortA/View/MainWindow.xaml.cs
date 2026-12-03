@@ -20,5 +20,19 @@ namespace My_PortA
         {
             InitializeComponent();
         }
+        //Skjuler hovedmneu og åbner brugeradministration i Mainframe
+        private void Brugeradministration_Click(object sender, RoutedEventArgs e)
+        {
+            HomePageGrid.Visibility = Visibility.Collapsed;
+            MainFrame.Visibility = Visibility.Visible;
+            MainFrame.Navigate(new My_PortA.View.UserAdministrationPage());
+        }
+
+        // Skjuler siden i MainFrame og viser hovedmenuens knapper igen jf. Mainwindow xaml's grid med "HomePageGrid"
+        public void VisHovedMenu()
+        {
+            MainFrame.Visibility = Visibility.Collapsed;
+            HomePageGrid.Visibility = Visibility.Visible;
+        }
     }
 }
