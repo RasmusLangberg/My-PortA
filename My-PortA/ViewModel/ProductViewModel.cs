@@ -201,7 +201,7 @@ namespace My_PortA.ViewModel
                 Products.Clear();
 
                 foreach (Product product in savedProducts)
-                {
+    {
                     Products.Add(product);
                 }
             }

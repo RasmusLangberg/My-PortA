@@ -10,8 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using My_PortA.View;
-using My_PortA.ViewModel;
+
 
 namespace My_PortA
 {
@@ -25,7 +24,22 @@ namespace My_PortA
 
             productViewModel = new ProductViewModel();
         }
-
+        
+        // Skjuler siden i MainFrame og viser hovedmenuens knapper igen jf. Mainwindow xaml's grid med "HomePageGrid"
+        public void VisHovedMenu()
+        {
+            MainFrame.Visibility = Visibility.Collapsed;
+            HomePageGrid.Visibility = Visibility.Visible;
+        }
+        
+        //Skjuler hovedmneu og åbner brugeradministration i Mainframe
+        private void Brugeradministration_Click(object sender, RoutedEventArgs e)
+        {
+            HomePageGrid.Visibility = Visibility.Collapsed;
+            MainFrame.Visibility = Visibility.Visible;
+            MainFrame.Navigate(new My_PortA.View.UserAdministrationPage());
+        }
+        
         private void Produktoversigt_Click(object sender, RoutedEventArgs e)
         {
             HomePageGrid.Visibility = Visibility.Collapsed;
@@ -41,12 +55,7 @@ namespace My_PortA
 
             MainFrame.Navigate(new ProductAdministrationPage(productViewModel));
         }
-
-        public void VisHovedMenu()
-        {
-            MainFrame.Visibility = Visibility.Collapsed;
-            HomePageGrid.Visibility = Visibility.Visible;
-        }
-    }
+        
+        
 
 }
