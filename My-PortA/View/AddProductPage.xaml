@@ -37,7 +37,10 @@
             <!-- product name -->
             <TextBlock Text="Navn:" FontSize="15"/>
             <TextBox Text="{Binding Name}" Margin="5" Width="200" HorizontalAlignment="Left"/>
-
+            
+            <!-- product price -->
+            <TextBlock Text="Pris:" FontSize="15"/>
+            <TextBox Text="{Binding Price}" Margin="5" Width="200" HorizontalAlignment="Left"/>
 
             <!-- product category -->
             <TextBlock Text="Kategori:" FontSize="15"/>

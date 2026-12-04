@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:My_PortA.View"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="450" d:DesignWidth="900"
       Title="ProductPage">
     <Grid Margin="30">
 
@@ -65,37 +65,54 @@
 
                 <DataGridTextColumn Header="Produkt ID"
                         Binding="{Binding ProductID}"
-                        Width="100"/>
+                        Width="80"/>
 
                 <DataGridTextColumn Header="SKU"
                         Binding="{Binding SKU}"
-                        Width="120"/>
+                        Width="80"/>
 
                 <DataGridTextColumn Header="Navn"
                         Binding="{Binding Name}"
-                        Width="180"/>
+                        Width="80"/>
+
+                <DataGridTextColumn Header="Pris"
+                                    Binding="{Binding Price}"
+                                    Width="80"/>
 
                 <DataGridTextColumn Header="Kategori"
                         Binding="{Binding Category}"
-                        Width="140"/>
+                        Width="80"/>
 
-                <DataGridTextColumn Header="Størrelse"
-                        Binding="{Binding Size}"
-                        Width="100"/>
 
                 <DataGridTextColumn Header="Beskrivelse"
                         Binding="{Binding Description}"
                         Width="*"
                         MinWidth="180"/>
 
+                <DataGridTextColumn Header="Farve"
+                        Binding="{Binding Colour}"
+                        Width="80"/>
+
+                
+                <DataGridTextColumn Header="Materiale"
+                        Binding="{Binding Material}"
+                        Width="80"/>
+                
+                <DataGridTextColumn Header="Størrelse"
+                        Binding="{Binding Size}"
+                        Width="80"/>
+
                 <DataGridTextColumn Header="Antal"
                         Binding="{Binding Quantity}"
-                        Width="100"/>
+                        Width="80"/>
+
 
             </DataGrid.Columns>
 
         </DataGrid>
-        <Button Grid.Row="3" Content="Tilbage" Width="190" Height="35" HorizontalAlignment="Left" Margin="0,15,0,0" Click="Tilbage_Click"/>
+        
+        
+        <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Margin="10"/>
 
     </Grid>
 

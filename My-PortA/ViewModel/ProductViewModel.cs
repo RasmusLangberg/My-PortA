@@ -35,6 +35,19 @@ namespace My_PortA.ViewModel
             }
         }
 
+        private int _price;
+        public int Price
+        {
+            get { return _price; }
+            set
+            {
+                _quantity = value;
+                OnPropertyChanged(nameof(Price));
+            }
+        }
+
+
+
 
 
         private string _category;
@@ -153,7 +166,7 @@ namespace My_PortA.ViewModel
             string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
 
 
-            Product product = new Product(sku, Name, Category, Quantity, COO, Description);
+            Product product = new Product(sku, Name, Price, Category, Quantity, COO, Description);
 
             product.Colour = Colour;
             product.Material = Material;
@@ -166,6 +179,7 @@ namespace My_PortA.ViewModel
             SaveProducts();
 
             Name = "";
+            Price = 0;
             Category = "";
             Quantity = 0;
             COO = "";

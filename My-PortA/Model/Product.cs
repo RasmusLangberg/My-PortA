@@ -9,6 +9,7 @@ namespace My_PortA.Model
         public int ProductID {  get; set; }
         public string SKU { get; set; }
         public string Name { get; set; }
+        public decimal Price { get; set; }
         public string Category { get; set; }
         public int Quantity { get; set; }
         public string COO { get; set; } 
@@ -27,10 +28,11 @@ namespace My_PortA.Model
         }
 
 
-        public Product( string sku, string name, string category, int quantity, string coo, string description)  
+        public Product( string sku, string name, decimal price, string category, int quantity, string coo, string description)  
         {
             SKU = sku;
             Name = name;
+            Price = price;
             Category = category;
             Quantity = quantity;
             COO = coo;

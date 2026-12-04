@@ -26,6 +26,7 @@ namespace My_PortA.Model
                 {
                     existingProduct.SKU = editedProduct.SKU;
                     existingProduct.Name = editedProduct.Name;
+                    existingProduct.Price = editedProduct.Price;
                     existingProduct.Category = editedProduct.Category;
                     existingProduct.Quantity = editedProduct.Quantity;
                     existingProduct.COO = editedProduct.COO;
