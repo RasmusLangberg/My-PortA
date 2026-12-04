@@ -1,9 +1,8 @@
-﻿
+﻿using System.Windows;
+using My_PortA.Model;
 using My_PortA.Repository;
 using My_PortA.View;
-using System.Windows;
-
-
+using My_PortA.ViewModel;
 
 namespace My_PortA
 {
@@ -19,23 +18,30 @@ namespace My_PortA
             "Connection Timeout=30;" +
             "Authentication=\"Active Directory Default\";";
 
-        // Denne metode bliver kaldt når programmet starter.
+        // Denne metode bliver automatisk kaldt når programmet starter.
         protected override void OnStartup(StartupEventArgs e)
         {
+       
             base.OnStartup(e);
 
            
+            IUserRepository userRepository =
+                new UserRepository(ConnectionString);
 
+            Login login = new Login(userRepository);
 
-            // Opretter loginvinduet.
-            LoginView loginView = new LoginView();
+           
+            LoginViewModel loginViewModel =
+                new LoginViewModel(login);
 
-            // Angiver loginvinduet som programmets hovedvindue.
+           
+            LoginView loginView = new LoginView(loginViewModel);
+
+            // Angiver login-vinduet som programmets hovedvindue.
             MainWindow = loginView;
 
-            // Viser loginvinduet på skærmen.
+            // Viser login-vinduet.
             loginView.Show();
         }
-
     }
 }

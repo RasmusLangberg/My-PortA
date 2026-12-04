@@ -1,38 +1,55 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using My_PortA.ViewModel;
 
 namespace My_PortA.View
 {
-    /// <summary>
-    /// Interaction logic for LoginView.xaml
-    /// </summary>
     public partial class LoginView : Window
     {
-        public LoginView()
+        // Gemmer ViewModel som håndterer login-logikken
+        private readonly LoginViewModel _loginViewModel;
+
+        // Constructor modtager LoginViewModel.
+        public LoginView(LoginViewModel loginViewModel)
         {
             InitializeComponent();
+
+            // Gemmer ViewModel så vinduet kan bruge den
+            _loginViewModel = loginViewModel;
+
+            // Gør ViewModel til DataContext for vinduet
+            DataContext = _loginViewModel;
         }
-        //Metode der bliver kaldt, når brugeren trykker på Log ind
 
-        private void LogInButton_Click(object sender, RoutedEventArgs e)
+        // Metode der bliver kaldt når brugeren trykker på Log ind
+        private async void LogInButton_Click(object sender, RoutedEventArgs e)
         {
-            //Henter brugernavnet fra tekstfeltet
-            string username = UsernameTextBox.Text;
+            // Henter brugernavnet fra tekstfeltet.
+            _loginViewModel.Username = UsernameTextBox.Text;
 
-            //Henter adgangskoden fra tekstfeltet
+            // Henter adgangskoden fra PasswordBox.
             string password = PasswordBox.Password;
 
-            //Midlertidig test af Login knappen
-            MessageBox.Show($"Brugernavn: {username}");
+            // Kalder ViewModel og afventer resultatet af loginforsøget
+            await _loginViewModel.Login(password);
+
+            // Hvis der er en fejlbesked, vises den i login-vinduet.
+            if (!string.IsNullOrEmpty(_loginViewModel.ErrorMessage))
+            {
+                ErrorTextBlock.Text = _loginViewModel.ErrorMessage;
+                ErrorTextBlock.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                ErrorTextBlock.Visibility = Visibility.Collapsed;
+
+                // Åbner hovedvinduet efter succesfuldt login
+                MainWindow mainWindow = new MainWindow();
+                Application.Current.MainWindow = mainWindow;
+                mainWindow.Show();
+
+                // Lukker login-vinduet
+                Close();
+            }
         }
     }
 }
