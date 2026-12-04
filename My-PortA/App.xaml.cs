@@ -1,6 +1,9 @@
-﻿using System.Windows;
-using My_PortA.View;
+﻿
 using My_PortA.Repository;
+using My_PortA.View;
+using System.Windows;
+
+
 
 namespace My_PortA
 {
@@ -21,6 +24,9 @@ namespace My_PortA
         {
             base.OnStartup(e);
 
+           
+
+
             // Opretter loginvinduet.
             LoginView loginView = new LoginView();
 
@@ -30,5 +36,6 @@ namespace My_PortA
             // Viser loginvinduet på skærmen.
             loginView.Show();
         }
+
     }
 }
