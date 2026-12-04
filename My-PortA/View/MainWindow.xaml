@@ -32,7 +32,7 @@
 
                 <!-- First two buttons -->
                 <Button Content="Produkt Oversigt" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Produktoversigt_Click"/>
-                <Button Content="Administrer Produkt" Width="140" Height="30" FontFamily="Verdana" Margin="10"/>
+                <Button Content="Administrer Produkt" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="AdministrerProdukt_Click"/>
 
             </StackPanel>
 

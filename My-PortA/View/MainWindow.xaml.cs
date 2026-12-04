@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using My_PortA.View;
+using My_PortA.ViewModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,32 +10,43 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using My_PortA.View;
+using My_PortA.ViewModel;
 
 namespace My_PortA
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
+        private ProductViewModel productViewModel;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            productViewModel = new ProductViewModel();
         }
+
         private void Produktoversigt_Click(object sender, RoutedEventArgs e)
         {
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
-            MainFrame.Navigate(new My_PortA.View.ProductPage());
 
+            MainFrame.Navigate(new ProductPage(productViewModel));
         }
+
+        private void AdministrerProdukt_Click(object sender, RoutedEventArgs e)
+        {
+            HomePageGrid.Visibility = Visibility.Collapsed;
+            MainFrame.Visibility = Visibility.Visible;
+
+            MainFrame.Navigate(new ProductAdministrationPage(productViewModel));
+        }
+
         public void VisHovedMenu()
         {
             MainFrame.Visibility = Visibility.Collapsed;
             HomePageGrid.Visibility = Visibility.Visible;
-
         }
-
-       
     }
+
 }

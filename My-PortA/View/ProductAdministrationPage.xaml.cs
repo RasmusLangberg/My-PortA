@@ -1,4 +1,5 @@
-﻿using System;
+﻿using My_PortA.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -18,9 +19,29 @@ namespace My_PortA.View
     /// </summary>
     public partial class ProductAdministrationPage : Page
     {
-        public ProductAdministrationPage()
+        private ProductViewModel viewModel;
+
+        public ProductAdministrationPage(ProductViewModel viewModel)
         {
             InitializeComponent();
+            this.viewModel = viewModel;
+            DataContext = viewModel;
+        }
+
+        private void TilfoejProdukt_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AddProductPage(viewModel));
+        }
+
+        private void Tilbage_Click(object sender, RoutedEventArgs e)
+        {
+            ((MainWindow)Application.Current.MainWindow).VisHovedMenu();
+        }
+
+        private void AddProduct_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
+

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using My_PortA.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -18,13 +19,13 @@ namespace My_PortA.View
     /// </summary>
     public partial class ProductPage : Page
     {
-  
-
-        public ProductPage()
+        public ProductPage(ProductViewModel viewModel)
         {
-
             InitializeComponent();
+
+            DataContext = viewModel;
         }
+
         private void Tilbage_Click(object sender, RoutedEventArgs e)
         {
             ((MainWindow)Application.Current.MainWindow).VisHovedMenu();
@@ -39,5 +40,6 @@ namespace My_PortA.View
         {
 
         }
+
     }
 }

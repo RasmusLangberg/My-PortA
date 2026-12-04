@@ -16,7 +16,7 @@
         <TextBlock Text="Produktadministration"
                    FontSize="28"
                    FontWeight="Bold"
-                   Foreground="#477FA8"
+                   Foreground="SteelBlue"
                    Margin="0,0,0,25"/>
 
         <!-- Handlingsknapper -->
@@ -27,7 +27,8 @@
             <Button Content="Tilføj produkt"
                     Width="190"
                     Height="35"
-                    Margin="0,0,0,10"/>
+                    Margin="0,0,0,10"
+                    Click="TilfoejProdukt_Click"/>
 
             <Button Content="Rediger produkt"
                     Width="190"
@@ -41,12 +42,8 @@
         </StackPanel>
 
         <!-- Tilbage-knap -->
-        <Button Grid.Row="2"
-                Content="Tilbage"
-                Width="190"
-                Height="35"
-                HorizontalAlignment="Left"
-                Margin="0,15,0,0"/>
+        <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Margin="10"/>
+
 
     </Grid>
 

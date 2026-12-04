@@ -1,0 +1,95 @@
+﻿<Page x:Class="My_PortA.View.AddProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:My_PortA.View"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="800"
+      Title="AddProductPage">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Foreground="SteelBlue" Grid.ColumnSpan="2"  Text="Tilføj produkt" FontSize="40" FontWeight="Heavy" FontFamily="Verdana" HorizontalAlignment="Center" Margin="20"/>
+
+
+        <!-- All information that is required -->
+        <StackPanel Grid.Row="1" Grid.Column="0">
+            
+
+            <TextBlock Text="vigtig information:" FontSize="20" FontWeight="Bold"/>
+        
+
+            <!-- product name -->
+            <TextBlock Text="Navn:" FontSize="15"/>
+            <TextBox Text="{Binding Name}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+
+            <!-- product category -->
+            <TextBlock Text="Kategori:" FontSize="15"/>
+            <ComboBox Name="Kategori" Width="200" HorizontalAlignment="Left" SelectedIndex="-1" Margin="5" SelectedValue="{Binding Category}" SelectedValuePath="Content">
+            
+                <ComboBoxItem Content="Tøj"/>
+                <ComboBoxItem Content="Fiskegrej"/>
+                <ComboBoxItem Content="Skotøj"/>
+                <ComboBoxItem Content="Andet"/>
+                
+            </ComboBox>
+
+            <!-- product amount -->
+            <TextBlock Text="Antal:" FontSize="15"/>
+            <TextBox Text="{Binding Quantity}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+            <!-- product COO -->
+            <TextBlock Text="Oprindelsesland:" FontSize="15"/>
+            <TextBox Text="{Binding COO}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+            <!-- product description -->
+            <TextBlock Text="Beskrivelse:" FontSize="15"/>
+            <TextBox Text="{Binding Description}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+        </StackPanel>
+
+
+        <StackPanel Grid.Row="1" Grid.Column="1">
+
+            <TextBlock Text="Valgfri information:" FontSize="20" FontWeight="Bold"/>
+
+            <!-- product name -->
+            <TextBlock Text="Farve:" FontSize="15"/>
+            <TextBox Text="{Binding Colour}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+            <!-- product name -->
+            <TextBlock Text="Materiale:" FontSize="15"/>
+            <TextBox Text="{Binding Material}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+            <!-- product name -->
+            <TextBlock Text="Størrelse:" FontSize="15"/>
+            <TextBox Text="{Binding Size}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+
+            <Button Content="Tilføj produkt" Command="{Binding AddProductCommand}" Width="125" Margin="20"/>
+
+        </StackPanel>
+
+
+        <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click"/>
+
+    </Grid>
+
+
+    </ScrollViewer>
+</Page>
