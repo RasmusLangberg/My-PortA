@@ -21,20 +21,17 @@ namespace My_PortA.Database
 
             await using var connection = new SqlConnection(connectionString);
 
-            await Connection.OpenAsync();
+            await connection.OpenAsync();
 
         }
         
 
 
-            connection.Open();
+            
 
        
 
-        public void Connection(string connectionString)
-        {
-            using var connection = new SqlConnection(connectionString);
-        }
+       
 
 
 
