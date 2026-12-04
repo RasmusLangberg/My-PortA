@@ -1,43 +1,25 @@
-﻿using Azure.Identity;
-using Azure.Identity;
-using Microsoft.Data.SqlClient;
-using My_PortA.Database;
-using System;
-using System.Collections.Generic;
-using System.Net;
-using System.Text;
-using System.Windows;
+﻿using Microsoft.Data.SqlClient;
+using System.Threading.Tasks;
 
 namespace My_PortA.Database
 {
     public class DatabaseConnection
     {
-
-        public static SqlConnection Connection {  get; set; }
+        public static SqlConnection Connection { get; set; } = null!;
 
         public static async Task OpenConnectionAsync()
         {
-            string connectionString = "Server = tcp:gruppe6.database.windows.net,1433;" + "Initial Catalog=DIT_DATABASENAVN;" + "User ID=ProgramUser;" + "Password=porta123!!;" + "Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;"; 
+            string connectionString =
+                "Server=tcp:gruppe6.database.windows.net,1433;" +
+                "Initial Catalog=MyportA;" +
+                "Encrypt=True;" +
+                "TrustServerCertificate=False;" +
+                "Connection Timeout=30;" +
+                "Authentication=\"Active Directory Default\";";
 
-            await using var connection = new SqlConnection(connectionString);
+            Connection = new SqlConnection(connectionString);
 
-            await connection.OpenAsync();
-
+            await Connection.OpenAsync();
         }
-        
-
-
-            
-
-       
-
-       
-
-
-
-
-
-
-
-    }                          
+    }
 }
