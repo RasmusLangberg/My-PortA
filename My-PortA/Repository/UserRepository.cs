@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using My_PortA.Database;
 using System.Data;
 using My_PortA.Model;
 
@@ -13,59 +14,55 @@ public class UserRepository : IUserRepository
         _connectionString = connectionString;
     }
 
-    // Modtager et User-objekt og gemmer dets oplysninger i databasen.
+    
+ 
     public async Task CreateUser(User user)
     {
-        using var connection = new SqlConnection(_connectionString);
-        await connection.OpenAsync();
+        // Åbner forbindelsen gennem den fælles DatabaseConnection-klasse.
+        await DatabaseConnection.OpenConnectionAsync();
 
-        string sql = """
-            INSERT INTO dbo.[User]
-                (Username, FirstName, LastName, Role, PasswordHash)
-            OUTPUT INSERTED.UserId
-            VALUES
-                (@Username, @FirstName, @LastName, @Role, @PasswordHash);
-            """;
+        // Angiver procedurens navn og forbindelsen, den skal bruge.
+        // using sørger for, at command bliver ryddet op, når metoden slutter.
+        using var command = new SqlCommand(
+            "UspCreateUser", DatabaseConnection.Connection);
 
-        using var command = new SqlCommand(sql, connection);
+        // Fortæller, at navnet henviser til en stored procedure.
+        command.CommandType = System.Data.CommandType.StoredProcedure;
 
-        command.Parameters.Add("@Username", SqlDbType.NVarChar, 100)
-            .Value = user.Username;
+        // Sender brugerens oplysninger til procedurens parametre.
+        command.Parameters.AddWithValue("@Username", user.Username);
+        command.Parameters.AddWithValue("@FirstName", user.FirstName);
+        command.Parameters.AddWithValue("@LastName", user.LastName);
+        command.Parameters.AddWithValue("@Role", (int)user.Role);
+        command.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
 
-        command.Parameters.Add("@FirstName", SqlDbType.NVarChar, 100)
-            .Value = user.FirstName;
-
-        command.Parameters.Add("@LastName", SqlDbType.NVarChar, 100)
-            .Value = user.LastName;
-
-        command.Parameters.Add("@Role", SqlDbType.Int)
-            .Value = (int)user.Role;
-
-        command.Parameters.Add("@PasswordHash", SqlDbType.NVarChar, 500)
-            .Value = user.PasswordHash;
-
+        // Kører proceduren og gemmer det nye ID på brugerobjektet.
         user.UserId = (int)(await command.ExecuteScalarAsync())!;
     }
-
-    // Henter alle brugere fra databasen med SELECT.
+    
+    
+    
+ 
     public async Task<List<User>> ReadAll()
     {
+        // Opretter en tom liste, som de hentede brugere skal lægges i.
         List<User> users = new List<User>();
+        
+        await DatabaseConnection.OpenConnectionAsync();
+        
+        using var command = new SqlCommand(
+            "UspReadAllUsers", DatabaseConnection.Connection);
+        
+        command.CommandType = System.Data.CommandType.StoredProcedure;
 
-        using var connection = new SqlConnection(_connectionString);
-        await connection.OpenAsync();
-
-        string sql = """
-            SELECT UserId, Username, FirstName, LastName, Role, PasswordHash
-            FROM dbo.[User]
-            ORDER BY Username;
-            """;
-
-        using var command = new SqlCommand(sql, connection);
+        // Kører proceduren og modtager en reader, der kan læse resultatets rækker.
         using var reader = await command.ExecuteReaderAsync();
 
+        //Løkken stopper, når der ikke er flere.
         while (await reader.ReadAsync())
         {
+            // Opretter et User-objekt med oplysningerne fra den aktuelle række.
+           
             User user = new User(
                 reader.GetString(1),
                 reader.GetString(2),
@@ -73,101 +70,95 @@ public class UserRepository : IUserRepository
                 (UserRole)reader.GetInt32(4),
                 reader.GetString(5));
 
+            // Sætter objektets UserId til det ID, der står i databasen.
             user.UserId = reader.GetInt32(0);
-
+            
             users.Add(user);
         }
-
+        
         return users;
     }
 
-    // Finder en bruger ud fra brugernavnet via where
-    public async Task<User?> GetByUsername(string username)
-    {
-        using var connection = new SqlConnection(_connectionString);
-        await connection.OpenAsync();
+    
+    
+    
+    
+    
+   public async Task<User?> GetByUsername(string username)
+   {
+       await DatabaseConnection.OpenConnectionAsync();
+       
+       using var command = new SqlCommand(
+           "UspGetByUsername", DatabaseConnection.Connection);
+   
+       command.CommandType = System.Data.CommandType.StoredProcedure;
+   
+       // Sender brugernavnet til procedurens @Username-parameter.
+       command.Parameters.AddWithValue("@Username", username);
+    
+       using var reader = await command.ExecuteReaderAsync();
+       
+       if (await reader.ReadAsync())
+       {
+           User user = new User(
+               reader.GetString(1),
+               reader.GetString(2),
+               reader.GetString(3),
+               (UserRole)reader.GetInt32(4),
+               reader.GetString(5));
+           
+           user.UserId = reader.GetInt32(0);
+   
+           return user;
+       }
+  
+       return null;
+   }
+   
+   
+   
+   
+  
+   public async Task UpdateUser(User user)
+   {
+     
+       await DatabaseConnection.OpenConnectionAsync();
+     
+       using var command = new SqlCommand(
+           "UspUpdateUser", DatabaseConnection.Connection);
 
-        string sql = """
-            SELECT UserId, Username, FirstName, LastName, Role, PasswordHash
-            FROM dbo.[User]
-            WHERE Username = @Username;
-            """;
+       command.CommandType = System.Data.CommandType.StoredProcedure;
 
-        using var command = new SqlCommand(sql, connection);
+   
+       command.Parameters.AddWithValue("@UserId", user.UserId);
+       command.Parameters.AddWithValue("@Username", user.Username);
+       command.Parameters.AddWithValue("@FirstName", user.FirstName);
+       command.Parameters.AddWithValue("@LastName", user.LastName);
 
-        command.Parameters.Add("@Username", SqlDbType.NVarChar, 100)
-            .Value = username;
+       // Omdanner rollen fra UserRole til det heltal, databasen bruger.
+       command.Parameters.AddWithValue("@Role", (int)user.Role);
 
-        using var reader = await command.ExecuteReaderAsync();
+       // Kører proceduren, som opdaterer brugeren med det angivne UserId.
+       await command.ExecuteNonQueryAsync();
+   }
+   
+    
 
-        if (await reader.ReadAsync())
-        {
-            User user = new User(
-                reader.GetString(1),
-                reader.GetString(2),
-                reader.GetString(3),
-                (UserRole)reader.GetInt32(4),
-                reader.GetString(5));
+   
+ 
+   public async Task DeleteUser(int userId)
+   {
+    
+       await DatabaseConnection.OpenConnectionAsync();
+       
+       using var command = new SqlCommand(
+           "UspDeleteUser", DatabaseConnection.Connection);
+       
+       command.CommandType = System.Data.CommandType.StoredProcedure;
 
-            user.UserId = reader.GetInt32(0);
+       // Sender ID'et til procedurens @UserId-parameter.
+       command.Parameters.AddWithValue("@UserId", userId);
 
-            return user;
-        }
-
-        return null;
-    }
-
-    // Opdaterer brugerens oplysninger i databasen.
-    public async Task UpdateUser(User user)
-    {
-        using var connection = new SqlConnection(_connectionString);
-        await connection.OpenAsync();
-
-        string sql = """
-            UPDATE dbo.[User]
-            SET Username = @Username,
-                FirstName = @FirstName,
-                LastName = @LastName,
-                Role = @Role
-            WHERE UserId = @UserId;
-            """;
-
-        using var command = new SqlCommand(sql, connection);
-
-        command.Parameters.Add("@Username", SqlDbType.NVarChar, 100)
-            .Value = user.Username;
-
-        command.Parameters.Add("@FirstName", SqlDbType.NVarChar, 100)
-            .Value = user.FirstName;
-
-        command.Parameters.Add("@LastName", SqlDbType.NVarChar, 100)
-            .Value = user.LastName;
-
-        command.Parameters.Add("@Role", SqlDbType.Int)
-            .Value = (int)user.Role;
-
-        command.Parameters.Add("@UserId", SqlDbType.Int)
-            .Value = user.UserId;
-
-        await command.ExecuteNonQueryAsync();
-    }
-
-    // Sletter brugeren i databasen med det modtagne UserId.
-    public async Task DeleteUser(int userId)
-    {
-        using var connection = new SqlConnection(_connectionString);
-        await connection.OpenAsync();
-
-        string sql = """
-            DELETE FROM dbo.[User]
-            WHERE UserId = @UserId;
-            """;
-
-        using var command = new SqlCommand(sql, connection);
-
-        command.Parameters.Add("@UserId", SqlDbType.Int)
-            .Value = userId;
-
-        await command.ExecuteNonQueryAsync();
-    }
+       await command.ExecuteNonQueryAsync();
+   }
 }
