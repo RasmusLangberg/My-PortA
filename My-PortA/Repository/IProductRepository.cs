@@ -7,9 +7,9 @@ namespace My_PortA.Repository
 {
     public interface IProductRepository
     {
-        Task CreateProduct(string name, string size, string description, string material, string COO);
+        Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, int Quantitiy, string COO);
 
-        Task UpdateProduct(string Id, string name, string size, string description, string material, string COO);
+        Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, int Quantitiy, string COO);
 
         Task ReadAll();
 
