@@ -48,6 +48,7 @@
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center">
                 <Button Content="Opret bruger"
+                        Click="OpretBruger_Click"
                         Width="150" Height="35" Margin="5"/>
                 <Button Content="Annuller"
                         Click="Annuller_Click"
