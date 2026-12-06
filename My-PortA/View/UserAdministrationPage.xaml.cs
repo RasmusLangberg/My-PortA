@@ -23,10 +23,14 @@ public partial class UserAdministrationPage : Page
 
     //Opretter CreateUserPage.
     //Kaldes via Click="OpretBruger_Click" på knappen i UserAdministrationPage.xaml.
-  
+    // Åbner formularen og giver den samme ViewModel som brugerlisten.
     private void OpretBruger_Click(
         object sender, System.Windows.RoutedEventArgs e)
     {
-        NavigationService.Navigate(new CreateUserPage());
+        CreateUserPage createUserPage = new CreateUserPage();
+
+        createUserPage.DataContext = DataContext;
+
+        NavigationService.Navigate(createUserPage);
     }
 }
