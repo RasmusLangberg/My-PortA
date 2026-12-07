@@ -43,7 +43,7 @@ namespace My_PortA.View
                 ErrorTextBlock.Visibility = Visibility.Collapsed;
 
                 // Åbner hovedvinduet efter succesfuldt login
-                MainWindow mainWindow = new MainWindow();
+                MainWindow mainWindow = new MainWindow(_loginViewModel.LoginInstance);
                 Application.Current.MainWindow = mainWindow;
                 mainWindow.Show();
 

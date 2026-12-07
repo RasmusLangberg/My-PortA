@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using My_PortA.ViewModel;
 using My_PortA.View;
+using My_PortA.Model;
 
 
 namespace My_PortA
@@ -18,14 +19,18 @@ namespace My_PortA
     {
         private ProductViewModel productViewModel;
 
-        public MainWindow()
+        private readonly Login _login;
+
+        public MainWindow(Login login)
         {
             InitializeComponent();
+
+            _login = login;
 
             productViewModel = new ProductViewModel();
         }
 
-        // Skjuler siden i MainFrame og viser hovedmenuens knapper igen jf. Mainwindow xaml's grid med "HomePageGrid"
+        // Skjuler Mainframe og viser hovedmenuens knapper igen
         public void VisHovedMenu()
         {
             MainFrame.Visibility = Visibility.Collapsed;
@@ -35,6 +40,11 @@ namespace My_PortA
         //Skjuler hovedmneu og åbner brugeradministration i Mainframe
         private void Brugeradministration_Click(object sender, RoutedEventArgs e)
         {
+            if (!_login.IsCurrentUserAdmin())
+            {
+                MessageBox.Show("Du har ikke adgang til brugeradministration.");
+                return;
+            }
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
             MainFrame.Navigate(new My_PortA.View.UserAdministrationPage());

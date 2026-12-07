@@ -4,13 +4,15 @@ using System.Windows.Input;
 
 namespace My_PortA.ViewModel
 {
-    // ViewModel håndterer kommunikationen mellem LoginView og Login klassen.
+    
     public class LoginViewModel : INotifyPropertyChanged
     {
         // Login klassen står for at kontrollere brugerens login.
         private readonly Login _login;
 
-        // Gemmer det brugernavn, som brugeren indtaster.
+        public Login LoginInstance => _login;
+
+        // Gemmer det indtastede brugeren
         private string _username = "";
 
         public string Username
@@ -23,7 +25,7 @@ namespace My_PortA.ViewModel
             }
         }
 
-        // Indeholder en fejlbesked, hvis login mislykkes.
+        // fejlbesked hvis login mislykkedes
         private string _errorMessage = "";
 
         public string ErrorMessage
@@ -36,11 +38,11 @@ namespace My_PortA.ViewModel
             }
         }
 
-        // Kommandoen bruges til at starte login fra brugergrænsefladen.
+        // kommando for at starte login fra UI
         public ICommand LoginCommand { get; }
 
-        // Event bruges til at opdatere brugergrænsefladen,
-        // når en property ændres.
+        // 
+        // 
         public event PropertyChangedEventHandler? PropertyChanged;
 
         // Constructor modtager Login klassen.
@@ -49,7 +51,7 @@ namespace My_PortA.ViewModel
             _login = login;
         }
 
-        // Metode der håndterer selve loginforsøget.
+        // 
         public async Task Login(string password)
         {
             // Nulstiller tidligere fejlbeskeder.
