@@ -31,7 +31,7 @@ namespace My_PortA.Model
             string saltString = Convert.ToBase64String(salt);
             string hashString = Convert.ToBase64String(hash);
 
-            // Gemmer algoritme, iterationer, salt og hash samlet i én tekststreng.
+            // Gemmer algoritme, iterationer, salt og hash samlet i en tekststreng.
             return $"PBKDF2${Iterations}${saltString}${hashString}";
         }
 
@@ -41,7 +41,7 @@ namespace My_PortA.Model
             // Opdeler den gemte streng i dens forskellige dele.
             string[] parts = storedHash.Split('$');
 
-            // Kontrollerer, at hash-formatet er korrekt.
+            // Kontrollerer, at hash formatet er korrekt.
             if (parts.Length != 4 || parts[0] != "PBKDF2")
             {
                 return false;
