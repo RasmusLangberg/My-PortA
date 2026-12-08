@@ -55,21 +55,20 @@ public partial class CreateUserPage : Page
             return;
         }
           // Kontrollerer, at de to indtastede adgangskoder er ens.
-        if (PasswordInput.Password != RepeatPasswordInput.Password)
-        {
-            MessageBox.Show("Adgangskoderne er ikke ens.");
-            return;
-        }
+          if (PasswordTextBox.Text != RepeatPasswordTextBox.Text)
+          {
+              MessageBox.Show("Adgangskoderne er ikke ens.");
+              return;
+          }
         try
         {
-            // Sender felternes indhold til ViewModel.
-            // ViewModel laver hashen og sender brugeren videre til repository.
+            // ViewModel sender brugerens oplysninger til repository, som gemmer dem i databasen.
             await userViewModel.CreateUser(
                 UsernameTextBox.Text,
                 FirstNameTextBox.Text,
                 LastNameTextBox.Text,
                 role,
-                PasswordInput.Password);
+                PasswordTextBox.Text);
 
             MessageBox.Show("Brugeren er oprettet.");
 
