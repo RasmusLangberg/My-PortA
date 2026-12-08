@@ -54,7 +54,12 @@ public partial class CreateUserPage : Page
             MessageBox.Show("Vælg en rolle.");
             return;
         }
-
+          // Kontrollerer, at de to indtastede adgangskoder er ens.
+        if (PasswordInput.Password != RepeatPasswordInput.Password)
+        {
+            MessageBox.Show("Adgangskoderne er ikke ens.");
+            return;
+        }
         try
         {
             // Sender felternes indhold til ViewModel.
