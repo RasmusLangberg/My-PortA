@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+
+namespace My_PortA.Services
+{
+    class Messages : IMessage
+    {
+        public void ShowError(string message)
+        {
+            MessageBox.Show(message,"Fejl:",MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+     
+    }
+}
