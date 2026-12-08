@@ -34,7 +34,7 @@
                   HeadersVisibility="Column"
                   RowHeight="35"
                   ColumnHeaderHeight="35"
-                  Background="White">
+                  Background="White" SelectionChanged="DataGrid_SelectionChanged">
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Brugernavn"

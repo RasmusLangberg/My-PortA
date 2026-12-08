@@ -16,6 +16,7 @@
         <Frame x:Name="MainFrame" Visibility="Collapsed" NavigationUIVisibility="Hidden" />
 
         <Grid x:Name="HomePageGrid">
+
             <Grid.RowDefinitions>
 
                 <RowDefinition Height="Auto"/>
@@ -23,6 +24,17 @@
                 <RowDefinition Height="Auto"/>
 
             </Grid.RowDefinitions>
+            <!-- logged in user-->
+            
+            <TextBlock
+             Grid.Row="0"
+             Text="{Binding CurrentUserInfo}"
+             HorizontalAlignment="Left"
+             VerticalAlignment="Top"
+             FontFamily="Verdana"
+             FontSize="13"
+             Foreground="Black"
+             Margin="-15,-30,0,0"/>
 
 
             <!-- Heading -->

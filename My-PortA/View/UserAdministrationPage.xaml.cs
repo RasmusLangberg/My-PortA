@@ -33,4 +33,9 @@ public partial class UserAdministrationPage : Page
 
         NavigationService.Navigate(createUserPage);
     }
+
+    private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+
+    }
 }

@@ -41,9 +41,12 @@ namespace My_PortA.Model
 
             // Login er godkendt. Brugerens rolle gemmes.
             CurrentUserRole = user.Role;
+            CurrentUsername = user.Username;
 
             return true;
         }
+        
+        public string? CurrentUsername { get; private set; }
 
         // Kontrollerer, om den aktuelle bruger har Admin rollen.
         public bool IsCurrentUserAdmin()
@@ -55,6 +58,7 @@ namespace My_PortA.Model
         public void Logout()
         {
             CurrentUserRole = null;
+            CurrentUsername = null;
         }
     }
 }
