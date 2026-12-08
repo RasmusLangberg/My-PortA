@@ -1,5 +1,5 @@
 ﻿using My_PortA.Model;
-using Projekt_Reolmarked.ViewModel;
+
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,7 +13,7 @@ using System.Text.Json;
 
 namespace My_PortA.ViewModel
 {
-    public class ProductViewModel : INotifyBase
+    public class ProductViewModel : NotifyPropertyChanged
     {
         private ProductOverview productOverview;
 

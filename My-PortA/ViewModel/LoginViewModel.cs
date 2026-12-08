@@ -5,7 +5,7 @@ using System.Windows.Input;
 namespace My_PortA.ViewModel
 {
     
-    public class LoginViewModel : INotifyPropertyChanged
+    public class LoginViewModel : NotifyPropertyChanged
     {
         // Login klassen står for at kontrollere brugerens login.
         private readonly Login _login;

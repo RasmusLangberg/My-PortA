@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace My_PortA.ViewModel;
 
-public class UserViewModel : INotifyPropertyChanged
+public class UserViewModel : NotifyPropertyChanged
 {
     // Bruges til at lave adgangskodens hash, før brugeren gemmes.
     private readonly PasswordHasher<User> _passwordHasher = 
