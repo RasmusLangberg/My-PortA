@@ -10,7 +10,7 @@ namespace My_PortA.Repository
 {
     public class ProductRepository : IProductRepository
     {
-        public async Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO)
+        public async Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, int id)
         {
             DatabaseConnection.OpenConnectionAsync();
 
@@ -19,13 +19,13 @@ namespace My_PortA.Repository
             command.CommandType = System.Data.CommandType.StoredProcedure; // her defineres at det er en stored procedure den kan finde med det navn
 
             command.Parameters.AddWithValue("SKU", SKU);
+            command.Parameters.AddWithValue("id", id);
             command.Parameters.AddWithValue("Name", Name);
             command.Parameters.AddWithValue("Price", Price);
             command.Parameters.AddWithValue("Catagory", Catagory); // vi bruger parameter i steder for at skrive det direkte i "new sqlcommand()" for at ungå sql injecktion 
             command.Parameters.AddWithValue("Size", Size);
             command.Parameters.AddWithValue("Description", Description);
             command.Parameters.AddWithValue("Material", Material);
-            command.Parameters.AddWithValue("Quantitiy", Quantitiy);
             command.Parameters.AddWithValue("COO", COO);
 
             await command.ExecuteNonQueryAsync(); // her fortæller vi sql execute uden af retunere noget (void)
@@ -58,7 +58,7 @@ namespace My_PortA.Repository
 
         }
 
-        public async Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, int Quantitiy, string COO)
+        public async Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO)
         {
             DatabaseConnection.OpenConnectionAsync();
 
@@ -73,7 +73,7 @@ namespace My_PortA.Repository
             command.Parameters.AddWithValue("Size", Size);
             command.Parameters.AddWithValue("Description", Description);
             command.Parameters.AddWithValue("Material", Material);
-            command.Parameters.AddWithValue("Quantitiy", Quantitiy);
+           
             command.Parameters.AddWithValue("COO", COO);
             command.Parameters.AddWithValue("Id", Id);
 

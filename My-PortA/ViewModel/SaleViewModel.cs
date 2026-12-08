@@ -110,12 +110,10 @@ namespace My_PortA.ViewModel
 
         public void PurchaseProducts()
         {
-            if (ProductsInCart.Count != 0 && SelectedProduct.Quantity > 0 ) 
+            if (ProductsInCart.Count != 0 ) 
             {
 
-                SelectedProduct.Quantity -= 1;
                 
-                ProductsInCart.Sum(Product => Product.Quantity);
 
 
             
@@ -128,15 +126,9 @@ namespace My_PortA.ViewModel
 
         }
 
-        public void AddProductToBasket(Product product)
+        public void AddProductToBasket()
         {
-            SelectedProduct = product;
-
-            SelectedProduct.Quantity -= 1;
-
             
-            
-            var line = new SaleLineItem(product, 1);
 
 
 

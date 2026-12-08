@@ -1,5 +1,6 @@
 ﻿using My_PortA.Model;
 using My_PortA.Repository;
+using My_PortA.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,9 +17,11 @@ namespace My_PortA.ViewModel
 {
     public class ProductViewModel : NotifyPropertyChanged
     {
-        private readonly IProductRepository _repository; 
+        private readonly IProductRepository _repository;
+        private readonly IMessage _message; 
 
-        public ItemStock ItemStocks { get; set; }
+
+        public Product Product { get; set; }
         public ObservableCollection<Product> Products { get; set; }
         public ICommand AddProductCommand { get; }
         public ICommand EditProductCommand { get; }
@@ -50,8 +53,8 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private string _price;
-        public string Price
+        private decimal _price;
+        public decimal Price
         {
             get { return _price; }
             set
@@ -128,9 +131,11 @@ namespace My_PortA.ViewModel
         }
 
 
-        public ProductViewModel(IProductRepository productRepository)
+        public ProductViewModel(IProductRepository productRepository, IMessage message)
         {
             _repository = productRepository;
+
+            _message = message;
 
             Products = new ObservableCollection<Product>();
 
@@ -142,49 +147,47 @@ namespace My_PortA.ViewModel
 
         public void AddProduct()
         {
-            string skuCat = "";
-             
-            if (Category == "Tøj")
-            {
-                skuCat = "TOJ";
-            }
-            else if (Category == "Fiskegrej")
-            {
-                skuCat = "FIS";
-            }
-            else if (Category == "Skotøj")
-            {
-                skuCat = "SKO";
-            }
-            else if (Category == "Andet")
-            {
-                skuCat = "AND";
-            }
-
-            //the sku for category plus the four numbers so the program can make its own SKU
-            string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
-
             var ProductCount = Quantity;
 
-            for (int i = 0; i<ProductCount; i++) 
+            for (int i = 0; i < ProductCount; i++)
             {
-                ItemStocks.ProductStock.Add(product);
+
+                string skuCat = "";
+
+                if (Category == "Tøj")
+                {
+                    skuCat = "TOJ";
+                }
+                else if (Category == "Fiskegrej")
+                {
+                    skuCat = "FIS"; //gadamm
+                }
+                else if (Category == "Skotøj")
+                {
+                    skuCat = "SKO";
+                }
+                else if (Category == "Andet")
+                {
+                    skuCat = "AND";
+                }
+
+
+                //the sku for category plus the four numbers so the program can make its own SKU
+                string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
+
+                var product = new Product(sku, Name, Category, COO, Price, Description, Colour, Material, Size); // objekt in memory
+
+                var id = product.ProductID; // trækker id ud at det nye product som er oprettet (id bliver lavet ved hvert instans i constructor)
+
+                _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id ); // til databasen, som opretter objektet permenent
+
+                
                 Products.Add(product);
+        
             }
 
-            _repository.CreateProduct( sku, Name, Price, Category,  Size, Description, Material, COO)
-           
 
-            Name = "";
-            Category = "";
-            Quantity = 0;
-            COO = "";
-            Description = "";
-            Colour = "";
-            Material = "";
-            Size = "";
-
-            MessageBox.Show("Produkt(erne) er nu tilføjet!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            _message.ShowInfo("Produkt(erne) er blevet oprettet XD :3 o7 ");
         }
 
         
