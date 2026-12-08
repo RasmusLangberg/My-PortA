@@ -8,7 +8,7 @@ public class User
     public string FirstName { get; set; }
     public string LastName { get; set; }
     public UserRole Role { get; set; }
-    public string PasswordHash { get; private set; }
+    public string Password { get; private set; }
 
     //Konstruktør = nyt brugerobjekt oprettes
     public User(
@@ -16,19 +16,18 @@ public class User
         string firstName,
         string lastName,
         UserRole role,
-        string passwordHash)
+        string password)
     {
         Username = username;
         FirstName = firstName;
         LastName = lastName;
         Role = role;
-        PasswordHash = passwordHash;
+        Password = password;
     }
     
-    // Modtager en færdig hash og gemmer den på brugerobjektet.
-   // Selve adgangskoden gemmes ikke her.
-    public void SetPasswordHash(string passwordHash)
+    //Gør det muligt at ændre adgangskoden på en user
+    public void SetPassword(string password)
     {
-        PasswordHash = passwordHash;
+        Password = password;
     }
 }

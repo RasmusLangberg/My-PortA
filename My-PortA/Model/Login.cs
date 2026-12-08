@@ -31,16 +31,13 @@ namespace My_PortA.Model
                 return false;
             }
 
-            // Kontrollerer den indtastede adgangskode mod den gemte PBKDF2-hash.
-            bool passwordIsValid = PasswordHasher.VerifyPassword(
-                password,
-                user.PasswordHash);
-
-            // Hvis adgangskoden er forkert, afvises login.
-            if (!passwordIsValid)
+            // Kontrollerer den indtastede adgangskode med den gemte adgangskode
+            if (user.Password != password)
             {
                 return false;
             }
+
+            
 
             // Login er godkendt. Brugerens rolle gemmes.
             CurrentUserRole = user.Role;
