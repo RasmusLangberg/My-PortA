@@ -29,7 +29,7 @@ public class UserRepository : IUserRepository
         command.Parameters.AddWithValue("@FirstName", user.FirstName);
         command.Parameters.AddWithValue("@LastName", user.LastName);
         command.Parameters.AddWithValue("@Role", (int)user.Role);
-        command.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
+        command.Parameters.AddWithValue("@Password", user.Password);
 
         // Kører proceduren og gemmer det nye ID på brugerobjektet.
         user.UserId = (int)(await command.ExecuteScalarAsync())!;
@@ -129,12 +129,14 @@ public class UserRepository : IUserRepository
        command.Parameters.AddWithValue("@Username", user.Username);
        command.Parameters.AddWithValue("@FirstName", user.FirstName);
        command.Parameters.AddWithValue("@LastName", user.LastName);
+        
 
-       // Omdanner rollen fra UserRole til det heltal, databasen bruger.
+       
        command.Parameters.AddWithValue("@Role", (int)user.Role);
+       command.Parameters.AddWithValue("@Password", user.Password);
 
-       // Kører proceduren, som opdaterer brugeren med det angivne UserId.
-       await command.ExecuteNonQueryAsync();
+        // Kører proceduren, som opdaterer brugeren med det angivne UserId.
+        await command.ExecuteNonQueryAsync();
    }
    
     

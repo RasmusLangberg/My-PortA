@@ -2,15 +2,11 @@
 using System.ComponentModel;
 using My_PortA.Model;
 using My_PortA.Repository;
-using Microsoft.AspNetCore.Identity;
 
 namespace My_PortA.ViewModel;
 
-public class UserViewModel : INotifyPropertyChanged
+public class UserViewModel : NotifyPropertyChanged
 {
-    // Bruges til at lave adgangskodens hash, før brugeren gemmes.
-    private readonly PasswordHasher<User> _passwordHasher = 
-        new PasswordHasher<User>();
     
     
     private readonly IUserRepository _userRepository;
@@ -62,9 +58,9 @@ public class UserViewModel : INotifyPropertyChanged
         }
         
     }
+
     
-    // Modtager oplysningerne fra formularen.
-    // Laver adgangskodens hash og sender brugeren til repository.
+    // Opretter en ny bruger og sender oplysningerne til repository
     public async Task CreateUser(
         string username,
         string firstName,
@@ -79,19 +75,16 @@ public class UserViewModel : INotifyPropertyChanged
         {
             throw new ArgumentException("Alle felter skal udfyldes.");
         }
-    
+
         User user = new User(
             username.Trim(),
             firstName.Trim(),
             lastName.Trim(),
             role,
-            "");
-    
-        string passwordHash =
-            _passwordHasher.HashPassword(user, password);
-    
-        user.SetPasswordHash(passwordHash);
-    
+            password
+            );
+
         await _userRepository.CreateUser(user);
+
     }
 }

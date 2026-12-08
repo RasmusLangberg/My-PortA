@@ -5,7 +5,7 @@ using System.Text;
 
 namespace My_PortA.ViewModel
 {
-    class NotifyPropertyChanged : INotifyPropertyChanged
+    public class NotifyPropertyChanged : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 

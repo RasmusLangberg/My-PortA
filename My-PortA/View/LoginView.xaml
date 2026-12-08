@@ -1,0 +1,84 @@
+﻿<Window x:Class="My_PortA.View.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:My_PortA.View"
+        mc:Ignorable="d"
+        Title="My-PortA Login"
+        Height="500"
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F7FA">
+
+    <Grid>
+        
+        <Border Width="380"
+                Padding="35"
+                Background="White"
+                CornerRadius="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <StackPanel>
+
+                <!-- Overskrift -->
+                <TextBlock Text="MY-PORTA"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="SteelBlue"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+
+                <!-- Brugernavn -->
+                <TextBlock Text="Brugernavn"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="UsernameTextBox"
+                         Height="38"
+                         FontSize="14"
+                         Padding="8"
+                         Margin="0,0,0,20"/>
+
+                <!-- Adgangskode -->
+                <TextBlock Text="Adgangskode"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <PasswordBox x:Name="PasswordBox"
+                             Height="38"
+                             FontSize="14"
+                             Padding="8"
+                             Margin="0,0,0,25"/>
+
+                <!-- Login-knap -->
+                <Button x:Name="LoginButton"
+                        Content="Log ind"
+                        Click="LogInButton_Click"
+                        Height="40"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Background="SteelBlue"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"/>
+
+                <!-- Fejlbesked vises ved forkert login -->
+                <TextBlock x:Name="ErrorTextBlock"
+                           Text=""
+                           Foreground="Red"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="0,15,0,0"
+                           Visibility="Collapsed"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</Window>
