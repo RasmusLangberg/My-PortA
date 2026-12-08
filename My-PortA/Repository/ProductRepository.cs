@@ -10,7 +10,7 @@ namespace My_PortA.Repository
 {
     public class ProductRepository : IProductRepository
     {
-        public async Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, int Quantitiy, string COO)
+        public async Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO)
         {
             DatabaseConnection.OpenConnectionAsync();
 

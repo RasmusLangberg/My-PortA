@@ -1,27 +1,29 @@
 ﻿using My_PortA.Model;
-
+using My_PortA.Repository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Media3D;
-using System.IO;
-using System.Text.Json;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace My_PortA.ViewModel
 {
     public class ProductViewModel : NotifyPropertyChanged
     {
-        private ProductOverview productOverview;
+        private readonly IProductRepository _repository; 
 
+        public ItemStock ItemStocks { get; set; }
         public ObservableCollection<Product> Products { get; set; }
         public ICommand AddProductCommand { get; }
         public ICommand EditProductCommand { get; }
         public ICommand DeleteProductCommand { get; }
-        private string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "My_PortA", "products.json");
+        
 
 
         private string _name;
@@ -44,6 +46,17 @@ namespace My_PortA.ViewModel
             set
             {
                 _category = value;
+                OnPropertyChanged(nameof(Category));
+            }
+        }
+
+        private string _price;
+        public string Price
+        {
+            get { return _price; }
+            set
+            {
+                _price = value;
                 OnPropertyChanged(nameof(Category));
             }
         }
@@ -115,9 +128,9 @@ namespace My_PortA.ViewModel
         }
 
 
-        public ProductViewModel()
+        public ProductViewModel(IProductRepository productRepository)
         {
-            productOverview = new ProductOverview();
+            _repository = productRepository;
 
             Products = new ObservableCollection<Product>();
 
@@ -148,22 +161,19 @@ namespace My_PortA.ViewModel
                 skuCat = "AND";
             }
 
-
             //the sku for category plus the four numbers so the program can make its own SKU
             string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
 
+            var ProductCount = Quantity;
 
-            Product product = new Product(sku, Name, Category, Quantity, COO, Description);
+            for (int i = 0; i<ProductCount; i++) 
+            {
+                ItemStocks.ProductStock.Add(product);
+                Products.Add(product);
+            }
 
-            product.Colour = Colour;
-            product.Material = Material;
-            product.Size = Size;
-
-
-            Products.Add(product);
-            productOverview.CreateProduct(product);
-
-            SaveProducts();
+            _repository.CreateProduct( sku, Name, Price, Category,  Size, Description, Material, COO)
+           
 
             Name = "";
             Category = "";
@@ -174,37 +184,14 @@ namespace My_PortA.ViewModel
             Material = "";
             Size = "";
 
-            MessageBox.Show("Produktet er nu tilføjet!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Produkt(erne) er nu tilføjet!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        public void SaveProducts()
-        {
-            string folder = Path.GetDirectoryName(filePath);
-
-            Directory.CreateDirectory(folder);
-
-            string json = JsonSerializer.Serialize(Products,
-                new JsonSerializerOptions { WriteIndented = true });
-
-            File.WriteAllText(filePath, json);
-        }
+        
 
         public void LoadProducts()
         {
-            if (File.Exists(filePath))
-            {
-                string json = File.ReadAllText(filePath);
-
-                List<Product> savedProducts =
-                    JsonSerializer.Deserialize<List<Product>>(json);
-
-                Products.Clear();
-
-                foreach (Product product in savedProducts)
-    {
-                    Products.Add(product);
-                }
-            }
+            _repository.ReadAll();  
         }
 
     }

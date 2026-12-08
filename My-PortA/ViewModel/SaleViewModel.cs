@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace My_PortA.ViewModel
@@ -75,6 +76,19 @@ namespace My_PortA.ViewModel
             }
         }
 
+        private int _quantity;
+
+        public int Quantity
+        {
+            get { return _quantity;; }
+            set 
+            { 
+                _quantity = value; 
+            
+            }
+        }
+
+
 
         public SaleViewModel(ProductViewModel productViewModel, IMessage message)
         {
@@ -87,7 +101,7 @@ namespace My_PortA.ViewModel
 
             ClearShoppingcartCommand = new RelayCommand(Parameter => ClearShoppingcart());
 
-            AddToBasketCommand = new RelayCommand(Parameter => AddToBasket());
+            AddToBasketCommand = new RelayCommand(Parameter => AddProductToBasket());
 
 
 
@@ -96,20 +110,37 @@ namespace My_PortA.ViewModel
 
         public void PurchaseProducts()
         {
-
-        }
-
-        public void AddToBasket()
-        {
-           
-            if (SelectedProduct != null) 
+            if (ProductsInCart.Count != 0 && SelectedProduct.Quantity > 0 ) 
             {
-                ProductsInCart.Add(SelectedProduct);
+
+                SelectedProduct.Quantity -= 1;
+                
+                ProductsInCart.Sum(Product => Product.Quantity);
+
+
+            
             }
             else
             {
-                Message.ShowError("");
-            }    
+
+            }
+
+
+        }
+
+        public void AddProductToBasket(Product product)
+        {
+            SelectedProduct = product;
+
+            SelectedProduct.Quantity -= 1;
+
+            
+            
+            var line = new SaleLineItem(product, 1);
+
+
+
+            
 
         }
 

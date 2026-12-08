@@ -12,6 +12,11 @@ namespace My_PortA.Services
             MessageBox.Show(message,"Fejl:",MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
+        public void ShowInfo(string message) 
+        {
+
+            MessageBox.Show(message, "", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
      
     }
 }

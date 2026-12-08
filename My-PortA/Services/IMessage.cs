@@ -8,6 +8,7 @@ namespace My_PortA.Services
     {
         void ShowError(string message);
 
+        void ShowInfo(string message);
 
 
     }
