@@ -149,31 +149,34 @@ namespace My_PortA.ViewModel
         {
             var ProductCount = Quantity;
 
+
+
+
+            string skuCat = "";
+
+            if (Category == "Tøj")
+            {
+                skuCat = "TOJ";
+            }
+            else if (Category == "Fiskegrej")
+            {
+                skuCat = "FIS";
+            }
+            else if (Category == "Skotøj")
+            {
+                skuCat = "SKO";
+            }
+            else if (Category == "Andet")
+            {
+                skuCat = "AND";
+            }
+
+
+            //the sku for category plus the four numbers so the program can make its own SKU
+            string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
+
             for (int i = 0; i < ProductCount; i++)
             {
-
-                string skuCat = "";
-
-                if (Category == "Tøj")
-                {
-                    skuCat = "TOJ";
-                }
-                else if (Category == "Fiskegrej")
-                {
-                    skuCat = "FIS"; 
-                }
-                else if (Category == "Skotøj")
-                {
-                    skuCat = "SKO";
-                }
-                else if (Category == "Andet")
-                {
-                    skuCat = "AND";
-                }
-
-
-                //the sku for category plus the four numbers so the program can make its own SKU
-                string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
 
                 var product = new Product(sku, Name, Category, COO, Price, Description, Colour, Material, Size); // objekt in memory
 
@@ -187,7 +190,7 @@ namespace My_PortA.ViewModel
             }
 
 
-            _message.ShowInfo("Produkt(erne) er blevet oprettet XD :3 o7 ");
+            _message.ShowInfo("Produkt(erne) er blevet oprettet");
         }
 
         
