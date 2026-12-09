@@ -20,12 +20,14 @@ namespace My_PortA
         private ProductViewModel productViewModel;
 
         private readonly Login _login;
+        public string CurrentUserInfo => $"{_login.CurrentUsername} - {_login.CurrentUserRole}";
 
         public MainWindow(Login login)
         {
             InitializeComponent();
 
             _login = login;
+            DataContext = this;
 
             productViewModel = new ProductViewModel();
         }
