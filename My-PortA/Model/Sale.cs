@@ -6,7 +6,7 @@ namespace My_PortA.Model
 {
     public class Sale
     {
-        public List<Product> Products { get; set; }
+        public List<Product> ProductsInCart { get; set; }
 
         public DateTime DateOfSale { get; set; }
 
@@ -15,7 +15,7 @@ namespace My_PortA.Model
 
         public Sale(List<Product> products, DateTime dateOfSale, Decimal totalPrice)
         {
-            Products = products;
+            ProductsInCart = products;
             DateOfSale = dateOfSale;
             TotalPrice = CalculateTotalPriceOfCart();
 
@@ -24,7 +24,7 @@ namespace My_PortA.Model
 
         public decimal CalculateTotalPriceOfCart()
         {
-          return  TotalPrice = Products.Sum(products => products.Price);
+          return  TotalPrice = ProductsInCart.Sum(products => products.Price);
 
         }
 

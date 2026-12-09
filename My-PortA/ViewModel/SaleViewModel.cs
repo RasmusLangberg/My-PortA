@@ -1,23 +1,41 @@
 ﻿using My_PortA.Model;
+using My_PortA.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
+using System.Windows.Input;
 
 namespace My_PortA.ViewModel
 {
     public class SaleViewModel : NotifyPropertyChanged
     {
 
-        private ObservableCollection<Product> _products;
+        public ICommand PurchaseProductsCommand { get; }
 
-        public ObservableCollection<Product> Products
+        public ICommand ClearShoppingcartCommand { get; }
+
+        public ICommand AddToBasketCommand { get; }
+
+        public ICommand ReturnToMainMenuCommand { get; }
+
+        public ObservableCollection<Product> ProductsListFromProductViewModel { get; }
+
+        public IMessage Message { get; }
+        
+
+
+
+
+        private ObservableCollection<Product> _productsInCart;
+
+        public ObservableCollection<Product> ProductsInCart
         {
-            get { return _products; }
+            get { return _productsInCart; }
             set 
-            { 
-                _products = value;
-                OnPropertyChanged(nameof(Products));
+            {
+                _productsInCart = value;
+                OnPropertyChanged(nameof(ProductsInCart));
             }
         }
 
@@ -45,32 +63,65 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private Product _selectedItem;
+        private Product _selectedProduct;
 
-        public  Product SelectedItem
+        public  Product SelectedProduct
         {
-            get { return _selectedItem; }
+            get { return _selectedProduct; }
             set 
             { 
-                _selectedItem = value;
-                OnPropertyChanged(nameof(_selectedItem));
+                _selectedProduct = value;
+                OnPropertyChanged(nameof(_selectedProduct));
             }
         }
 
 
-        public SaleViewModel()
+        public SaleViewModel(ProductViewModel productViewModel, IMessage message)
         {
 
+            ProductsListFromProductViewModel = productViewModel.Products;
+
+            Message = message;
+
+            PurchaseProductsCommand = new RelayCommand(Parameter => PurchaseProducts());
+
+            ClearShoppingcartCommand = new RelayCommand(Parameter => ClearShoppingcart());
+
+            AddToBasketCommand = new RelayCommand(Parameter => AddToBasket());
 
 
 
 
         }
 
+        public void PurchaseProducts()
+        {
 
+        }
 
+        public void AddToBasket()
+        {
+           
+            if (SelectedProduct != null) 
+            {
+                ProductsInCart.Add(SelectedProduct);
+            }
+            else
+            {
+                Message.ShowError("");
+            }    
 
+        }
 
+        public void ClearShoppingcart()
+        {
+            _productsInCart.Clear();
+        }
+
+        public void ReturnToMainMenu()
+        {
+
+        }
 
     }
 }
