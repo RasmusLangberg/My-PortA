@@ -28,7 +28,7 @@ namespace My_PortA
 
 
             IUserRepository userRepository =
-                new UserRepository(ConnectionString);
+                new UserRepository();
 
             Login login = new Login(userRepository);
 
