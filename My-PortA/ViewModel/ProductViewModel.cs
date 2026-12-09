@@ -21,7 +21,7 @@ namespace My_PortA.ViewModel
         private readonly IMessage _message; 
 
 
-        public Product Product { get; set; }
+       
         public ObservableCollection<Product> Products { get; set; }
         public ICommand AddProductCommand { get; }
         public ICommand EditProductCommand { get; }
@@ -60,7 +60,7 @@ namespace My_PortA.ViewModel
             set
             {
                 _price = value;
-                OnPropertyChanged(nameof(Category));
+                OnPropertyChanged(nameof(Price));
             }
         }
 
@@ -179,7 +179,7 @@ namespace My_PortA.ViewModel
 
                 var id = product.ProductID; // trækker id ud at det nye product som er oprettet (id bliver lavet ved hvert instans i constructor)
 
-                _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id ); // til databasen, som opretter objektet permenent
+                _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour ); // til databasen, som opretter objektet permenent
 
                 
                 Products.Add(product);
@@ -192,9 +192,18 @@ namespace My_PortA.ViewModel
 
         
 
-        public void LoadProducts()
+        public async Task LoadProducts()
         {
-            _repository.ReadAll();  
+            
+           List<Product> products = await _repository.ReadAll(); // tager listen som Readall retunere, og ligger den ind i en ny liste inde i denne metode. 
+
+            Products.Clear(); // vi fjerne alle producter fra listen hvis der var nogle, så det stemmer overens med database (burde være tom når vi starter programmet)
+
+            foreach (Product product in products)
+            {
+                Products.Add(product); // så indsætter vi alle produkter fra dataenbasen på vores obserablecolletion
+            }
+
         }
 
     }
