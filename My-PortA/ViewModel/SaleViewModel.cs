@@ -1,4 +1,5 @@
 ﻿using My_PortA.Model;
+using My_PortA.Repository;
 using My_PortA.Services;
 using My_PortA.View;
 using System;
@@ -27,9 +28,9 @@ namespace My_PortA.ViewModel
 
         public ObservableCollection<Product> ProductsListFromProductViewModel { get; }
 
-        public IMessage Message { get; }
-        
+        private IMessage _message { get; }
 
+        private ISaleRepository _saleRepository;
 
 
 
@@ -45,29 +46,11 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private DateTime _dateOfSale;
+        private DateTime _dateOfSale = DateTime.Now;
 
-        public  DateTime DateOfSale
-        {
-            get { return _dateOfSale; }
-            set 
-            { 
-                _dateOfSale = value; 
-                OnPropertyChanged($"{nameof(DateOfSale)}");
-            }
-        }
+      
 
-        private decimal _totalPrice;
-
-        public decimal TotalPrice
-        {
-            get { return _totalPrice; }
-            set 
-            { 
-                _totalPrice = value;
-                OnPropertyChanged(nameof(DateOfSale));
-            }
-        }
+        public decimal TotalPrice => ProductsInCart.Sum(p => p.Price);
 
         private Product _selectedProduct;
 
@@ -77,28 +60,36 @@ namespace My_PortA.ViewModel
             set 
             { 
                 _selectedProduct = value;
-                OnPropertyChanged(nameof(_selectedProduct));
+                OnPropertyChanged(nameof(SelectedProduct));
+            }
+        }
+        private int _quantity;
+        public int Quantity
+        {
+            get { return _quantity; }
+            set
+            {
+                _quantity = value;
+                OnPropertyChanged(nameof(Quantity));
             }
         }
 
-      
 
 
-
-        public SaleViewModel(ProductViewModel productViewModel, IMessage message)
+        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale)
         {
 
             ProductsListFromProductViewModel = productViewModel.Products;
 
-           
+            _saleRepository = sale;
 
-            Message = message;
+            _message = message;
 
             PurchaseProductsCommand = new RelayCommand(Parameter => PurchaseProducts());
 
             ClearShoppingcartCommand = new RelayCommand(Parameter => ClearShoppingcart());
 
-            AddToBasketCommand = new RelayCommand(Parameter => AddProductToBasket());
+            AddToBasketCommand = new RelayCommand(Parameter => AddProductToCart());
 
 
 
@@ -109,22 +100,40 @@ namespace My_PortA.ViewModel
         {
             if (ProductsInCart.Count != 0 ) 
             {
-                
-                
-                
-                
-                
+        
+                var Products = ProductsInCart;
+
+                List<Product> SoldProducts = Products.ToList(); 
+
+                var sale = new Sale(SoldProducts, TotalPrice);
+
+                _saleRepository.AddSaleToDatabase(_dateOfSale, TotalPrice); //tilføjer tidspunkt og fulde pris til databasen, så man kan så det op senere eller lave månedopgørelse -RL
+
+
+                foreach (var cartProduct in ProductsInCart) // Går igenem ProductsInCart én vare ad gangen og leder efter samme ProductID i lagerlisten, og sletter fra lageret -RL
+                {
+                    var stockProduct = ProductsListFromProductViewModel.FirstOrDefault(p => p.ProductID == cartProduct.ProductID);
+
+                    if (stockProduct != null)
+                    {
+                        ProductsListFromProductViewModel.Remove(stockProduct);
+                    }
+                }
+
+                _message.ShowInfo("Slag genenmført");
+
                 ProductsInCart.Clear();
+
             }
             else
             {
-
+                _message.ShowError("Din inkøbskurv er tom. du skal tilgøje produkter til indkøbskurven før du kan afslut dit køb");
             }
 
 
         }
 
-        public void AddProductToBasket()
+        public void AddProductToCart()
         {
 
             if (SelectedProduct != null) 
@@ -132,11 +141,11 @@ namespace My_PortA.ViewModel
                
                 var product = SelectedProduct;
   
-                if(productView.Quantity > 1)
+                if(Quantity > 1) // finder produkter med samme navn og tilføjer dem hvis mere end 1 bliver tastet ind i mængde, ellers tilføjer den bare det ene produkt - RL
                 {
 
 
-                    var matchingProducts = ProductsListFromProductViewModel.Where(p => p.Name == product.Name);
+                    var matchingProducts = ProductsListFromProductViewModel.Where(p => p.Name == product.Name); 
 
 
                     foreach (var matchingProduct in matchingProducts)
@@ -145,20 +154,20 @@ namespace My_PortA.ViewModel
                     }
 
                 
-                    Message.ShowInfo("Dine produkter er blevet tilføjet til kurven");
+                    _message.ShowInfo("Dine produkter er blevet tilføjet til kurven");
                
                 
                 }
                 else
                 {
                     ProductsInCart.Add(product);
-                    Message.ShowInfo("Dit produkt er blevet tilføjet til kurven");
+                    _message.ShowInfo("Dit produkt er blevet tilføjet til kurven");
                 }
             
             }
             else
             {
-                Message.ShowError("du skal vælge en produckt du gerne vil tilføje");
+                _message.ShowError("du skal vælge en produckt du gerne vil tilføje");
             }
 
 

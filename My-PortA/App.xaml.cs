@@ -19,7 +19,7 @@ namespace My_PortA
             "Connection Timeout=30;" +
             "Authentication=\"Active Directory Default\";";
 
-        // Denne metode bliver automatisk kaldt når programmet starter. Det er her vi håndtere depenecy injection 
+        // Denne metode bliver automatisk kaldt når programmet starter. Det er her vi håndtere depenecy injection -RL
         protected override void OnStartup(StartupEventArgs e)
         {
 
@@ -28,6 +28,7 @@ namespace My_PortA
             // Repositories
             IUserRepository userRepository = new UserRepository();
             IProductRepository productRepository = new ProductRepository();
+            ISaleRepository saleRepository = new SaleRepository();
 
             // Services
             IMessage message = new Messages();
@@ -36,14 +37,12 @@ namespace My_PortA
             Login login = new Login(userRepository);
 
             // ViewModel
+            ProductViewModel productViewModel = new ProductViewModel(productRepository,message);
             LoginViewModel loginViewModel = new LoginViewModel(login);
+            SaleViewModel saleViewModel = new SaleViewModel(productViewModel,message,saleRepository);
 
             // View
-            LoginView loginView = new LoginView(
-                loginViewModel,
-                productRepository,
-                message
-            );
+            LoginView loginView = new LoginView(loginViewModel,productRepository,message,saleViewModel,saleRepository);
 
             MainWindow = loginView;
             loginView.Show();

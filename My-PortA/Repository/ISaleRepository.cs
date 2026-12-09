@@ -4,10 +4,10 @@ using System.Text;
 
 namespace My_PortA.Repository
 {
-    public interface ISaleRepository1
+    public interface ISaleRepository
     {
 
-        Task AddSaleToDatabase();
+        Task AddSaleToDatabase(DateTime dateOfSale, Decimal totalPice);
 
         
 

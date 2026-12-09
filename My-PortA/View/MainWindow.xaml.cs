@@ -21,24 +21,29 @@ namespace My_PortA
     {
         private ProductViewModel productViewModel;
 
+        private SaleViewModel SaleViewModel;
+
         private IProductRepository productRepository;
 
-        IMessage msg; 
+        private IMessage _msg;
+
+        private ISaleRepository _sale;
 
 
         private readonly Login _login;
         public string CurrentUserInfo => $"{_login.CurrentUsername} - {_login.CurrentUserRole}";
 
-        public MainWindow(Login login, IProductRepository repo, IMessage msg)
+        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale   )
         {
             InitializeComponent();
 
             _login = login;
             DataContext = this;
-
-
+            _msg = msg;
+            _sale = sale;
             productRepository = repo;
-            productViewModel = new ProductViewModel(repo,msg);
+            productViewModel = new ProductViewModel(repo, msg);
+            SaleViewModel = saleViewModel;
         }
 
         // Skjuler Mainframe og viser hovedmenuens knapper igen
@@ -77,7 +82,12 @@ namespace My_PortA
             MainFrame.Navigate(new ProductAdministrationPage(productViewModel));
         }
 
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            HomePageGrid.Visibility = Visibility.Collapsed;
+            MainFrame.Visibility = Visibility.Visible;
 
-
+            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale));
+        }
     }
 }

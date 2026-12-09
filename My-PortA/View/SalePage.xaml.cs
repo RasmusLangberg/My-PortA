@@ -25,17 +25,20 @@ namespace My_PortA.View
 
         private readonly ProductViewModel Product;
 
+        private readonly ISaleRepository Sale;
+
         private readonly IMessage Msg;
 
 
-        public SalePage(ProductViewModel product, IMessage msg)
+        public SalePage(ProductViewModel product, IMessage msg, ISaleRepository sale)
         {
             InitializeComponent();
             Product = product; 
             Msg = msg;
+            Sale = sale;
             
 
-            viewModel = new SaleViewModel(product,msg);
+            viewModel = new SaleViewModel(product,msg,sale);
             DataContext = viewModel;
 
         }

@@ -12,10 +12,15 @@ namespace My_PortA.View
 
         private  IProductRepository _productRepository;
 
+        private ISaleRepository _saleRepository;
+
+        
+        private SaleViewModel _saleViewModel;
+
         private readonly IMessage _msg;
 
         // Constructor modtager LoginViewModel.
-        public LoginView(LoginViewModel loginViewModel, IProductRepository productRepository, IMessage msg)
+        public LoginView(LoginViewModel loginViewModel, IProductRepository productRepository, IMessage msg, SaleViewModel sale, ISaleRepository saleRepo)
         {
             InitializeComponent();
 
@@ -28,6 +33,10 @@ namespace My_PortA.View
 
             // Gør ViewModel til DataContext for vinduet
             DataContext = _loginViewModel;
+
+            _saleViewModel = sale;
+            
+            _saleRepository = saleRepo;
         }
 
         // Metode der bliver kaldt når brugeren trykker på Log ind
@@ -53,7 +62,7 @@ namespace My_PortA.View
                 ErrorTextBlock.Visibility = Visibility.Collapsed;
 
                 // Åbner hovedvinduet efter succesfuldt login
-                MainWindow mainWindow = new MainWindow(_loginViewModel.LoginInstance, _productRepository,_msg);
+                MainWindow mainWindow = new MainWindow(_loginViewModel.LoginInstance, _productRepository,_msg, _saleViewModel, _saleRepository);
                 Application.Current.MainWindow = mainWindow;
                 mainWindow.Show();
 
