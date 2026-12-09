@@ -1,4 +1,6 @@
-﻿using My_PortA.ViewModel;
+﻿using My_PortA.Repository;
+using My_PortA.Services;
+using My_PortA.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -21,10 +23,19 @@ namespace My_PortA.View
     {
         private SaleViewModel viewModel;
 
-        public SalePage()
+        private readonly ProductViewModel Product;
+
+        private readonly IMessage Msg;
+
+
+        public SalePage(ProductViewModel product, IMessage msg)
         {
             InitializeComponent();
-            viewModel = new SaleViewModel();
+            Product = product; 
+            Msg = msg;
+            
+
+            viewModel = new SaleViewModel(product,msg);
             DataContext = viewModel;
 
         }

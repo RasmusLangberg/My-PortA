@@ -11,6 +11,8 @@ using System.Windows.Shapes;
 using My_PortA.ViewModel;
 using My_PortA.View;
 using My_PortA.Model;
+using My_PortA.Repository;
+using My_PortA.Services;
 
 
 namespace My_PortA
@@ -19,17 +21,24 @@ namespace My_PortA
     {
         private ProductViewModel productViewModel;
 
+        private IProductRepository productRepository;
+
+        IMessage msg; 
+
+
         private readonly Login _login;
         public string CurrentUserInfo => $"{_login.CurrentUsername} - {_login.CurrentUserRole}";
 
-        public MainWindow(Login login)
+        public MainWindow(Login login, IProductRepository repo, IMessage msg)
         {
             InitializeComponent();
 
             _login = login;
             DataContext = this;
 
-            productViewModel = new ProductViewModel();
+
+            productRepository = repo;
+            productViewModel = new ProductViewModel(repo,msg);
         }
 
         // Skjuler Mainframe og viser hovedmenuens knapper igen
