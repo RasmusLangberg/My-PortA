@@ -1,9 +1,12 @@
 ﻿using My_PortA.Model;
 using My_PortA.Services;
+using My_PortA.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
 using System.Text;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -19,6 +22,8 @@ namespace My_PortA.ViewModel
         public ICommand AddToBasketCommand { get; }
 
         public ICommand ReturnToMainMenuCommand { get; }
+
+        private readonly ProductViewModel productView;
 
         public ObservableCollection<Product> ProductsListFromProductViewModel { get; }
 
@@ -76,17 +81,7 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private int _quantity;
-
-        public int Quantity
-        {
-            get { return _quantity;; }
-            set 
-            { 
-                _quantity = value; 
-            
-            }
-        }
+      
 
 
 
@@ -94,6 +89,8 @@ namespace My_PortA.ViewModel
         {
 
             ProductsListFromProductViewModel = productViewModel.Products;
+
+           
 
             Message = message;
 
@@ -112,11 +109,12 @@ namespace My_PortA.ViewModel
         {
             if (ProductsInCart.Count != 0 ) 
             {
-
                 
-
-
-            
+                
+                
+                
+                
+                ProductsInCart.Clear();
             }
             else
             {
@@ -128,8 +126,40 @@ namespace My_PortA.ViewModel
 
         public void AddProductToBasket()
         {
-            
 
+            if (SelectedProduct != null) 
+            {
+               
+                var product = SelectedProduct;
+  
+                if(productView.Quantity > 1)
+                {
+
+
+                    var matchingProducts = ProductsListFromProductViewModel.Where(p => p.Name == product.Name);
+
+
+                    foreach (var matchingProduct in matchingProducts)
+                    { 
+                        ProductsInCart.Add(matchingProduct);
+                    }
+
+                
+                    Message.ShowInfo("Dine produkter er blevet tilføjet til kurven");
+               
+                
+                }
+                else
+                {
+                    ProductsInCart.Add(product);
+                    Message.ShowInfo("Dit produkt er blevet tilføjet til kurven");
+                }
+            
+            }
+            else
+            {
+                Message.ShowError("du skal vælge en produckt du gerne vil tilføje");
+            }
 
 
             

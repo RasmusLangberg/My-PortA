@@ -8,16 +8,16 @@ namespace My_PortA.Model
     {
         public int Id { get; set; }
 
-        public List<Product> LineItems { get; set; }
+        public List<Product> ShopppingCart { get; set; }
 
         public DateTime DateOfSale { get; set; }
 
     
 
 
-        public Sale(List<Product> lineItems,decimal totalPrice)
+        public Sale(List<Product> shopppingCart, decimal totalPrice)
         {
-            LineItems = lineItems;
+            ShopppingCart = shopppingCart;
             DateOfSale = DateTime.Now;
             
             

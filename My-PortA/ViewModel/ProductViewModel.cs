@@ -160,7 +160,7 @@ namespace My_PortA.ViewModel
                 }
                 else if (Category == "Fiskegrej")
                 {
-                    skuCat = "FIS"; //gadamm
+                    skuCat = "FIS"; 
                 }
                 else if (Category == "Skotøj")
                 {
