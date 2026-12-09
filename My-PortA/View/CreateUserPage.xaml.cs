@@ -55,7 +55,7 @@ public partial class CreateUserPage : Page
             return;
         }
           // Kontrollerer, at de to indtastede adgangskoder er ens.
-          if (PasswordTextBox.Text != RepeatPasswordTextBox.Text)
+          if (PasswordInput.Password != RepeatPasswordInput.Password)
           {
               MessageBox.Show("Adgangskoderne er ikke ens.");
               return;
@@ -68,7 +68,7 @@ public partial class CreateUserPage : Page
                 FirstNameTextBox.Text,
                 LastNameTextBox.Text,
                 role,
-                PasswordTextBox.Text);
+                PasswordInput.Password);
 
             MessageBox.Show("Brugeren er oprettet.");
 

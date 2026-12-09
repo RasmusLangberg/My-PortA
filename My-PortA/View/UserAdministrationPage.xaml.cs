@@ -43,18 +43,59 @@ public partial class UserAdministrationPage : Page
             .VisHovedMenu();
     }
 
-    // Åbner formularen og giver den samme ViewModel som brugerlisten.
-    private void OpretBruger_Click(
-        object sender, System.Windows.RoutedEventArgs e)
+    //Opretter CreateUserPage.
+    //Kaldes via Click="OpretBruger_Click" på knappen i UserAdministrationPage.xaml.
+   // Åbner formularen og giver den samme ViewModel som brugerlisten.
+   private void OpretBruger_Click(object sender, RoutedEventArgs e)
+   {
+       CreateUserPage createUserPage = new CreateUserPage();
+   
+       // Overfører brugeradministrationssidens ViewModel til formularen.
+       createUserPage.DataContext = DataContext;
+   
+       NavigationService.Navigate(createUserPage);
+   }
+
+    // Sletter den valgte bruger, hvis sletningen bekræftes.
+    private async void SletBruger_Click(object sender, RoutedEventArgs e)
     {
-        CreateUserPage createUserPage = new CreateUserPage();
-        createUserPage.DataContext = DataContext;
-        NavigationService.Navigate(createUserPage);
+        UserViewModel viewModel = (UserViewModel)DataContext;
+
+        if (viewModel.SelectedUser == null)
+        {
+            MessageBox.Show("Vælg en bruger.");
+            return;
+        }
+
+        var svar = MessageBox.Show(
+            "Vil du slette " + viewModel.SelectedUser.Username + "?",
+            "Slet bruger",
+            MessageBoxButton.YesNo);
+
+        if (svar == MessageBoxResult.Yes)
+        {
+            try
+            {
+                await viewModel.DeleteUser();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Kunne ikke slette brugeren: " + ex.Message);
+            }
+        }
     }
 
-    private void DataGrid_SelectionChanged(
-        object sender, SelectionChangedEventArgs e)
+    // Åbner redigeringssiden med den valgte bruger i samme ViewModel.
+    private void RedigerBruger_Click(object sender, RoutedEventArgs e)
     {
+        UserViewModel viewModel = (UserViewModel)DataContext;
 
+        if (viewModel.SelectedUser == null)
+        {
+            MessageBox.Show("Vælg en bruger.");
+            return;
+        }
+
+        NavigationService.Navigate(new UpdateUserPage(viewModel));
     }
 }

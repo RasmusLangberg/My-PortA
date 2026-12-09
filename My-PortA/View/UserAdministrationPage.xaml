@@ -34,7 +34,7 @@
                   HeadersVisibility="Column"
                   RowHeight="35"
                   ColumnHeaderHeight="35"
-                  Background="White" SelectionChanged="DataGrid_SelectionChanged">
+                  Background="White">
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Brugernavn"
@@ -62,11 +62,11 @@
                     Width="150" Height="35" Margin="5"/>
 
             <Button Content="Rediger bruger"
-                    Command="{Binding UpdateCommand}"
+                    Click="RedigerBruger_Click"
                     Width="150" Height="35" Margin="5"/>
 
             <Button Content="Slet bruger"
-                    Command="{Binding DeleteCommand}"
+                    Click="SletBruger_Click"
                     Width="150" Height="35" Margin="5"/>
         </StackPanel>
 

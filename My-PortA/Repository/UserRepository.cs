@@ -9,17 +9,18 @@ public class UserRepository : IUserRepository
 {
   
 
-    
  
     public async Task CreateUser(User user)
     {
         // Åbner forbindelsen gennem den fælles DatabaseConnection-klasse.
         await DatabaseConnection.OpenConnectionAsync();
 
-        // Angiver procedurens navn og forbindelsen, den skal bruge.
+        // Using lukker forbindelsen automatisk, når metoden slutter.
+        using var connection = DatabaseConnection.Connection;
+
         // using sørger for, at command bliver ryddet op, når metoden slutter.
         using var command = new SqlCommand(
-            "UspCreateUser", DatabaseConnection.Connection);
+        "UspCreateUser", connection);
 
         // Fortæller, at navnet henviser til en stored procedure.
         command.CommandType = System.Data.CommandType.StoredProcedure;
@@ -44,10 +45,11 @@ public class UserRepository : IUserRepository
         List<User> users = new List<User>();
         
         await DatabaseConnection.OpenConnectionAsync();
-        
+        using var connection = DatabaseConnection.Connection;
+
         using var command = new SqlCommand(
-            "UspReadAllUsers", DatabaseConnection.Connection);
-        
+        "UspReadAllUsers", connection);
+
         command.CommandType = System.Data.CommandType.StoredProcedure;
 
         // Kører proceduren og modtager en reader, der kan læse resultatets rækker.
@@ -82,16 +84,17 @@ public class UserRepository : IUserRepository
    public async Task<User?> GetByUsername(string username)
    {
        await DatabaseConnection.OpenConnectionAsync();
-       
-       using var command = new SqlCommand(
-           "UspGetByUsername", DatabaseConnection.Connection);
+      using var connection = DatabaseConnection.Connection;
+
+      using var command = new SqlCommand(
+      "UspGetByUsername", connection);
+
+      command.CommandType = System.Data.CommandType.StoredProcedure;
    
-       command.CommandType = System.Data.CommandType.StoredProcedure;
-   
-       // Sender brugernavnet til procedurens @Username-parameter.
-       command.Parameters.AddWithValue("@Username", username);
+      // Sender brugernavnet til procedurens @Username-parameter.
+      command.Parameters.AddWithValue("@Username", username);
     
-       using var reader = await command.ExecuteReaderAsync();
+      using var reader = await command.ExecuteReaderAsync();
        
        if (await reader.ReadAsync())
        {
@@ -118,19 +121,19 @@ public class UserRepository : IUserRepository
    {
      
        await DatabaseConnection.OpenConnectionAsync();
-     
-       using var command = new SqlCommand(
-           "UspUpdateUser", DatabaseConnection.Connection);
+       using var connection = DatabaseConnection.Connection;
 
-       command.CommandType = System.Data.CommandType.StoredProcedure;
+       using var command = new SqlCommand(
+       "UspUpdateUser", connection);
+
+        command.CommandType = System.Data.CommandType.StoredProcedure;
 
    
        command.Parameters.AddWithValue("@UserId", user.UserId);
        command.Parameters.AddWithValue("@Username", user.Username);
        command.Parameters.AddWithValue("@FirstName", user.FirstName);
        command.Parameters.AddWithValue("@LastName", user.LastName);
-        
-
+    
        
        command.Parameters.AddWithValue("@Role", (int)user.Role);
        command.Parameters.AddWithValue("@Password", user.Password);
@@ -147,11 +150,12 @@ public class UserRepository : IUserRepository
    {
     
        await DatabaseConnection.OpenConnectionAsync();
-       
-       using var command = new SqlCommand(
-           "UspDeleteUser", DatabaseConnection.Connection);
-       
-       command.CommandType = System.Data.CommandType.StoredProcedure;
+       using var connection = DatabaseConnection.Connection;
+
+        using var command = new SqlCommand(
+           "UspDeleteUser", connection);
+
+        command.CommandType = System.Data.CommandType.StoredProcedure;
 
        // Sender ID'et til procedurens @UserId-parameter.
        command.Parameters.AddWithValue("@UserId", userId);

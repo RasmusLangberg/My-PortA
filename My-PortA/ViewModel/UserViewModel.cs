@@ -1,5 +1,4 @@
 ﻿using System.Collections.ObjectModel;
-using System.ComponentModel;
 using My_PortA.Model;
 using My_PortA.Repository;
 
@@ -15,6 +14,7 @@ public class UserViewModel : NotifyPropertyChanged
     public ObservableCollection<User> Users { get; }
         = new ObservableCollection<User>();
     
+
     private User? _selectedUser;
 
 // Forbundet til tabellens SelectedItem via bindingen SelectedUser.
@@ -30,15 +30,7 @@ public class UserViewModel : NotifyPropertyChanged
     
     
 
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-// Giver brugerfladen besked om, hvilken property der er ændret.
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChanged?.Invoke(
-            this, new PropertyChangedEventArgs(propertyName));
-    }
-
+ 
     // Konstruktør
     public UserViewModel(IUserRepository userRepository)
     {
@@ -86,5 +78,42 @@ public class UserViewModel : NotifyPropertyChanged
 
         await _userRepository.CreateUser(user);
 
+    }
+
+    // Sletter den markerede bruger gennem repository.
+    // Henter derefter brugerlisten igen, så tabellen bliver opdateret.
+    public async Task DeleteUser()
+    {
+        if (SelectedUser == null)
+        {
+            throw new ArgumentException("Vælg en bruger, der skal slettes.");
+        }
+
+        await _userRepository.DeleteUser(SelectedUser.UserId);
+
+        SelectedUser = null;
+
+        await LoadUsers();
+    }
+
+    
+    public async Task UpdateUser()
+    {
+        if (SelectedUser == null)
+        {
+            throw new ArgumentException("Vælg en bruger, der skal redigeres.");
+        }
+
+        if (string.IsNullOrWhiteSpace(SelectedUser.Username) ||
+            string.IsNullOrWhiteSpace(SelectedUser.FirstName) ||
+            string.IsNullOrWhiteSpace(SelectedUser.LastName) ||
+            string.IsNullOrWhiteSpace(SelectedUser.Password))
+        {
+            throw new ArgumentException("Alle felter skal udfyldes.");
+        }
+
+        await _userRepository.UpdateUser(SelectedUser);
+
+        await LoadUsers();
     }
 }
