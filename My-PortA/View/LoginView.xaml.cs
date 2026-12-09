@@ -1,4 +1,6 @@
 ﻿using System.Windows;
+using My_PortA.Repository;
+using My_PortA.Services;
 using My_PortA.ViewModel;
 
 namespace My_PortA.View
@@ -8,10 +10,18 @@ namespace My_PortA.View
         // Gemmer ViewModel som håndterer login-logikken
         private readonly LoginViewModel _loginViewModel;
 
+        private  IProductRepository _productRepository;
+
+        private readonly IMessage _msg;
+
         // Constructor modtager LoginViewModel.
-        public LoginView(LoginViewModel loginViewModel)
+        public LoginView(LoginViewModel loginViewModel, IProductRepository productRepository, IMessage msg)
         {
             InitializeComponent();
+
+            _productRepository = productRepository;
+
+            _msg = msg;
 
             // Gemmer ViewModel så vinduet kan bruge den
             _loginViewModel = loginViewModel;
@@ -43,7 +53,7 @@ namespace My_PortA.View
                 ErrorTextBlock.Visibility = Visibility.Collapsed;
 
                 // Åbner hovedvinduet efter succesfuldt login
-                MainWindow mainWindow = new MainWindow(_loginViewModel.LoginInstance);
+                MainWindow mainWindow = new MainWindow(_loginViewModel.LoginInstance, _productRepository,_msg);
                 Application.Current.MainWindow = mainWindow;
                 mainWindow.Show();
 

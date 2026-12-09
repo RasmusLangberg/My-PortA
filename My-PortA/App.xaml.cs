@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using My_PortA.Model;
 using My_PortA.Repository;
+using My_PortA.Services;
 using My_PortA.View;
 using My_PortA.ViewModel;
 
@@ -18,31 +19,33 @@ namespace My_PortA
             "Connection Timeout=30;" +
             "Authentication=\"Active Directory Default\";";
 
-        // Denne metode bliver automatisk kaldt når programmet starter.
+        // Denne metode bliver automatisk kaldt når programmet starter. Det er her vi håndtere depenecy injection 
         protected override void OnStartup(StartupEventArgs e)
         {
-       
+
             base.OnStartup(e);
 
-            
+            // Repositories
+            IUserRepository userRepository = new UserRepository();
+            IProductRepository productRepository = new ProductRepository();
 
+            // Services
+            IMessage message = new Messages();
 
-            IUserRepository userRepository =
-                new UserRepository();
-
+            // Login
             Login login = new Login(userRepository);
 
-           
-            LoginViewModel loginViewModel =
-                new LoginViewModel(login);
+            // ViewModel
+            LoginViewModel loginViewModel = new LoginViewModel(login);
 
-           
-            LoginView loginView = new LoginView(loginViewModel);
+            // View
+            LoginView loginView = new LoginView(
+                loginViewModel,
+                productRepository,
+                message
+            );
 
-            // Angiver login-vinduet som programmets hovedvindue.
             MainWindow = loginView;
-
-            // Viser login-vinduet.
             loginView.Show();
         }
     }
