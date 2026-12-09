@@ -38,6 +38,7 @@ namespace My_PortA
             InitializeComponent();
 
             _login = login;
+            this.msg = msg;
             DataContext = this;
             _msg = msg;
             _sale = sale;
@@ -58,7 +59,7 @@ namespace My_PortA
         {
             if (!_login.IsCurrentUserAdmin())
             {
-                MessageBox.Show("Du har ikke adgang til brugeradministration.");
+                msg.ShowError("Du har ikke adgang til brugeradministration.");
                 return;
             }
             HomePageGrid.Visibility = Visibility.Collapsed;

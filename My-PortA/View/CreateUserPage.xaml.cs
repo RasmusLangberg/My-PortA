@@ -2,18 +2,28 @@ using System.Windows.Controls;
 using System.Windows;
 using My_PortA.Model;
 using My_PortA.ViewModel;
+using My_PortA.Services;
 
 namespace My_PortA.View;
 
 public partial class CreateUserPage : Page
 {
-    public CreateUserPage()
+    // Bruges til at vise fejl og information.
+    private readonly IMessage _message;
+
+    public CreateUserPage(IMessage message)
     {
         InitializeComponent();
+
+        // Gemmer beskedservicen, så siden kan bruge den.
+        _message = message;
     }
-    
-    
-    
+
+
+
+
+
+
     // Annullerer oprettelsen og går tilbage til den forrige side.
     private void Annuller_Click(
         object sender, System.Windows.RoutedEventArgs e)
@@ -35,7 +45,14 @@ public partial class CreateUserPage : Page
         // Finder den ViewModel, som siden har fået via DataContext.
         if (DataContext is not UserViewModel userViewModel)
         {
-            MessageBox.Show("Fejl, prøv igen.");
+            _message.ShowError("Fejl, prøv igen.");
+          
+            return;
+        }
+      
+        // ViewModel kontrollerer, om en rolle er valgt.
+        if (!userViewModel.CheckSelectedRole(RoleComboBox.SelectedIndex != -1))
+        {
             return;
         }
 
@@ -51,37 +68,22 @@ public partial class CreateUserPage : Page
         }
         else
         {
-            MessageBox.Show("Vælg en rolle.");
             return;
         }
-          // Kontrollerer, at de to indtastede adgangskoder er ens.
-          if (PasswordTextBox.Text != RepeatPasswordTextBox.Text)
-          {
-              MessageBox.Show("Adgangskoderne er ikke ens.");
-              return;
-          }
-        try
-        {
-            // ViewModel sender brugerens oplysninger til repository, som gemmer dem i databasen.
-            await userViewModel.CreateUser(
-                UsernameTextBox.Text,
-                FirstNameTextBox.Text,
-                LastNameTextBox.Text,
-                role,
-                PasswordTextBox.Text);
+         
+        // ViewModel gemmer brugeren og viser besked om resultatet.
+        bool oprettet = await userViewModel.CreateUser(
+            UsernameTextBox.Text,
+            FirstNameTextBox.Text,
+            LastNameTextBox.Text,
+            role,
+            PasswordInput.Password,
+            RepeatPasswordInput.Password);
 
-            MessageBox.Show("Brugeren er oprettet.");
-
-            // Vender tilbage til brugerlisten, når brugeren er gemt.
-            if (NavigationService.CanGoBack)
-            {
-                NavigationService.GoBack();
-            }
-        }
-        catch (Exception ex)
+        // Går kun tilbage, hvis brugeren blev oprettet.
+        if (oprettet && NavigationService.CanGoBack)
         {
-     
-            MessageBox.Show("Brugeren kunne ikke oprettes: " + ex.Message);
+            NavigationService.GoBack();
         }
     }
 }

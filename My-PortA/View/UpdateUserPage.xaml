@@ -5,8 +5,65 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:My_PortA.View"
       mc:Ignorable="d"
-      Title="UpdateUserPage" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+      Title="UpdateUserPage">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30" Background="White">
+            <StackPanel Width="450"
+                        HorizontalAlignment="Center">
+
+                <TextBlock Text="Rediger bruger"
+                           FontFamily="Verdana"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="SteelBlue"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <TextBlock Text="Brugernavn"/>
+                <TextBox x:Name="UsernameTextBox"
+                         Text="{Binding SelectedUser.Username}"
+                         Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Fornavn"/>
+                <TextBox x:Name="FirstNameTextBox"
+                         Text="{Binding SelectedUser.FirstName}"
+                         Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Efternavn"/>
+                <TextBox x:Name="LastNameTextBox"
+                         Text="{Binding SelectedUser.LastName}"
+                         Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Rolle"/>
+                <ComboBox x:Name="RoleComboBox"
+                          Height="30"
+                          Margin="0,5,0,10">
+                    <ComboBoxItem Content="Admin"/>
+                    <ComboBoxItem Content="Medarbejder"/>
+                </ComboBox>
+
+                <TextBlock Text="Adgangskode"/>
+                <TextBox x:Name="PasswordTextBox"
+                         Height="30" Margin="0,5,0,20"/>
+
+                <TextBlock Text="Gentag adgangskode"/>
+                <TextBox x:Name="RepeatPasswordTextBox"
+                         Height="30" Margin="0,5,0,20"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center">
+
+                <Button Content="Gem ændringer"
+                    Click="GemAendringer_Click"
+                    Width="150" Height="35" Margin="5"/>
+
+                <Button Content="Annuller"
+                     Click="Annuller_Click"
+                     Width="150" Height="35" Margin="5"/>
+
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </Page>

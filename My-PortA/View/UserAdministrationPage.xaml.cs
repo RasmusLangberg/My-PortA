@@ -3,6 +3,7 @@ using My_PortA.Database;
 using My_PortA.Repository;
 using My_PortA.ViewModel;
 using System.Windows;
+using My_PortA.Services;
 
 namespace My_PortA.View;
 
@@ -15,25 +16,24 @@ public partial class UserAdministrationPage : Page
         // Opretter et repository-objekt, som kan kontakte databasen.
         UserRepository userRepository = new UserRepository();
 
-        // Opretter ViewModel og giver den repository-objektet.
-        UserViewModel userViewModel = new UserViewModel(userRepository);
+        // Opretter beskedservicen (exceptions)
+        IMessage message = new Messages();
+
+
+        // Opretter ViewModel og giver den repository og beskedservice.
+        UserViewModel userViewModel = new UserViewModel(userRepository, message);
 
         // Sidens bindinger skal hente oplysninger fra denne ViewModel.
         DataContext = userViewModel;
 
-        // Henter brugerne, når siden bliver indlæst.
         Loaded += async (sender, e) =>
         {
-            try
-            {
-                await userViewModel.LoadUsers();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Kunne ikke hente brugerne: " + ex.Message);
-            }
+            await userViewModel.LoadUsers();
         };
     }
+
+
+
 
     // Når Tilbage trykkes, vises hovedmenuen igen.
     private void Tilbage_Click(
@@ -43,18 +43,64 @@ public partial class UserAdministrationPage : Page
             .VisHovedMenu();
     }
 
-    // Åbner formularen og giver den samme ViewModel som brugerlisten.
-    private void OpretBruger_Click(
-        object sender, System.Windows.RoutedEventArgs e)
-    {
-        CreateUserPage createUserPage = new CreateUserPage();
+
+
+
+    //Opretter CreateUserPage.
+    //Kaldes via Click="OpretBruger_Click" på knappen i UserAdministrationPage.xaml.
+   // Åbner formularen og giver den samme ViewModel som brugerlisten.
+   private void OpretBruger_Click(object sender, RoutedEventArgs e)
+   {
+        // Opretter siden og giver den en beskedservice.
+        CreateUserPage createUserPage = new CreateUserPage(new Messages());
+
+        // Overfører brugeradministrationssidens ViewModel til formularen.
         createUserPage.DataContext = DataContext;
-        NavigationService.Navigate(createUserPage);
+   
+       NavigationService.Navigate(createUserPage);
+   }
+
+
+
+
+
+    // Sletter den valgte bruger, hvis sletningen bekræftes.
+    private async void SletBruger_Click(object sender, RoutedEventArgs e)
+    {
+        UserViewModel viewModel = (UserViewModel)DataContext;
+
+        // ViewModel kontrollerer, om en bruger er valgt.
+        if (!viewModel.CheckSelectedUser())
+        {
+            return;
+        }
+
+        var svar = MessageBox.Show(
+            "Vil du slette " + viewModel.SelectedUser.Username + "?",
+            "Slet bruger",
+            MessageBoxButton.YesNo);
+
+        // ViewModel håndterer sletningen og viser besked om resultatet.
+        if (svar == MessageBoxResult.Yes)
+        {
+            await viewModel.DeleteUser();
+        }
     }
 
-    private void DataGrid_SelectionChanged(
-        object sender, SelectionChangedEventArgs e)
-    {
 
+
+
+
+    // Åbner redigeringssiden med den valgte bruger i samme ViewModel.
+    private void RedigerBruger_Click(object sender, RoutedEventArgs e)
+    {
+        UserViewModel viewModel = (UserViewModel)DataContext;
+
+        if (!viewModel.CheckSelectedUser())
+        {
+            return;
+        }
+
+        NavigationService.Navigate(new UpdateUserPage(viewModel));
     }
 }
