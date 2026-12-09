@@ -34,53 +34,51 @@ public partial class UpdateUserPage : Page
     }
 
 
-    // Henter de gemte oplysninger igen og går tilbage uden at gemme ændringerne.
+
+
+    // Henter de gemte oplysninger og går tilbage uden at gemme ændringerne.
     private async void Annuller_Click(object sender, RoutedEventArgs e)
     {
         UserViewModel viewModel = (UserViewModel)DataContext;
 
-        try
-        {
-            await viewModel.LoadUsers();
-            viewModel.SelectedUser = null;
+        bool hentet = await viewModel.LoadUsers();
 
-            if (NavigationService.CanGoBack)
-            {
-                NavigationService.GoBack();
-            }
-        }
-        catch (Exception ex)
+        // Bliver på siden, hvis listen ikke kunne hentes.
+        if (!hentet)
         {
-            MessageBox.Show("Kunne ikke hente brugerlisten: " + ex.Message);
+            return;
+        }
+
+        viewModel.SelectedUser = null;
+
+        if (NavigationService.CanGoBack)
+        {
+            NavigationService.GoBack();
         }
     }
+
+
+
 
     // Overfører felternes indhold til den valgte bruger og gemmer via ViewModel.
     private async void GemAendringer_Click(object sender, RoutedEventArgs e)
     {
         UserViewModel viewModel = (UserViewModel)DataContext;
 
-        if (viewModel.SelectedUser == null)
+        // ViewModel kontrollerer, om en bruger er valgt.
+        if (!viewModel.CheckSelectedUser())
         {
-            MessageBox.Show("Vælg en bruger.");
             return;
         }
 
-        if (PasswordTextBox.Text != RepeatPasswordTextBox.Text)
+        // ViewModel kontrollerer, om en rolle er valgt.
+        if (!viewModel.CheckSelectedRole(RoleComboBox.SelectedIndex != -1))
         {
-            MessageBox.Show("Adgangskoderne er ikke ens.");
             return;
         }
 
-        if (RoleComboBox.SelectedIndex == -1)
-        {
-            MessageBox.Show("Vælg en rolle.");
-            return;
-        }
 
-        try
-        {
-            User user = viewModel.SelectedUser;
+        User user = viewModel.SelectedUser;
 
             // Overfører oplysningerne fra felterne til brugerobjektet.
             user.Username = UsernameTextBox.Text.Trim();
@@ -98,21 +96,16 @@ public partial class UpdateUserPage : Page
 
             user.SetPassword(PasswordTextBox.Text);
 
-            // ViewModel kalder repository og henter den opdaterede liste.
-            await viewModel.UpdateUser();
+            // Går kun tilbage, hvis brugeren blev opdateret.
+            bool opdateret = await viewModel.UpdateUser(
+            PasswordTextBox.Text,
+            RepeatPasswordTextBox.Text);
 
-
-            MessageBox.Show("Brugeren er opdateret.");
-
-            if (NavigationService.CanGoBack)
+            if (opdateret && NavigationService.CanGoBack)
             {
                 NavigationService.GoBack();
             }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show("Kunne ikke opdatere brugeren: " + ex.Message);
-        }
+       
     }
 
 
