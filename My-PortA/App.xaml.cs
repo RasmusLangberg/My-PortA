@@ -19,7 +19,8 @@ namespace My_PortA
             "Connection Timeout=30;" +
             "Authentication=\"Active Directory Default\";";
 
-        // Denne metode bliver automatisk kaldt når programmet starter. Det er her vi håndtere depenecy injection -RL
+        // Denne metode bliver automatisk kaldt når programmet starter. Det er her vi håndtere depenecy injection -RL 
+        // det er også her vi skal istansisere alle vores viewmodels, så alle viewmodel bruger samme instans -RL
         protected override void OnStartup(StartupEventArgs e)
         {
 
@@ -36,9 +37,11 @@ namespace My_PortA
             // Login
             Login login = new Login(userRepository);
 
-            // ViewModel
+            // ViewModels
             ProductViewModel productViewModel = new ProductViewModel(productRepository,message);
+
             LoginViewModel loginViewModel = new LoginViewModel(login);
+
             SaleViewModel saleViewModel = new SaleViewModel(productViewModel,message,saleRepository);
 
             // View

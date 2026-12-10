@@ -10,7 +10,7 @@ namespace My_PortA.Model
 
         public List<Product> ShopppingCart { get; set; }
 
-        public DateTime DateOfSale { get; set; }
+        public DateTime DateOfSale { get; set; }    
 
     
 

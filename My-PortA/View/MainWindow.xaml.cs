@@ -38,7 +38,7 @@ namespace My_PortA
             InitializeComponent();
 
             _login = login;
-            this.msg = msg;
+            this._msg = msg;
             DataContext = this;
             _msg = msg;
             _sale = sale;
@@ -59,7 +59,7 @@ namespace My_PortA
         {
             if (!_login.IsCurrentUserAdmin())
             {
-                msg.ShowError("Du har ikke adgang til brugeradministration.");
+                _msg.ShowError("Du har ikke adgang til brugeradministration.");
                 return;
             }
             HomePageGrid.Visibility = Visibility.Collapsed;
@@ -88,7 +88,7 @@ namespace My_PortA
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
 
-            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale));
+            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale, SaleViewModel));
         }
     }
 }

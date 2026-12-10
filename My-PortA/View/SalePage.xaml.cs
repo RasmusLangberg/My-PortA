@@ -21,7 +21,7 @@ namespace My_PortA.View
     /// </summary>
     public partial class SalePage : Page
     {
-        private SaleViewModel viewModel;
+       
 
         private readonly ProductViewModel Product;
 
@@ -30,16 +30,14 @@ namespace My_PortA.View
         private readonly IMessage Msg;
 
 
-        public SalePage(ProductViewModel product, IMessage msg, ISaleRepository sale)
+        public SalePage(ProductViewModel product, IMessage msg, ISaleRepository sale, SaleViewModel sale1)
         {
             InitializeComponent();
             Product = product; 
             Msg = msg;
             Sale = sale;
-            
 
-            viewModel = new SaleViewModel(product,msg,sale);
-            DataContext = viewModel;
+            DataContext = sale1;
 
         }
 

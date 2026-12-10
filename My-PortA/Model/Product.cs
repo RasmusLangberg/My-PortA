@@ -47,7 +47,14 @@ namespace My_PortA.Model
             Size = size;
             Colour = colour;
             ProductID = id;
-        } 
+        }
 
+
+        public override string ToString()
+        {
+            return $"{Name}|{Category}|{Price}|{Size}|{Material}|{Colour}|{COO}|{ProductID}|{SKU}|{Description}|";
+        }
+    
+    
     }
 }

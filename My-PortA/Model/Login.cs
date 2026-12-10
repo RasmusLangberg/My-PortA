@@ -32,7 +32,7 @@ namespace My_PortA.Model
             }
 
             // Kontrollerer den indtastede adgangskode med den gemte adgangskode
-            if (user.Password != password)
+            if (user.Password != password )
             {
                 return false;
             }

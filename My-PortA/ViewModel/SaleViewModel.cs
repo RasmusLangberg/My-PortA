@@ -34,7 +34,7 @@ namespace My_PortA.ViewModel
 
 
 
-        private ObservableCollection<Product> _productsInCart;
+        private ObservableCollection<Product> _productsInCart = new ObservableCollection<Product>();
 
         public ObservableCollection<Product> ProductsInCart
         {
@@ -48,7 +48,7 @@ namespace My_PortA.ViewModel
 
         private DateTime _dateOfSale = DateTime.Now;
 
-      
+
 
         public decimal TotalPrice => ProductsInCart.Sum(p => p.Price);
 
