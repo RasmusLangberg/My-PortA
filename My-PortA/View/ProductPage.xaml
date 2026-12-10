@@ -51,7 +51,7 @@
             Height="35"
             Width="130"
             Margin="5"
-            Click="TilfoejProdukt_Click"/>
+            Click="AddProductClick"/>
 
             <Button Grid.Column="2"
             Content="Rediger produkt"
