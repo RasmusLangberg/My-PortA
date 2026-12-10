@@ -17,12 +17,16 @@ namespace My_PortA.View
     /// <summary>
     /// Interaction logic for ProductPage.xaml
     /// </summary>
+    /// 
     public partial class ProductPage : Page
     {
+        private ProductViewModel _viewModel;
+
         public ProductPage(ProductViewModel viewModel)
         {
             InitializeComponent();
 
+            _viewModel = viewModel;
             DataContext = viewModel;
         }
 
@@ -41,5 +45,21 @@ namespace My_PortA.View
 
         }
 
+        private void EditProductClick(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel.SelectedProduct == null)
+            {
+                _viewModel.EditProduct();
+                return;
+            }
+
+            _viewModel.EditProduct();
+            NavigationService.Navigate(new AddProductPage(_viewModel, true));
+        }
+
+        private void AddProductClick(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AddProductPage(_viewModel));
+        }
     }
 }
