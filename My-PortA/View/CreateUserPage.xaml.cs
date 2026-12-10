@@ -11,12 +11,15 @@ public partial class CreateUserPage : Page
     // Bruges til at vise fejl og information.
     private readonly IMessage _message;
 
-    public CreateUserPage(IMessage message)
+    public CreateUserPage(IMessage message) // UserviewModel userViewModel? RL
     {
         InitializeComponent();
 
         // Gemmer beskedservicen, så siden kan bruge den.
         _message = message;
+
+        //datacontext = Userviewmodel? RL
+
     }
 
 
