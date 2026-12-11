@@ -10,6 +10,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Navigation;
 
 namespace My_PortA.ViewModel
 {
@@ -31,6 +32,8 @@ namespace My_PortA.ViewModel
         private IMessage _message { get; }
 
         private ISaleRepository _saleRepository;
+
+       private  MainWindow _mainWindow;
 
 
 
@@ -76,7 +79,7 @@ namespace My_PortA.ViewModel
 
 
 
-        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale)
+        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale, MainWindow main)
         {
 
             ProductsListFromProductViewModel = productViewModel.Products;
@@ -85,13 +88,15 @@ namespace My_PortA.ViewModel
 
             _message = message;
 
+            _mainWindow = main;
+
             PurchaseProductsCommand = new RelayCommand(Parameter => PurchaseProducts());
 
             ClearShoppingcartCommand = new RelayCommand(Parameter => ClearShoppingcart());
 
             AddToBasketCommand = new RelayCommand(Parameter => AddProductToCart());
 
-
+            ReturnToMainMenuCommand = new RelayCommand(parameter => ReturnToMainMenu());
 
 
         }
@@ -182,7 +187,7 @@ namespace My_PortA.ViewModel
 
         public void ReturnToMainMenu()
         {
-
+            _mainWindow.VisHovedMenu();
         }
 
     }

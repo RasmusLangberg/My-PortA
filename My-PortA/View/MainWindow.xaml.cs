@@ -33,7 +33,7 @@ namespace My_PortA
         private readonly Login _login;
         public string CurrentUserInfo => $"{_login.CurrentUsername} - {_login.CurrentUserRole}";
 
-        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale   )
+        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale, ProductViewModel pro)
         {
             InitializeComponent();
 
@@ -43,13 +43,14 @@ namespace My_PortA
             _msg = msg;
             _sale = sale;
             productRepository = repo;
-            productViewModel = new ProductViewModel(repo, msg);
+            productViewModel = pro;
             SaleViewModel = saleViewModel;
         }
 
         // Skjuler Mainframe og viser hovedmenuens knapper igen
         public void VisHovedMenu()
         {
+            MainFrame.Content = null; // Rydder den nuværende side
             MainFrame.Visibility = Visibility.Collapsed;
             HomePageGrid.Visibility = Visibility.Visible;
         }
@@ -88,7 +89,7 @@ namespace My_PortA
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
 
-            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale, SaleViewModel));
+            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale, SaleViewModel,this));
         }
     }
 }
