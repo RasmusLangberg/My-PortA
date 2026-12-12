@@ -1,5 +1,5 @@
 ﻿using My_PortA.Model;
-using My_PortA.Navigation;
+
 using My_PortA.Repository;
 using My_PortA.Services;
 using My_PortA.View;
@@ -34,7 +34,7 @@ namespace My_PortA.ViewModel
 
         private ISaleRepository _saleRepository;
 
-        private INavigationService _navigationService;
+        
 
 
 
@@ -89,7 +89,7 @@ namespace My_PortA.ViewModel
 
             _message = message;
 
-           
+           ;
 
             PurchaseProductsCommand = new RelayCommand(Parameter => PurchaseProducts());
 
@@ -97,7 +97,7 @@ namespace My_PortA.ViewModel
 
             AddToBasketCommand = new RelayCommand(Parameter => AddProductToCart());
 
-            ReturnToMainMenuCommand = new RelayCommand(parameter => ReturnToMainMenu());
+            
 
 
         }
@@ -186,10 +186,7 @@ namespace My_PortA.ViewModel
             _productsInCart.Clear();
         }
 
-        public void ReturnToMainMenu()
-        {
-            _navigationService.NavigateToMainMenu();
-        }
+       
 
     }
 }
