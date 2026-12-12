@@ -1,4 +1,5 @@
 ﻿using My_PortA.Model;
+using My_PortA.Navigation;
 using My_PortA.Repository;
 using My_PortA.Services;
 using My_PortA.View;
@@ -33,7 +34,7 @@ namespace My_PortA.ViewModel
 
         private ISaleRepository _saleRepository;
 
-       private  MainWindow _mainWindow;
+        private INavigationService _navigationService;
 
 
 
@@ -79,7 +80,7 @@ namespace My_PortA.ViewModel
 
 
 
-        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale, MainWindow main)
+        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale)
         {
 
             ProductsListFromProductViewModel = productViewModel.Products;
@@ -88,7 +89,7 @@ namespace My_PortA.ViewModel
 
             _message = message;
 
-            _mainWindow = main;
+           
 
             PurchaseProductsCommand = new RelayCommand(Parameter => PurchaseProducts());
 
@@ -187,7 +188,7 @@ namespace My_PortA.ViewModel
 
         public void ReturnToMainMenu()
         {
-            _mainWindow.VisHovedMenu();
+            _navigationService.NavigateToMainMenu();
         }
 
     }

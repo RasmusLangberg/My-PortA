@@ -89,7 +89,7 @@ namespace My_PortA
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
 
-            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale, SaleViewModel,this));
+            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale, SaleViewModel));
         }
     }
 }
