@@ -1,9 +1,11 @@
-﻿using System.Windows;
-using My_PortA.Model;
+﻿using My_PortA.Model;
+
 using My_PortA.Repository;
 using My_PortA.Services;
 using My_PortA.View;
 using My_PortA.ViewModel;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace My_PortA
 {
@@ -26,10 +28,14 @@ namespace My_PortA
 
             base.OnStartup(e);
 
+
+            
+
             // Repositories
             IUserRepository userRepository = new UserRepository();
             IProductRepository productRepository = new ProductRepository();
             ISaleRepository saleRepository = new SaleRepository();
+           
 
             // Services
             IMessage message = new Messages();
@@ -42,12 +48,11 @@ namespace My_PortA
 
             LoginViewModel loginViewModel = new LoginViewModel(login);
 
-            SaleViewModel saleViewModel = new SaleViewModel(productViewModel,message,saleRepository,main);
+            SaleViewModel saleViewModel = new SaleViewModel(productViewModel,message,saleRepository);
 
-            MainWindow main = new MainWindow();
-
+           
             // View
-            LoginView loginView = new LoginView(loginViewModel,productRepository,message,saleViewModel,saleRepository);
+            LoginView loginView = new LoginView(loginViewModel,productRepository,message,saleViewModel,saleRepository, productViewModel);
 
             MainWindow = loginView;
             loginView.Show();
