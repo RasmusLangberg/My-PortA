@@ -62,11 +62,11 @@ namespace My_PortA.Repository
 
             while (await reader.ReadAsync()) // samler dataen op og opretter objekt
             {
-                string SKU = reader.GetString(reader.GetOrdinal("SKU"));
                 int id = reader.GetInt32(reader.GetOrdinal("id"));
+                string SKU = reader.GetString(reader.GetOrdinal("SKU"));
                 string Name = reader.GetString(reader.GetOrdinal("Name"));
                 decimal Price = reader.GetDecimal(reader.GetOrdinal("Price"));
-                string Catagory = reader.GetString(reader.GetOrdinal("Catagory"));
+                string Catagory = reader.GetString(reader.GetOrdinal("Category"));
                 string Size = reader.GetString(reader.GetOrdinal("Size"));
                 string Description = reader.GetString(reader.GetOrdinal("Description"));
                 string Material = reader.GetString(reader.GetOrdinal("Material"));
