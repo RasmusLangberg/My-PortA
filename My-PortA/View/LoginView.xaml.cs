@@ -11,25 +11,24 @@ namespace My_PortA.View
         private readonly LoginViewModel _loginViewModel;
 
         private readonly ProductViewModel _productViewModel;
-
-        private  IProductRepository _productRepository;
-
+        private IProductRepository _productRepository;
         private ISaleRepository _saleRepository;
-
-        
         private SaleViewModel _saleViewModel;
-
         private readonly IMessage _msg;
 
         // Constructor modtager LoginViewModel.
-        public LoginView(LoginViewModel loginViewModel, IProductRepository productRepository, IMessage msg, SaleViewModel sale, ISaleRepository saleRepo, ProductViewModel productViewModel)
+        public LoginView(
+            LoginViewModel loginViewModel,
+            IProductRepository productRepository,
+            IMessage msg,
+            SaleViewModel sale,
+            ISaleRepository saleRepo,
+            ProductViewModel productViewModel)
         {
             InitializeComponent();
 
             _productRepository = productRepository;
-
-            _productViewModel = productViewModel; 
-
+            _productViewModel = productViewModel;
             _msg = msg;
 
             // Gemmer ViewModel så vinduet kan bruge den
@@ -38,41 +37,28 @@ namespace My_PortA.View
             // Gør ViewModel til DataContext for vinduet
             DataContext = _loginViewModel;
 
+            // Lytter efter succesfuldt login
+            _loginViewModel.LoginSucceeded += LoginViewModel_LoginSucceeded;
+
             _saleViewModel = sale;
-            
             _saleRepository = saleRepo;
         }
 
-        // Metode der bliver kaldt når brugeren trykker på Log ind
-        private async void LogInButton_Click(object sender, RoutedEventArgs e)
+        // Åbner MainWindow efter succesfuldt login
+        private void LoginViewModel_LoginSucceeded()
         {
-            // Henter brugernavnet fra tekstfeltet.
-            _loginViewModel.Username = UsernameTextBox.Text;
+            MainWindow mainWindow = new MainWindow( _loginViewModel.LoginInstance,  _productRepository,     _msg, _saleViewModel,_saleRepository, _productViewModel);
 
-            // Henter adgangskoden fra PasswordBox.
-            string password = PasswordBox.Password;
+            Application.Current.MainWindow = mainWindow;
+            mainWindow.Show();
+            Close();
+        }
 
-            // Kalder ViewModel og afventer resultatet af loginforsøget
-            await _loginViewModel.Login(password);
 
-            // Hvis der er en fejlbesked, vises den i login-vinduet.
-            if (!string.IsNullOrEmpty(_loginViewModel.ErrorMessage))
-            {
-                ErrorTextBlock.Text = _loginViewModel.ErrorMessage;
-                ErrorTextBlock.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                ErrorTextBlock.Visibility = Visibility.Collapsed;
-
-                // Åbner hovedvinduet efter succesfuldt login
-                MainWindow mainWindow = new MainWindow(_loginViewModel.LoginInstance, _productRepository,_msg, _saleViewModel, _saleRepository, _productViewModel);
-                Application.Current.MainWindow = mainWindow;
-                mainWindow.Show();
-
-                // Lukker login-vinduet
-                Close();
-            }
+        //overfører adgangskoden fra PasswordBox til ViewModel
+        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            _loginViewModel.Password = PasswordBox.Password;
         }
     }
 }

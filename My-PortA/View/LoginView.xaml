@@ -37,6 +37,7 @@
                            Margin="0,0,0,5"/>
 
                 <TextBox x:Name="UsernameTextBox"
+                         Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                          Height="38"
                          FontSize="14"
                          Padding="8"
@@ -48,6 +49,7 @@
                            Margin="0,0,0,5"/>
 
                 <PasswordBox x:Name="PasswordBox"
+                             PasswordChanged="PasswordBox_PasswordChanged"
                              Height="38"
                              FontSize="14"
                              Padding="8"
@@ -56,7 +58,7 @@
                 <!-- Login-knap -->
                 <Button x:Name="LoginButton"
                         Content="Log ind"
-                        Click="LogInButton_Click"
+                        Command="{Binding LoginCommand}"
                         Height="40"
                         FontSize="15"
                         FontWeight="SemiBold"
@@ -67,13 +69,12 @@
 
                 <!-- Fejlbesked vises ved forkert login -->
                 <TextBlock x:Name="ErrorTextBlock"
-                           Text=""
-                           Foreground="Red"
-                           FontSize="13"
-                           TextWrapping="Wrap"
-                           HorizontalAlignment="Center"
-                           Margin="0,15,0,0"
-                           Visibility="Collapsed"/>
+                        Text="{Binding ErrorMessage}"
+                        Foreground="Red"
+                        FontSize="13"
+                        TextWrapping="Wrap"
+                        HorizontalAlignment="Center"
+                        Margin="0,15,0,0"/>
 
             </StackPanel>
 
