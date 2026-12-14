@@ -112,9 +112,14 @@ public class UserViewModel : NotifyPropertyChanged
             _message.ShowInfo("Brugeren er oprettet.");
             return true;
         }
-        catch (Exception ex)
+        catch (ArgumentException ex)
         {
-            _message.ShowError("Brugeren kunne ikke oprettes: " + ex.Message);
+            _message.ShowError(ex.Message);
+            return false;
+        }
+        catch (Exception)
+        {
+            _message.ShowError("Brugeren kunne ikke oprettes. Prøv igen.");
             return false;
         }
     }
@@ -207,9 +212,15 @@ public class UserViewModel : NotifyPropertyChanged
         {
             await _userRepository.UpdateUser(SelectedUser);
         }
-        catch (Exception ex)
+        catch (ArgumentException ex)
         {
-            _message.ShowError("Kunne ikke opdatere brugeren: " + ex.Message);
+            _message.ShowError(ex.Message);
+            return false;
+        }
+
+        catch (Exception)
+        {
+            _message.ShowError("Brugeren kunne ikke opdateres. Prøv igen.");
             return false;
         }
 
