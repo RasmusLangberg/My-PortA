@@ -141,7 +141,7 @@ namespace My_PortA.ViewModel
 
             AddProductCommand = new RelayCommand(parameter => AddProduct());
 
-            LoadProducts();
+          LoadProducts();
         }
 
 
@@ -193,20 +193,25 @@ namespace My_PortA.ViewModel
             _message.ShowInfo("Produkt(erne) er blevet oprettet");
         }
 
-        
+
 
         public async Task LoadProducts()
         {
-            
-           List<Product> products = await _repository.ReadAll(); // tager listen som Readall retunere, og ligger den ind i en ny liste inde i denne metode. 
-
-            Products.Clear(); // vi fjerne alle producter fra listen hvis der var nogle, så det stemmer overens med database (burde være tom når vi starter programmet)
-
-            foreach (Product product in products)
+            try
             {
-                Products.Add(product); // så indsætter vi alle produkter fra dataenbasen på vores obserablecolletion
-            }
+                List<Product> products = await _repository.ReadAll();
 
+                Products.Clear();
+
+                foreach (Product product in products)
+                {
+                    Products.Add(product);
+                }
+            }
+            catch (Exception ex)
+            {
+                _message.ShowInfo($"Fejl ved indlæsning af produkter: {ex.Message}");
+            }
         }
 
     }

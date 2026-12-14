@@ -35,7 +35,10 @@ namespace My_PortA
             IUserRepository userRepository = new UserRepository();
             IProductRepository productRepository = new ProductRepository();
             ISaleRepository saleRepository = new SaleRepository();
+
+            // Load from Database
            
+
 
             // Services
             IMessage message = new Messages();
