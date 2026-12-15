@@ -36,7 +36,7 @@ namespace My_PortA.ViewModel
             get { return _name; }
             set
             {  
-                if(Name.Length < 100)
+                if(value.Length < 100)
                 {
                     _name = value;
                     OnPropertyChanged(nameof(Name));
@@ -56,7 +56,7 @@ namespace My_PortA.ViewModel
             get { return _category; }
             set
             {
-                if (Category.Length < 50) 
+                if (value.Length < 50) 
                 {
                     _category = value;
                     OnPropertyChanged(nameof(Category));
@@ -77,11 +77,16 @@ namespace My_PortA.ViewModel
             get { return _price; }
             set
             {
-               
-                
-                
-                _price = value;
-                OnPropertyChanged(nameof(Price));
+                try
+                {
+                    _price = value;
+                    OnPropertyChanged(nameof(Price));
+
+                }
+                catch 
+                {
+                    _message.ShowError("Du skal indtaske et tal");
+                }       
             }
         }
 
@@ -91,8 +96,16 @@ namespace My_PortA.ViewModel
             get { return _quantity; }
             set
             {
-                _quantity = value;
-                OnPropertyChanged(nameof(Quantity));
+                try
+                {
+                    _quantity = value;
+                    OnPropertyChanged(nameof(Quantity));
+                }
+                catch
+                {
+                    _message.ShowError("Du skal indtaske et tal");
+                }
+                
             }
         }
 
@@ -102,8 +115,18 @@ namespace My_PortA.ViewModel
             get { return _coo; }
             set
             {
-                _coo = value;
-                OnPropertyChanged(nameof(COO));
+
+                if (value.Length < 50) 
+                {
+                    _coo = value;
+                    OnPropertyChanged(nameof(COO));
+                }
+                else
+                {
+                    _message.ShowError("Max 50 tegn");
+                }
+                
+                
             }
         }
 
@@ -113,8 +136,18 @@ namespace My_PortA.ViewModel
             get { return _description; }
             set
             {
-                _description = value;
-                OnPropertyChanged(nameof(Description));
+               
+                if(value.Length < 200)
+                {
+                    _description = value;
+                    OnPropertyChanged(nameof(Description));
+                }
+                else
+                {
+                    _message.ShowError("Max 200 tegn");
+                }
+                
+                
             }
         }
 
@@ -124,8 +157,19 @@ namespace My_PortA.ViewModel
             get { return _colour; }
             set
             {
-                _colour = value;
-                OnPropertyChanged(nameof(Colour));
+
+                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit))
+                {
+                    _message.ShowError("Et tal er ikke en farve");
+                    
+                }
+                else
+                {
+                    _colour = value;
+                    OnPropertyChanged(nameof(Colour));
+                }
+
+                
             }
         }
 
@@ -135,8 +179,16 @@ namespace My_PortA.ViewModel
             get { return _material; }
             set
             {
-                _material = value;
-                OnPropertyChanged(nameof(Material));
+                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit))
+                {
+                    _message.ShowError("Et tal er ikke et slags martiale");
+
+                }
+                else
+                {
+                    _material = value;
+                    OnPropertyChanged(nameof(Material));
+                }
             }
         }
 
@@ -146,8 +198,19 @@ namespace My_PortA.ViewModel
             get { return _size; }
             set
             {
-                _size = value;
-                OnPropertyChanged(nameof(Size));
+
+                if (value.Length < 30) 
+                {
+                    _size = value;
+                    OnPropertyChanged(nameof(Size));
+
+
+                }
+                else
+                {
+                    _message.ShowError("Størelse må max være 30 tegn");
+                }
+               
             }
         }
 
