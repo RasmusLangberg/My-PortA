@@ -2,6 +2,7 @@
 using My_PortA.Repository;
 using My_PortA.Services;
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -34,9 +35,16 @@ namespace My_PortA.ViewModel
         {
             get { return _name; }
             set
-            {
-                _name = value;
-                OnPropertyChanged(nameof(Name));
+            {  
+                if(Name.Length < 100)
+                {
+                    _name = value;
+                    OnPropertyChanged(nameof(Name));
+                }
+                else
+                {
+                    _message.ShowError("Navnet skal være under 100 tegn");
+                }  
             }
         }
 
@@ -48,8 +56,18 @@ namespace My_PortA.ViewModel
             get { return _category; }
             set
             {
-                _category = value;
-                OnPropertyChanged(nameof(Category));
+                if (Category.Length < 50) 
+                {
+                    _category = value;
+                    OnPropertyChanged(nameof(Category));
+
+                }
+                else
+                {
+                    _message.ShowError("Navnet skal være under 50 tegn");
+                }
+                
+                
             }
         }
 
@@ -59,6 +77,9 @@ namespace My_PortA.ViewModel
             get { return _price; }
             set
             {
+               
+                
+                
                 _price = value;
                 OnPropertyChanged(nameof(Price));
             }
@@ -145,7 +166,7 @@ namespace My_PortA.ViewModel
         }
 
 
-        public void CreateProduct()
+        public async void CreateProduct()
         {
             var ProductCount = Quantity;
 
@@ -182,15 +203,22 @@ namespace My_PortA.ViewModel
 
                 var id = product.ProductID; // trækker id ud at det nye product som er oprettet (id bliver lavet ved hvert instans i constructor)
 
-                _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour ); // til databasen, som opretter objektet permenent
+                await _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour ); // til databasen, som opretter objektet permenent
 
                 
                 Products.Add(product);
         
             }
+            if (ProductCount == 1) 
+            {
+                _message.ShowInfo("Produktet er blevet oprettet");
 
-
-            _message.ShowInfo("Produkt(erne) er blevet oprettet");
+            }
+            else
+            {
+                _message.ShowInfo("Produkterne er blevet oprettet");
+            }
+            
         }
 
 
