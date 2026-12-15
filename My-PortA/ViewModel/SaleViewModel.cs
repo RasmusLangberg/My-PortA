@@ -74,8 +74,16 @@ namespace My_PortA.ViewModel
             get { return _quantity; }
             set
             {
-                _quantity = value;
-                OnPropertyChanged(nameof(Quantity));
+                try
+                {
+                    _quantity = value;
+                    OnPropertyChanged(nameof(Quantity));
+                }
+                catch
+                {
+                    _message.ShowError("Antal skal være et tal");
+                }
+                
             }
         }
 
