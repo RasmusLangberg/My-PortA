@@ -36,7 +36,7 @@ namespace My_PortA.Repository
 
         public async Task DeleteProduct(int id)
         {
-            DatabaseConnection.OpenConnectionAsync();
+           await DatabaseConnection.OpenConnectionAsync();
 
             using var command = new SqlCommand("UspDeleteProduct", DatabaseConnection.Connection);
 

@@ -10,9 +10,9 @@ namespace My_PortA.Repository
     {
         public async Task AddSaleToDatabase(DateTime dateOfSale, Decimal totalPrice)
         {
-            DatabaseConnection.OpenConnectionAsync();
+            await DatabaseConnection.OpenConnectionAsync();
 
-            using var Command = new SqlCommand("UspAddSaleToDatabase")
+            using var Command = new SqlCommand("UspAddSaleToDatabase",DatabaseConnection.Connection)
             {
                 CommandType = System.Data.CommandType.StoredProcedure
             };
@@ -27,3 +27,4 @@ namespace My_PortA.Repository
         }
     }
 }
+    

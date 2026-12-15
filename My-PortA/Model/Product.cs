@@ -52,7 +52,7 @@ namespace My_PortA.Model
 
         public override string ToString()
         {
-            return $"{Name}|{Category}|{Price}|{Size}|{Material}|{Colour}|{COO}|{ProductID}|{SKU}|{Description}|";
+            return $" NAME: {Name}\n CATEGORY: {Category}\n PRICE: {Price}\n SIZE: {Size}\n MATERIAL: {Material}\n COLOUR: {Colour}\n COUNTRY OF ORIGIN: {COO}\n PRODUCT ID {ProductID}\n SKU: {SKU}\n DESCIRPTION: {Description}";
         }
     
     

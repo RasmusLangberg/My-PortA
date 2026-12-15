@@ -139,13 +139,13 @@ namespace My_PortA.ViewModel
 
             Products = new ObservableCollection<Product>();
 
-            AddProductCommand = new RelayCommand(parameter => AddProduct());
+            AddProductCommand = new RelayCommand(parameter => CreateProduct());
 
           LoadProducts();
         }
 
 
-        public void AddProduct()
+        public void CreateProduct()
         {
             var ProductCount = Quantity;
 

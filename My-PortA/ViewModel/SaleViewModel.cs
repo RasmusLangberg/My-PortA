@@ -34,6 +34,7 @@ namespace My_PortA.ViewModel
 
         private ISaleRepository _saleRepository;
 
+        private IProductRepository _productRepository;
         
 
 
@@ -80,7 +81,7 @@ namespace My_PortA.ViewModel
 
 
 
-        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale)
+        public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale, IProductRepository productRepository)
         {
 
             ProductsListFromProductViewModel = productViewModel.Products;
@@ -89,7 +90,7 @@ namespace My_PortA.ViewModel
 
             _message = message;
 
-           ;
+           _productRepository = productRepository;
 
             PurchaseProductsCommand = new RelayCommand(Parameter => PurchaseProducts());
 
@@ -102,7 +103,7 @@ namespace My_PortA.ViewModel
 
         }
 
-        public void PurchaseProducts()
+        public async void PurchaseProducts()
         {
             if (ProductsInCart.Count != 0 ) 
             {
@@ -113,7 +114,7 @@ namespace My_PortA.ViewModel
 
                 var sale = new Sale(SoldProducts, TotalPrice);
 
-                _saleRepository.AddSaleToDatabase(_dateOfSale, TotalPrice); //tilføjer tidspunkt og fulde pris til databasen, så man kan så det op senere eller lave månedopgørelse -RL
+                await _saleRepository.AddSaleToDatabase(_dateOfSale, TotalPrice); //tilføjer tidspunkt og fulde pris til databasen, så man kan så det op senere eller lave månedopgørelse -RL
 
 
                 foreach (var cartProduct in ProductsInCart) // Går igenem ProductsInCart én vare ad gangen og leder efter samme ProductID i lagerlisten, og sletter fra lageret -RL
@@ -122,7 +123,9 @@ namespace My_PortA.ViewModel
 
                     if (stockProduct != null)
                     {
-                        ProductsListFromProductViewModel.Remove(stockProduct);
+                             ProductsListFromProductViewModel.Remove(stockProduct);
+                       await _productRepository.DeleteProduct(stockProduct.ProductID);
+
                     }
                 }
 
@@ -151,23 +154,21 @@ namespace My_PortA.ViewModel
                 {
 
 
-                    var matchingProducts = ProductsListFromProductViewModel.Where(p => p.Name == product.Name); 
+                    var matchingProducts = ProductsListFromProductViewModel.Where(p => p.Name == product.Name);
 
-
-                    foreach (var matchingProduct in matchingProducts)
-                    { 
-                        ProductsInCart.Add(matchingProduct);
+                    foreach (var matchingProduct in matchingProducts) 
+                    {
+                        for(int i = 1; i < Quantity; i++)
+                        {
+                           ProductsInCart.Add(matchingProduct);
+                        }
+                       
                     }
-
-                
-                    _message.ShowInfo("Dine produkter er blevet tilføjet til kurven");
-               
                 
                 }
                 else
                 {
-                    ProductsInCart.Add(product);
-                    _message.ShowInfo("Dit produkt er blevet tilføjet til kurven");
+                    ProductsInCart.Add(product);    
                 }
             
             }
@@ -177,13 +178,14 @@ namespace My_PortA.ViewModel
             }
 
 
-            
+            OnPropertyChanged(nameof(TotalPrice)); // opdatere prisen
 
         }
 
         public void ClearShoppingcart()
         {
             _productsInCart.Clear();
+            OnPropertyChanged(nameof(TotalPrice)); // opdatere prisen
         }
 
        

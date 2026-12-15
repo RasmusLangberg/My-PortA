@@ -12,13 +12,13 @@
         <Viewbox Stretch="Uniform">
             <Grid Height="411" Width="756">
 
-                <ListBox HorizontalAlignment="Left" VerticalAlignment="Top" ItemsSource="{Binding ProductsListFromProductViewModel}" Height="310" Width="391" Margin="11,45,0,0"/>
-                <ListBox HorizontalAlignment="Right" VerticalAlignment="Top" ItemsSource="{Binding ProductsInCart}" Height="310" Width="307" Margin="0,45,10,0"/>
+                <ListBox FontSize="20" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" ItemsSource="{Binding ProductsListFromProductViewModel}" SelectedItem="{Binding SelectedProduct}" Height="310" Width="391" Margin="11,45,0,0"/>
+                <ListBox FontSize="20" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Top" ItemsSource="{Binding ProductsInCart}" Height="310" Width="307" Margin="0,45,10,0"/>
 
                 <Button FontFamily="Segoe UI" Background="SteelBlue" Foreground="WhiteSmoke" BorderThickness="0" FontWeight="Bold" FontSize="12" Content="Ryd kurv" Command="{Binding ClearShoppingcartCommand}" HorizontalAlignment="Left" Margin="116,0,0,12" VerticalAlignment="Bottom" Height="33" Width="92"/>
                 <Button FontFamily="Segoe UI" Background="SteelBlue" Foreground="WhiteSmoke" BorderThickness="0" FontWeight="Bold" FontSize="12" Content="Tilføj til kurv" Command="{Binding AddToBasketCommand}" HorizontalAlignment="Left" Margin="223,366,0,0" VerticalAlignment="Top" Height="33" Width="92"/>
                 <Button FontFamily="Segoe UI" Background="SteelBlue" Foreground="WhiteSmoke" BorderThickness="0" FontWeight="Bold" FontSize="12" Content="Køb" Command="{Binding PurchaseProductsCommand}" HorizontalAlignment="Left" Margin="439,0,0,12" VerticalAlignment="Bottom" Height="33" Width="92" />
-                <Button FontFamily="Segoe UI" Background="SteelBlue" Foreground="WhiteSmoke" BorderThickness="0" FontWeight="Bold" FontSize="12" Content="Tilbage" Command="{Binding ReturnToMainMenuCommand}" HorizontalAlignment="Left" Margin="10,0,0,12" VerticalAlignment="Bottom" Height="33" Width="92" />
+                <Button FontFamily="Segoe UI" Background="SteelBlue" Foreground="WhiteSmoke" BorderThickness="0" FontWeight="Bold" FontSize="12" Content="Tilbage" Command="{Binding ReturnToMainMenuCommand}" HorizontalAlignment="Left" Margin="10,0,0,12" VerticalAlignment="Bottom" Height="33" Width="92" Click="Button_Click" />
 
                 <TextBlock FontSize="20" HorizontalAlignment="Right" Margin="0,0,0,15" TextWrapping="Wrap" Text="Pris i alt: ___________,-DKK" VerticalAlignment="Bottom"/>
                 <TextBlock FontSize="15" HorizontalAlignment="Right" Margin="0,0,55,17" TextWrapping="Wrap" Text="{Binding TotalPrice}" VerticalAlignment="Bottom" Width="86" />

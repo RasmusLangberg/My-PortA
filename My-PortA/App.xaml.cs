@@ -51,7 +51,7 @@ namespace My_PortA
 
             LoginViewModel loginViewModel = new LoginViewModel(login);
 
-            SaleViewModel saleViewModel = new SaleViewModel(productViewModel,message,saleRepository);
+            SaleViewModel saleViewModel = new SaleViewModel(productViewModel,message,saleRepository,productRepository);
 
            
             // View
