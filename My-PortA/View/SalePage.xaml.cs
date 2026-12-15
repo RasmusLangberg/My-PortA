@@ -29,16 +29,19 @@ namespace My_PortA.View
 
         private readonly IMessage Msg;
 
+        private MainWindow _mainWindow;
+
        
 
 
-        public SalePage(ProductViewModel product, IMessage msg, ISaleRepository sale, SaleViewModel sale1 )
+        public SalePage(ProductViewModel product, IMessage msg, ISaleRepository sale, SaleViewModel sale1, MainWindow main )
         {
             InitializeComponent();
             Product = product; 
             Msg = msg;
             Sale = sale;
            
+            _mainWindow = main;
 
             DataContext = sale1;
 
@@ -48,7 +51,7 @@ namespace My_PortA.View
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            
+            _mainWindow.VisHovedMenu();
         }
     }
 }
