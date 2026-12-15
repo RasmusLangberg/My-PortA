@@ -85,7 +85,7 @@ namespace My_PortA.ViewModel
                 }
                 catch 
                 {
-                    _message.ShowError("Du skal indtaske et tal");
+                    _message.ShowError("Du skal indtaste et tal");
                 }       
             }
         }
@@ -99,11 +99,11 @@ namespace My_PortA.ViewModel
                 try
                 {
                     _quantity = value;
-                    OnPropertyChanged(nameof(Quantity));
+                    OnPropertyChanged(nameof(Quantity)); 
                 }
                 catch
                 {
-                    _message.ShowError("Du skal indtaske et tal");
+                    _message.ShowError("Du skal indtaste et tal");
                 }
                 
             }
@@ -158,7 +158,7 @@ namespace My_PortA.ViewModel
             set
             {
 
-                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit))
+                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit)) // hvis der ikke er tomme mellemrum eller indput værden ikke er et tal -RL
                 {
                     _message.ShowError("Et tal er ikke en farve");
                     

@@ -74,18 +74,11 @@ public class UserViewModel : NotifyPropertyChanged
 
 
     // Opretter en ny bruger og sender oplysningerne til repository.
-    public async Task<bool> CreateUser(
-        string username,
-        string firstName,
-        string lastName,
-        UserRole role,
-        string password,
-        string repeatPassword)
+    public async Task<bool> CreateUser(string username,string firstName,string lastName, UserRole role,string password,string repeatPassword)
     {
-        if (string.IsNullOrWhiteSpace(username) ||
-            string.IsNullOrWhiteSpace(firstName) ||
-            string.IsNullOrWhiteSpace(lastName) ||
-            string.IsNullOrWhiteSpace(password))
+        
+        
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) ||string.IsNullOrWhiteSpace(password))
         {
             _message.ShowError("Alle felter skal udfyldes.");
             return false;
@@ -98,14 +91,10 @@ public class UserViewModel : NotifyPropertyChanged
             return false;
         }
 
+
         try
         {
-            User user = new User(
-                username.Trim(),
-                firstName.Trim(),
-                lastName.Trim(),
-                role,
-                password);
+            User user = new User(username.Trim(), firstName.Trim(), lastName.Trim(), role, password);
 
             await _userRepository.CreateUser(user);
 
@@ -199,10 +188,7 @@ public class UserViewModel : NotifyPropertyChanged
             return false;
         }
 
-        if (string.IsNullOrWhiteSpace(SelectedUser.Username) ||
-            string.IsNullOrWhiteSpace(SelectedUser.FirstName) ||
-            string.IsNullOrWhiteSpace(SelectedUser.LastName) ||
-            string.IsNullOrWhiteSpace(SelectedUser.Password))
+        if (string.IsNullOrWhiteSpace(SelectedUser.Username) || string.IsNullOrWhiteSpace(SelectedUser.FirstName) || string.IsNullOrWhiteSpace(SelectedUser.LastName) || string.IsNullOrWhiteSpace(SelectedUser.Password))
         {
             _message.ShowError("Alle felter skal udfyldes.");
             return false;
