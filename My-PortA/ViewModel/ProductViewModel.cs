@@ -152,8 +152,8 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private string? _colour;
-        public string? Colour
+        private string _colour;
+        public string Colour
         {
             get { return _colour; }
             set
@@ -163,6 +163,10 @@ namespace My_PortA.ViewModel
                 {
                     _message.ShowError("Et tal er ikke en farve");
                     
+                }
+                else if(value.Length > 50)
+                {
+                    _message.ShowError("max 50 tegn");
                 }
                 else
                 {
@@ -174,8 +178,8 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private string? _material;
-        public string? Material
+        private string _material;
+        public string Material
         {
             get { return _material; }
             set
@@ -184,6 +188,10 @@ namespace My_PortA.ViewModel
                 {
                     _message.ShowError("Et tal er ikke et slags martiale");
 
+                }
+                else if (value.Length > 50)
+                {
+                    _message.ShowError("max 50 tegn");
                 }
                 else
                 {
@@ -321,7 +329,7 @@ namespace My_PortA.ViewModel
 
             if(SelectedItem != null)
             {
-                await _repository.UpdateProduct(p.ProductID, p.SKU, Name, Price, Category, Size, Description, Material, COO);
+                await _repository.UpdateProduct(p.ProductID, p.SKU, Name, Price, Category, Size, Description, Material, COO, Colour);
                 await LoadProducts();
             }
            else

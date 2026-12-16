@@ -10,7 +10,7 @@ namespace My_PortA.Repository
     {
         Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, int id, string Colour);
 
-        Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material,string COO);
+        Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material,string COO, string Colour);
 
         Task<List<Product>> ReadAll();
 

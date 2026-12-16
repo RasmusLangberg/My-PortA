@@ -80,7 +80,7 @@ namespace My_PortA.Repository
                return products;
         }
 
-        public async Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO)
+        public async Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, string colour)
         {
             DatabaseConnection.OpenConnectionAsync();
 
@@ -88,15 +88,17 @@ namespace My_PortA.Repository
 
             command.CommandType = System.Data.CommandType.StoredProcedure;
 
+
+            command.Parameters.AddWithValue("Id", Id);
             command.Parameters.AddWithValue("SKU", SKU);
             command.Parameters.AddWithValue("Name", Name);
-            command.Parameters.AddWithValue("Price", Name);
+            command.Parameters.AddWithValue("Price", Price);
             command.Parameters.AddWithValue("Catagory", Catagory); 
             command.Parameters.AddWithValue("Size", Size);
             command.Parameters.AddWithValue("Description", Description);
             command.Parameters.AddWithValue("Material", Material);
             command.Parameters.AddWithValue("COO", COO);
-            command.Parameters.AddWithValue("Id", Id);
+            command.Parameters.AddWithValue("Colour", colour);
 
 
             await command.ExecuteNonQueryAsync();
