@@ -30,6 +30,41 @@ public class UserViewModel : NotifyPropertyChanged
         }
     }
 
+    public RelayCommand UpdateUserCommand { get; }
+
+    public event Action? UpdateSucceeded;
+
+    private UserRole _selectedRole;
+    public UserRole SelectedRole
+    {
+        get { return _selectedRole; }
+        set
+        {
+            _selectedRole = value;
+            OnPropertyChanged(nameof(SelectedRole));
+        }
+    }
+    private string _password = "";
+    public string Password
+    {
+        get { return _password; }
+        set
+        {
+            _password = value;
+            OnPropertyChanged(nameof(Password));
+        }
+    }
+    private string _repeatPassword = "";
+    public string RepeatPassword
+    {
+        get { return _repeatPassword; }
+        set
+        {
+            _repeatPassword = value;
+            OnPropertyChanged(nameof(RepeatPassword));
+        }
+    }
+
 
 
 
@@ -39,6 +74,11 @@ public class UserViewModel : NotifyPropertyChanged
     {
         _userRepository = userRepository;
         _message = message;
+
+        UpdateUserCommand = new RelayCommand(async (parameter) =>
+        {
+            bool opdateret = await UpdateUser(Password, RepeatPassword);
+        });
     }
 
 
@@ -170,7 +210,21 @@ public class UserViewModel : NotifyPropertyChanged
     }
 
 
+    public void SetUserDetails( string username, string firstName, string lastName, UserRole role, string password)
+    {
+        if (SelectedUser == null)
+        {
+            _message.ShowError("Vælg en bruger.");
+            return;
 
+        }
+
+        SelectedUser.Username = username.Trim();
+        SelectedUser.FirstName = firstName.Trim();
+        SelectedUser.LastName = lastName.Trim();
+        SelectedUser.Role = role;
+        SelectedUser.SetPassword(password);
+    }
 
     // Opdaterer den valgte bruger og viser besked om resultatet.
     public async Task<bool> UpdateUser(string password,string repeatPassword)
@@ -188,7 +242,10 @@ public class UserViewModel : NotifyPropertyChanged
             return false;
         }
 
-        if (string.IsNullOrWhiteSpace(SelectedUser.Username) || string.IsNullOrWhiteSpace(SelectedUser.FirstName) || string.IsNullOrWhiteSpace(SelectedUser.LastName) || string.IsNullOrWhiteSpace(SelectedUser.Password))
+        if (string.IsNullOrWhiteSpace(SelectedUser.Username) || 
+            string.IsNullOrWhiteSpace(SelectedUser.FirstName) || 
+            string.IsNullOrWhiteSpace(SelectedUser.LastName) || 
+            string.IsNullOrWhiteSpace(SelectedUser.Password))
         {
             _message.ShowError("Alle felter skal udfyldes.");
             return false;
@@ -196,6 +253,9 @@ public class UserViewModel : NotifyPropertyChanged
 
         try
         {
+            SelectedUser.Role = SelectedRole;
+            SelectedUser.SetPassword(password);
+
             await _userRepository.UpdateUser(SelectedUser);
         }
         catch (ArgumentException ex)
@@ -214,6 +274,8 @@ public class UserViewModel : NotifyPropertyChanged
 
         // Henter listen igen. LoadUsers håndterer eventuelle fejl.
         await LoadUsers();
+
+        UpdateSucceeded?.Invoke();
 
         return true;
     }

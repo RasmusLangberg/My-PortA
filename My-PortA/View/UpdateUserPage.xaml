@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:My_PortA.View"
+      xmlns:model="clr-namespace:My_PortA.Model"
       mc:Ignorable="d"
       Title="UpdateUserPage">
 
@@ -36,29 +37,31 @@
                          Height="30" Margin="0,5,0,10"/>
 
                 <TextBlock Text="Rolle"/>
-                <ComboBox x:Name="RoleComboBox"
-                          Height="30"
-                          Margin="0,5,0,10">
-                    <ComboBoxItem Content="Admin"/>
-                    <ComboBoxItem Content="Medarbejder"/>
+
+                <ComboBox Height="30"
+                          Margin="0,5,0,10"
+                          SelectedValue="{Binding SelectedRole}"
+                          SelectedValuePath="Tag">
+                    <ComboBoxItem Content="Admin" Tag="{x:Static model:UserRole.Admin}"/>
+                    <ComboBoxItem Content="Medarbejder" Tag="{x:Static model:UserRole.Employee}"/>
                 </ComboBox>
 
                 <TextBlock Text="Adgangskode"/>
-                <TextBox x:Name="PasswordTextBox"
-                         Height="30" Margin="0,5,0,20"/>
+                <TextBox   Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                           Height="30" Margin="0,5,0,20"/>
 
                 <TextBlock Text="Gentag adgangskode"/>
-                <TextBox x:Name="RepeatPasswordTextBox"
-                         Height="30" Margin="0,5,0,20"/>
+                <TextBox   Text="{Binding RepeatPassword, UpdateSourceTrigger=PropertyChanged}"
+                           Height="30" Margin="0,5,0,20"/>
 
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Center">
 
-                <Button Content="Gem ændringer"
-                    Click="GemAendringer_Click"
-                    Width="150" Height="35" Margin="5"/>
+                    <Button Content="Gem ændringer"
+                            Command="{Binding UpdateUserCommand}"
+                            Width="150" Height="35" Margin="5"/>
 
-                <Button Content="Annuller"
+                    <Button Content="Annuller"
                      Click="Annuller_Click"
                      Width="150" Height="35" Margin="5"/>
 
