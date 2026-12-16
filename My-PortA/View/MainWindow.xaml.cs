@@ -29,15 +29,18 @@ namespace My_PortA
 
         private ISaleRepository _sale;
 
+        private readonly LoginViewModel _loginViewModel;
+
 
         private readonly Login _login;
         public string CurrentUserInfo => $"{_login.CurrentUsername} - {_login.CurrentUserRole}";
 
-        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale, ProductViewModel pro)
+        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale, ProductViewModel pro, LoginViewModel loginViewModel)
         {
             InitializeComponent();
 
             _login = login;
+            _loginViewModel = loginViewModel;
             this._msg = msg;
             DataContext = this;
             _msg = msg;
@@ -81,7 +84,7 @@ namespace My_PortA
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
 
-            MainFrame.Navigate(new ProductAdministrationPage(productViewModel,this));
+            MainFrame.Navigate(new ProductAdministrationPage(productViewModel, this));
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -89,7 +92,29 @@ namespace My_PortA
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
 
-            MainFrame.Navigate(new SalePage(productViewModel,_msg,_sale, SaleViewModel, this));
+            MainFrame.Navigate(new SalePage(productViewModel, _msg, _sale, SaleViewModel, this));
+        }
+        private void LogUd_Click(object sender, RoutedEventArgs e)
+        {
+            Logout();
+        }
+
+
+    
+
+    private void Logout()
+        {
+            MessageBoxResult result = MessageBox.Show("Er du sikker på, at du vil logge ud?", "Bekræft log ud", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                _login.Logout();
+
+                LoginView loginView = new LoginView(_loginViewModel, productRepository, _msg, SaleViewModel, _sale, productViewModel);  
+                Application.Current.MainWindow = loginView;
+                loginView.Show();
+                Close();
+            }
         }
     }
 }
+        

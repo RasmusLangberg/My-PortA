@@ -47,7 +47,7 @@ namespace My_PortA.View
         // Åbner MainWindow efter succesfuldt login
         private void LoginViewModel_LoginSucceeded()
         {
-            MainWindow mainWindow = new MainWindow( _loginViewModel.LoginInstance,  _productRepository,     _msg, _saleViewModel,_saleRepository, _productViewModel);
+            MainWindow mainWindow = new MainWindow( _loginViewModel.LoginInstance,  _productRepository,     _msg, _saleViewModel,_saleRepository, _productViewModel, _loginViewModel);
 
             Application.Current.MainWindow = mainWindow;
             mainWindow.Show();

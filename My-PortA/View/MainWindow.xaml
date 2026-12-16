@@ -36,6 +36,17 @@
              Foreground="Black"
              Margin="-15,-30,0,0"/>
 
+            <Button
+                Grid.Row="0"
+                Content="Log ud"
+                Width="80"
+                Height="28"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                FontFamily="Verdana"
+                Click="LogUd_Click"
+                Margin="0,-30,0,0"/>
+
 
             <!-- Heading -->
             <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Foreground="SteelBlue" Text="OFP Ressources" FontSize="40" FontWeight="Heavy" FontFamily="Verdana" HorizontalAlignment="Center" Margin="20"/>
