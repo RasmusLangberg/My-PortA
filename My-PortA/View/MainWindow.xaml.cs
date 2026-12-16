@@ -81,7 +81,7 @@ namespace My_PortA
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
 
-            MainFrame.Navigate(new ProductAdministrationPage(productViewModel));
+            MainFrame.Navigate(new ProductAdministrationPage(productViewModel,this));
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

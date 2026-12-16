@@ -21,11 +21,14 @@ namespace My_PortA.View
     {
         private ProductViewModel viewModel;
 
-        public ProductAdministrationPage(ProductViewModel viewModel)
+        private MainWindow _mainWindow;
+
+        public ProductAdministrationPage(ProductViewModel viewModel, MainWindow mainWindow )
         {
             InitializeComponent();
             this.viewModel = viewModel;
             DataContext = viewModel;
+            _mainWindow = mainWindow;
         }
 
         private void TilfoejProdukt_Click(object sender, RoutedEventArgs e)
@@ -41,6 +44,11 @@ namespace My_PortA.View
         private void AddProduct_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new EditProductPage(viewModel,_mainWindow));
         }
     }
 }

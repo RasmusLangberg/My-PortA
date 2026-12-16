@@ -28,6 +28,7 @@ namespace My_PortA.ViewModel
         public ICommand EditProductCommand { get; }
         public ICommand DeleteProductCommand { get; }
         
+    
 
 
         private string _name;
@@ -36,7 +37,7 @@ namespace My_PortA.ViewModel
             get { return _name; }
             set
             {  
-                if(value.Length < 100)
+                if(value.Length < 100 )
                 {
                     _name = value;
                     OnPropertyChanged(nameof(Name));
@@ -214,6 +215,33 @@ namespace My_PortA.ViewModel
             }
         }
 
+        private Product _selectedItem;
+
+        public  Product SelectedItem
+        {
+            get { return _selectedItem; }
+            set 
+            { 
+                _selectedItem = value; 
+                OnPropertyChanged($"{nameof(SelectedItem)}");
+
+                if (_selectedItem != null)
+                {
+                    Name = _selectedItem.Name;
+                    Category = _selectedItem.Category;
+                    Price = _selectedItem.Price;
+                    COO = _selectedItem.COO;
+                    Description = _selectedItem.Description;
+                    Colour = _selectedItem.Colour;
+                    Material = _selectedItem.Material;
+                    Size = _selectedItem.Size;
+                }
+            }
+        }
+
+
+
+
 
         public ProductViewModel(IProductRepository productRepository, IMessage message)
         {
@@ -224,6 +252,8 @@ namespace My_PortA.ViewModel
             Products = new ObservableCollection<Product>();
 
             AddProductCommand = new RelayCommand(parameter => CreateProduct());
+
+            EditProductCommand = new RelayCommand(parameter => EditProduct());
 
           LoadProducts();
         }
@@ -282,6 +312,27 @@ namespace My_PortA.ViewModel
                 _message.ShowInfo("Produkterne er blevet oprettet");
             }
             
+        }
+
+
+        public async void EditProduct()
+        {
+            var p = SelectedItem;
+
+            if(SelectedItem != null)
+            {
+                await _repository.UpdateProduct(p.ProductID, p.SKU, Name, Price, Category, Size, Description, Material, COO);
+                await LoadProducts();
+            }
+           else
+           {
+                _message.ShowError("Du skal vælge et product fra listen der skal ændres");
+           }
+
+            
+
+
+
         }
 
 
