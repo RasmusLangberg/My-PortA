@@ -19,17 +19,19 @@ namespace My_PortA.ViewModel
     public class ProductViewModel : NotifyPropertyChanged
     {
         private readonly IProductRepository _repository;
+
         private readonly IMessage _message; 
 
 
-       
         public ObservableCollection<Product> Products { get; set; }
+
         public ICommand AddProductCommand { get; }
+
         public ICommand EditProductCommand { get; }
+
         public ICommand DeleteProductCommand { get; }
         
     
-
 
         private string _name;
         public string Name
@@ -48,7 +50,6 @@ namespace My_PortA.ViewModel
                 }  
             }
         }
-
 
 
         private string _category;
@@ -72,6 +73,7 @@ namespace My_PortA.ViewModel
             }
         }
 
+
         private decimal _price;
         public decimal Price
         {
@@ -91,6 +93,7 @@ namespace My_PortA.ViewModel
             }
         }
 
+
         private int _quantity;
         public int Quantity
         {
@@ -109,6 +112,7 @@ namespace My_PortA.ViewModel
                 
             }
         }
+
 
         private string _coo;
         public string COO
@@ -131,13 +135,13 @@ namespace My_PortA.ViewModel
             }
         }
 
+
         private string _description;
         public string Description
         {
             get { return _description; }
             set
-            {
-               
+            { 
                 if(value.Length < 200)
                 {
                     _description = value;
@@ -146,11 +150,10 @@ namespace My_PortA.ViewModel
                 else
                 {
                     _message.ShowError("Max 200 tegn");
-                }
-                
-                
+                }        
             }
         }
+
 
         private string _colour;
         public string Colour
@@ -173,8 +176,6 @@ namespace My_PortA.ViewModel
                     _colour = value;
                     OnPropertyChanged(nameof(Colour));
                 }
-
-                
             }
         }
 
@@ -207,19 +208,15 @@ namespace My_PortA.ViewModel
             get { return _size; }
             set
             {
-
                 if (value.Length < 30) 
                 {
                     _size = value;
                     OnPropertyChanged(nameof(Size));
-
-
                 }
                 else
                 {
                     _message.ShowError("Størelse må max være 30 tegn");
                 }
-               
             }
         }
 
@@ -233,7 +230,7 @@ namespace My_PortA.ViewModel
                 _selectedItem = value; 
                 OnPropertyChanged($"{nameof(SelectedItem)}");
 
-                if (_selectedItem != null)
+                if (_selectedItem != null)  // Når man vælger en item fra listen, så fylder dem data ud for brugen i textboxene
                 {
                     Name = _selectedItem.Name;
                     Category = _selectedItem.Category;
@@ -263,7 +260,7 @@ namespace My_PortA.ViewModel
 
             EditProductCommand = new RelayCommand(parameter => EditProduct());
 
-          LoadProducts();
+            LoadProducts();
         }
 
 
@@ -325,22 +322,17 @@ namespace My_PortA.ViewModel
 
         public async void EditProduct()
         {
-            var p = SelectedItem;
+            var Product = SelectedItem;
 
             if(SelectedItem != null)
             {
-                await _repository.UpdateProduct(p.ProductID, p.SKU, Name, Price, Category, Size, Description, Material, COO, Colour);
+                await _repository.UpdateProduct(Product.ProductID, Product.SKU, Name, Price, Category, Size, Description, Material, COO, Colour);
                 await LoadProducts();
             }
            else
            {
                 _message.ShowError("Du skal vælge et product fra listen der skal ændres");
            }
-
-            
-
-
-
         }
 
 

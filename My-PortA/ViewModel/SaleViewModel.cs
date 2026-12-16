@@ -18,6 +18,8 @@ namespace My_PortA.ViewModel
     public class SaleViewModel : NotifyPropertyChanged
     {
 
+
+        //Relays
         public ICommand PurchaseProductsCommand { get; }
 
         public ICommand ClearShoppingcartCommand { get; }
@@ -26,20 +28,22 @@ namespace My_PortA.ViewModel
 
         public ICommand ReturnToMainMenuCommand { get; }
 
-        private readonly ProductViewModel productView;
 
-        public ObservableCollection<Product> ProductsListFromProductViewModel { get; }
-
-        private IMessage _message { get; }
-
-        private ISaleRepository _saleRepository;
-
-        private IProductRepository _productRepository;
         
+        //Interfaces
+        private IMessage _message { get; }
+        private ISaleRepository _saleRepository;
+        private IProductRepository _productRepository;
 
 
 
-        private ObservableCollection<Product> _productsInCart = new ObservableCollection<Product>();
+        //Lists
+        private ObservableCollection<Product> _productsInCart;
+
+        public ObservableCollection<Product> ProductsFromProductViewModel { get; } 
+
+
+
 
         public ObservableCollection<Product> ProductsInCart
         {
@@ -91,8 +95,9 @@ namespace My_PortA.ViewModel
 
         public SaleViewModel(ProductViewModel productViewModel, IMessage message, ISaleRepository sale, IProductRepository productRepository)
         {
+            ProductsFromProductViewModel = productViewModel.Products;
 
-            ProductsListFromProductViewModel = productViewModel.Products;
+            _productsInCart = new ObservableCollection<Product>();
 
             _saleRepository = sale;
 
@@ -105,11 +110,9 @@ namespace My_PortA.ViewModel
             ClearShoppingcartCommand = new RelayCommand(Parameter => ClearShoppingcart());
 
             AddToBasketCommand = new RelayCommand(Parameter => AddProductToCart());
-
-            
-
-
         }
+
+
 
         public async void PurchaseProducts()
         {
@@ -127,11 +130,13 @@ namespace My_PortA.ViewModel
 
                 foreach (var cartProduct in ProductsInCart) // Går igenem ProductsInCart én vare ad gangen og leder efter samme ProductID i lagerlisten, og sletter fra lageret -RL
                 {
-                    var stockProduct = ProductsListFromProductViewModel.FirstOrDefault(p => p.ProductID == cartProduct.ProductID);
+                    var stockProduct = ProductsFromProductViewModel.FirstOrDefault(p => p.ProductID == cartProduct.ProductID);
 
                     if (stockProduct != null)
                     {
-                             ProductsListFromProductViewModel.Remove(stockProduct);
+                            
+                        ProductsFromProductViewModel.Remove(stockProduct);
+
                        await _productRepository.DeleteProduct(stockProduct.ProductID);
 
                     }
@@ -146,9 +151,9 @@ namespace My_PortA.ViewModel
             {
                 _message.ShowError("Din inkøbskurv er tom. du skal tilgøje produkter til indkøbskurven før du kan afslut dit køb");
             }
-
-
         }
+
+
 
         public void AddProductToCart()
         {
@@ -162,7 +167,7 @@ namespace My_PortA.ViewModel
                 {
 
 
-                    var matchingProducts = ProductsListFromProductViewModel.Where(p => p.Name == product.Name);
+                    var matchingProducts = ProductsFromProductViewModel.Where(p => p.Name == product.Name);
 
                     foreach (var matchingProduct in matchingProducts) 
                     {

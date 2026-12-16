@@ -82,7 +82,7 @@ namespace My_PortA.Repository
 
         public async Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, string colour)
         {
-            DatabaseConnection.OpenConnectionAsync();
+            await DatabaseConnection.OpenConnectionAsync();
 
             using var command = new SqlCommand($"UspUpdateProduct", DatabaseConnection.Connection);
 
