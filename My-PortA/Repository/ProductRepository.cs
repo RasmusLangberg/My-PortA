@@ -95,7 +95,6 @@ namespace My_PortA.Repository
             command.Parameters.AddWithValue("Size", Size);
             command.Parameters.AddWithValue("Description", Description);
             command.Parameters.AddWithValue("Material", Material);
-           
             command.Parameters.AddWithValue("COO", COO);
             command.Parameters.AddWithValue("Id", Id);
 

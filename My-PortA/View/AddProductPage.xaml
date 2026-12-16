@@ -85,12 +85,12 @@
             <TextBlock Text="Størrelse:" FontSize="15"/>
             <TextBox Text="{Binding Size}" Margin="5" Width="200" HorizontalAlignment="Left"/>
 
-            <Button Content="Tilføj produkt" Command="{Binding AddProductCommand}" Width="125" Margin="20"/>
+                <Button Content="Tilføj produkt" Command="{Binding AddProductCommand}" Width="125" Margin="20" Foreground="White" Background="SteelBlue" />
 
         </StackPanel>
 
 
-        <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click"/>
+            <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Foreground="White" Background="SteelBlue"  />
 
     </Grid>
 

@@ -13,8 +13,7 @@ public class UserViewModel : NotifyPropertyChanged
     private readonly IMessage _message;
 
 
-    public ObservableCollection<User> Users { get; }
-        = new ObservableCollection<User>();
+    public ObservableCollection<User> Users { get; } = new ObservableCollection<User>();
     
 
     private User? _selectedUser;

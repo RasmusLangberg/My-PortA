@@ -28,21 +28,21 @@
                     Width="190"
                     Height="35"
                     Margin="0,0,0,10"
-                    Click="TilfoejProdukt_Click"/>
+                    Click="TilfoejProdukt_Click" Foreground="White" Background="SteelBlue" />
 
             <Button Content="Rediger produkt"
                     Width="190"
                     Height="35"
-                    Margin="0,0,0,10" Click="Button_Click"/>
+                    Margin="0,0,0,10" Click="Button_Click" Foreground="White" Background="SteelBlue" />
 
             <Button Content="Slet produkt"
                     Width="190"
-                    Height="35"/>
+                    Height="35" Foreground="White" Background="SteelBlue"/>
 
         </StackPanel>
 
         <!-- Tilbage-knap -->
-        <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Margin="10"/>
+        <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Margin="10" Foreground="White" Background="SteelBlue" />
 
 
     </Grid>
