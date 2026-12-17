@@ -79,14 +79,7 @@ namespace My_PortA
             MainFrame.Navigate(new ProductPage(productViewModel));
         }
 
-        private void AdministrerProdukt_Click(object sender, RoutedEventArgs e)
-        {
-            HomePageGrid.Visibility = Visibility.Collapsed;
-            MainFrame.Visibility = Visibility.Visible;
-
-            MainFrame.Navigate(new ProductAdministrationPage(productViewModel, this));
-        }
-
+    
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             HomePageGrid.Visibility = Visibility.Collapsed;

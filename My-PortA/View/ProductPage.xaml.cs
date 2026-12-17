@@ -49,7 +49,7 @@ namespace My_PortA.View
         {
             if (_viewModel.SelectedProduct == null)
             {
-                _viewModel.EditProduct();
+                _viewModel.LoadEditingProduct();
                 return;
             }
 

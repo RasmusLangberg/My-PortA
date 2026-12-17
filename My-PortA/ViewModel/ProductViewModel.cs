@@ -1,6 +1,7 @@
 ﻿using My_PortA.Model;
 using My_PortA.Repository;
 using My_PortA.Services;
+using System.Threading.Tasks;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
@@ -284,7 +285,7 @@ namespace My_PortA.ViewModel
 
 
 
-        public void AddProduct()
+        public async Task AddProduct()
         {
             var ProductCount = Quantity;
 
@@ -321,9 +322,8 @@ namespace My_PortA.ViewModel
 
                 var id = product.ProductID; // trækker id ud at det nye product som er oprettet (id bliver lavet ved hvert instans i constructor)
 
-                await _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour ); // til databasen, som opretter objektet permenent
+                await _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour);
 
-                
                 Products.Add(product);
         
             }
@@ -340,7 +340,7 @@ namespace My_PortA.ViewModel
         }
 
 
-        public async void EditProduct()
+        public async Task EditProduct()
         {
             var Product = SelectedItem;
 
@@ -351,11 +351,11 @@ namespace My_PortA.ViewModel
             }
            else
            {
-                _message.ShowError("Du skal vælge et product fra listen der skal ændres");
+                _message.ShowError("Du skal vælge et produkt fra listen der skal ændres");
            }
         }
 
-        public void EditProduct()
+        public void LoadEditingProduct()
         {
             if (SelectedProduct == null)
             {
@@ -474,7 +474,8 @@ namespace My_PortA.ViewModel
                     Size,
                     Description,
                     Material,
-                    COO
+                    COO,
+                    Colour
                 );
 
                 await LoadProducts();

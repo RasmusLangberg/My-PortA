@@ -36,15 +36,6 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <TextBox Grid.Column="0"
-             Height="40"
-             Width="300"
-             HorizontalAlignment="Left"
-             VerticalContentAlignment="Center"
-             FontSize="14"
-             Padding="10"
-             ToolTip="Søg efter produkt"
-             TextChanged="TextBox_TextChanged"/>
 
             <Button Grid.Column="1"
             Content="Tilføj produkt"
