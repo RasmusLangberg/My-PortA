@@ -18,19 +18,26 @@ namespace My_PortA.View
     /// <summary>
     /// Interaction logic for AddProductPage.xaml
     /// </summary>
+    /// 
     public partial class AddProductPage : Page
     {
         public AddProductPage(ProductViewModel viewModel)
         {
-
             InitializeComponent();
             DataContext = viewModel;
+            viewModel.IsEditing = false;
+        }
+
+        public AddProductPage(ProductViewModel viewModel, bool isEditing)
+        {
+            InitializeComponent();
+            DataContext = viewModel;
+            viewModel.IsEditing = isEditing;
         }
 
         private void Tilbage_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.GoBack();
         }
-
     }
 }

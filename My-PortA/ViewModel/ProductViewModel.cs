@@ -23,15 +23,20 @@ namespace My_PortA.ViewModel
         private readonly IMessage _message; 
 
 
+       
         public ObservableCollection<Product> Products { get; set; }
+
 
         public ICommand AddProductCommand { get; }
 
         public ICommand EditProductCommand { get; }
 
         public ICommand DeleteProductCommand { get; }
-        
-    
+        public ICommand UpdateProductCommand { get; }
+        public ICommand SaveProductCommand { get; }
+
+
+
 
         private string _name;
         public string Name
@@ -251,12 +256,26 @@ namespace My_PortA.ViewModel
         public ProductViewModel(IProductRepository productRepository, IMessage message)
         {
             _repository = productRepository;
-
             _message = message;
 
             Products = new ObservableCollection<Product>();
 
-            AddProductCommand = new RelayCommand(parameter => CreateProduct());
+            AddProductCommand = new RelayCommand(parameter => AddProduct());
+            EditProductCommand = new RelayCommand(parameter => EditProduct());
+            DeleteProductCommand = new RelayCommand(async parameter => await DeleteProduct());
+            UpdateProductCommand = new RelayCommand(async parameter => await UpdateProduct());
+
+            SaveProductCommand = new RelayCommand(async parameter =>
+            {
+                if (IsEditing)
+                {
+                    await UpdateProduct();
+                }
+                else
+                {
+                    AddProduct();
+                }
+            });
 
             EditProductCommand = new RelayCommand(parameter => EditProduct());
 
@@ -264,7 +283,8 @@ namespace My_PortA.ViewModel
         }
 
 
-        public async void CreateProduct()
+
+        public void AddProduct()
         {
             var ProductCount = Quantity;
 
@@ -335,6 +355,62 @@ namespace My_PortA.ViewModel
            }
         }
 
+        public void EditProduct()
+        {
+            if (SelectedProduct == null)
+            {
+                _message.ShowError("Vælg venligst et produkt.");
+                return;
+            }
+
+            Name = SelectedProduct.Name;
+            Category = SelectedProduct.Category;
+            Price = SelectedProduct.Price;
+            COO = SelectedProduct.COO;
+            Description = SelectedProduct.Description;
+            Colour = SelectedProduct.Colour;
+            Material = SelectedProduct.Material;
+            Size = SelectedProduct.Size;
+        }
+
+
+        private Product? _selectedProduct;
+        public Product? SelectedProduct
+        {
+            get { return _selectedProduct; }
+            set
+            {
+                _selectedProduct = value;
+                OnPropertyChanged(nameof(SelectedProduct));
+            }
+        }
+        private bool _isEditing;
+
+        public bool IsEditing
+        {
+            get { return _isEditing; }
+            set
+            {
+                _isEditing = value;
+                OnPropertyChanged(nameof(IsEditing));
+                OnPropertyChanged(nameof(ButtonText));
+            }
+        }
+
+        public string ButtonText
+        {
+            get
+            {
+                if (IsEditing)
+                {
+                    return "Gem ændringer";
+                }
+                else
+                {
+                    return "Tilføj produkt";
+                }
+            }
+        }
 
 
         public async Task LoadProducts()
@@ -354,7 +430,64 @@ namespace My_PortA.ViewModel
             {
                 _message.ShowInfo($"Fejl ved indlæsning af produkter: {ex.Message}");
             }
+
         }
+        public async Task DeleteProduct()
+        {
+            if (SelectedProduct == null)
+            {
+                _message.ShowError("Vælg venligst et produkt.");
+                return;
+            }
+
+            try
+            {
+                await _repository.DeleteProduct(SelectedProduct.ProductID);
+
+                Products.Remove(SelectedProduct);
+                SelectedProduct = null;
+
+                _message.ShowInfo("Produktet er blevet slettet.");
+            }
+            catch (Exception ex)
+            {
+                _message.ShowError("Produktet kunne ikke slettes: " + ex.Message);
+            }
+        }
+
+        public async Task UpdateProduct()
+        {
+            if (SelectedProduct == null)
+            {
+                _message.ShowError("Vælg venligst et produkt.");
+                return;
+            }
+
+            try
+            {
+                await _repository.UpdateProduct(
+                    SelectedProduct.ProductID,
+                    SelectedProduct.SKU,
+                    Name,
+                    Price,
+                    Category,
+                    Size,
+                    Description,
+                    Material,
+                    COO
+                );
+
+                await LoadProducts();
+
+                _message.ShowInfo("Produktet er blevet opdateret.");
+            }
+            catch (Exception ex)
+            {
+                _message.ShowError("Produktet kunne ikke opdateres: " + ex.Message);
+            }
+        }
+
+
 
     }
 }
