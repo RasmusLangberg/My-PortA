@@ -88,10 +88,6 @@
                         Width="*"
                         MinWidth="180"/>
 
-                <DataGridTextColumn Header="Antal"
-                        Binding="{Binding Quantity}"
-                        Width="100"/>
-
             </DataGrid.Columns>
 
         </DataGrid>
