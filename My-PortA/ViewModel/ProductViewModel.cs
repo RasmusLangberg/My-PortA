@@ -261,8 +261,8 @@ namespace My_PortA.ViewModel
 
             Products = new ObservableCollection<Product>();
 
-            AddProductCommand = new RelayCommand(parameter => AddProduct());
-            EditProductCommand = new RelayCommand(parameter => EditProduct());
+            AddProductCommand = new RelayCommand(async parameter => await AddProduct());
+            EditProductCommand = new RelayCommand(parameter => LoadEditingProduct());
             DeleteProductCommand = new RelayCommand(async parameter => await DeleteProduct());
             UpdateProductCommand = new RelayCommand(async parameter => await UpdateProduct());
 
@@ -274,7 +274,7 @@ namespace My_PortA.ViewModel
                 }
                 else
                 {
-                    AddProduct();
+                    await AddProduct();
                 }
             });
 

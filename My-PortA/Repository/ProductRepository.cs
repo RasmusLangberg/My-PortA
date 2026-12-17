@@ -4,6 +4,7 @@ using My_PortA.Model;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlTypes;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
 
@@ -11,23 +12,38 @@ namespace My_PortA.Repository
 {
     public class ProductRepository : IProductRepository
     {
+        private SqlConnection CreateConnection()
+        {
+            return new SqlConnection(
+                "Server=tcp:gruppe6.database.windows.net,1433;" +
+                "Initial Catalog=MyportA;" +
+                "Encrypt=True;" +
+                "TrustServerCertificate=False;" +
+                "Connection Timeout=30;" +
+                "Authentication=\"Active Directory Default\";");
+        }
+
         public async Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, int id, string Colour)
         {
-            DatabaseConnection.OpenConnectionAsync();
+            
 
-            using var command = new SqlCommand("UspCreateProduct",DatabaseConnection.Connection); //Query i databasen
+
+            using var connection = CreateConnection();
+            await connection.OpenAsync();
+
+            using var command = new SqlCommand("UspCreateProduct", connection);
 
             command.CommandType = System.Data.CommandType.StoredProcedure; // her defineres at det er en stored procedure den kan finde med det navn
 
             command.Parameters.AddWithValue("SKU", SKU);
-            command.Parameters.AddWithValue("id", id);
+            command.Parameters.AddWithValue("@NewId", id);
             command.Parameters.AddWithValue("Name", Name);
-            command.Parameters.AddWithValue("Colour", Colour);
+            command.Parameters.AddWithValue("@Colour", (object)Colour ?? DBNull.Value);
             command.Parameters.AddWithValue("Price", Price);
             command.Parameters.AddWithValue("Catagory", Catagory); // vi bruger parameter i steder for at skrive det direkte i "new sqlcommand()" for at ungå sql injecktion 
-            command.Parameters.AddWithValue("Size", Size);
+            command.Parameters.AddWithValue("@Size", (object)Size ?? DBNull.Value);
             command.Parameters.AddWithValue("Description", Description);
-            command.Parameters.AddWithValue("Material", Material);
+            command.Parameters.AddWithValue("@Material", (object)Material ?? DBNull.Value);
             command.Parameters.AddWithValue("COO", COO);
 
             await command.ExecuteNonQueryAsync(); // her fortæller vi sql execute uden af retunere noget (void)
@@ -36,29 +52,32 @@ namespace My_PortA.Repository
 
         public async Task DeleteProduct(int id)
         {
-           await DatabaseConnection.OpenConnectionAsync();
+            using var connection = CreateConnection();
+            await connection.OpenAsync();
 
-            using var command = new SqlCommand("UspDeleteProduct", DatabaseConnection.Connection);
+            using var command = new SqlCommand("UspDeleteProduct", connection);
 
             command.CommandType = System.Data.CommandType.StoredProcedure;
 
             command.Parameters.AddWithValue("Id", id);
 
             await command.ExecuteNonQueryAsync();
-
         }
+
+
 
         public async Task<List<Product>> ReadAll()
         {
-            await DatabaseConnection.OpenConnectionAsync();
+            using var connection = CreateConnection();
+            await connection.OpenAsync();
 
-            using var command = new SqlCommand("UspReadAllProducts", DatabaseConnection.Connection);
+            using var command = new SqlCommand("UspReadAllProducts", connection);
 
             command.CommandType = System.Data.CommandType.StoredProcedure;
 
-            using SqlDataReader reader = await command.ExecuteReaderAsync(); // retunere data
+            using SqlDataReader reader = await command.ExecuteReaderAsync();
 
-            List<Product> products = new List<Product>(); // opretter en liste
+            List<Product> products = new List<Product>();
 
             while (await reader.ReadAsync()) // samler dataen op og opretter objekt
             {
@@ -67,39 +86,38 @@ namespace My_PortA.Repository
                 string Name = reader.GetString(reader.GetOrdinal("Name"));
                 decimal Price = reader.GetDecimal(reader.GetOrdinal("Price"));
                 string Catagory = reader.GetString(reader.GetOrdinal("Category"));
-                string Size = reader.GetString(reader.GetOrdinal("Size"));
-                string Description = reader.GetString(reader.GetOrdinal("Description"));
-                string Material = reader.GetString(reader.GetOrdinal("Material"));
-                string COO = reader.GetString(reader.GetOrdinal("COO"));
-                string Colour = reader.GetString(reader.GetOrdinal("Colour"));
-
-                var product = new Product(SKU, Name,Catagory,COO,Price,Description,Colour,Material,Size,id);
+                string Size = reader["Size"]?.ToString() ?? "";
+                string Description = reader["Description"]?.ToString() ?? "";
+                string Material = reader["Material"]?.ToString() ?? "";
+                string COO = reader["COO"]?.ToString() ?? "";
+                string Colour = reader["Colour"]?.ToString() ?? "";
+                var product = new Product(SKU, Name, Catagory, COO, Price, Description, Colour, Material, Size, id);
 
                 products.Add(product);
+
             }
                return products;
         }
 
         public async Task UpdateProduct(int Id,string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, string colour)
         {
-            await DatabaseConnection.OpenConnectionAsync();
+            using var connection = CreateConnection();
+            await connection.OpenAsync();
 
-            using var command = new SqlCommand($"UspUpdateProduct", DatabaseConnection.Connection);
+            using var command = new SqlCommand($"UspUpdateProduct", connection);
 
             command.CommandType = System.Data.CommandType.StoredProcedure;
-
 
             command.Parameters.AddWithValue("Id", Id);
             command.Parameters.AddWithValue("SKU", SKU);
             command.Parameters.AddWithValue("Name", Name);
             command.Parameters.AddWithValue("Price", Price);
-            command.Parameters.AddWithValue("Catagory", Catagory); 
-            command.Parameters.AddWithValue("Size", Size);
+            command.Parameters.AddWithValue("Catagory", Catagory);
+            command.Parameters.AddWithValue("Size", (object)Size ?? DBNull.Value);
             command.Parameters.AddWithValue("Description", Description);
-            command.Parameters.AddWithValue("Material", Material);
+            command.Parameters.AddWithValue("Material", (object)Material ?? DBNull.Value);
             command.Parameters.AddWithValue("COO", COO);
-            command.Parameters.AddWithValue("Colour", colour);
-
+            command.Parameters.AddWithValue("Colour", (object)colour ?? DBNull.Value);
 
             await command.ExecuteNonQueryAsync();
 
