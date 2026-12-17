@@ -55,10 +55,10 @@
                         HorizontalAlignment="Center">
                 <Button Content="Opret bruger"
                         Click="OpretBruger_Click"
-                        Width="150" Height="35" Margin="5"/>
+                        Width="150" Height="35" Margin="5" Foreground="White" Background="SteelBlue" />
                 <Button Content="Annuller"
                         Click="Annuller_Click"
-                        Width="150" Height="35" Margin="5"/>
+                        Width="150" Height="35" Margin="5" Foreground="White" Background="SteelBlue" />
             </StackPanel>
         </StackPanel>
     </Grid>
