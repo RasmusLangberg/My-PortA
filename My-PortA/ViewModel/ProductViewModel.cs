@@ -14,6 +14,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Media3D;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Linq;
 
 namespace My_PortA.ViewModel
 {
@@ -26,6 +27,8 @@ namespace My_PortA.ViewModel
 
        
         public ObservableCollection<Product> Products { get; set; }
+        public ObservableCollection<ProductOverview> ProductOverviewList { get; set; }
+
 
 
         public ICommand AddProductCommand { get; }
@@ -260,6 +263,8 @@ namespace My_PortA.ViewModel
             _message = message;
 
             Products = new ObservableCollection<Product>();
+            ProductOverviewList = new ObservableCollection<ProductOverview>();
+
 
             AddProductCommand = new RelayCommand(async parameter => await AddProduct());
             EditProductCommand = new RelayCommand(parameter => LoadEditingProduct());
@@ -278,7 +283,6 @@ namespace My_PortA.ViewModel
                 }
             });
 
-            EditProductCommand = new RelayCommand(parameter => EditProduct());
 
             LoadProducts();
         }
@@ -357,20 +361,31 @@ namespace My_PortA.ViewModel
 
         public void LoadEditingProduct()
         {
-            if (SelectedProduct == null)
+            if (SelectedOverviewProduct == null)
             {
                 _message.ShowError("Vælg venligst et produkt.");
                 return;
             }
 
-            Name = SelectedProduct.Name;
-            Category = SelectedProduct.Category;
-            Price = SelectedProduct.Price;
-            COO = SelectedProduct.COO;
-            Description = SelectedProduct.Description;
-            Colour = SelectedProduct.Colour;
-            Material = SelectedProduct.Material;
-            Size = SelectedProduct.Size;
+            var product = Products.FirstOrDefault(p =>
+                p.ProductID == SelectedOverviewProduct.ProductID);
+
+            if (product == null)
+            {
+                _message.ShowError("Produktet blev ikke fundet.");
+                return;
+            }
+
+            SelectedProduct = product;
+
+            Name = product.Name;
+            Category = product.Category;
+            Price = product.Price;
+            COO = product.COO;
+            Description = product.Description;
+            Colour = product.Colour;
+            Material = product.Material;
+            Size = product.Size;
         }
 
 
@@ -384,6 +399,21 @@ namespace My_PortA.ViewModel
                 OnPropertyChanged(nameof(SelectedProduct));
             }
         }
+
+        private ProductOverview? _selectedOverviewProduct;
+
+        public ProductOverview? SelectedOverviewProduct
+        {
+            get { return _selectedOverviewProduct; }
+            set
+            {
+                _selectedOverviewProduct = value;
+                OnPropertyChanged(nameof(SelectedOverviewProduct));
+            }
+        }
+
+
+
         private bool _isEditing;
 
         public bool IsEditing
@@ -420,10 +450,29 @@ namespace My_PortA.ViewModel
                 List<Product> products = await _repository.ReadAll();
 
                 Products.Clear();
+                ProductOverviewList.Clear();
 
                 foreach (Product product in products)
                 {
                     Products.Add(product);
+                }
+
+                var groupedProducts = products.GroupBy(p => new {p.Name, p.Category, p.Size});
+
+                foreach (var group in groupedProducts)
+                {
+                    var product = group.First();
+
+                    ProductOverviewList.Add(new ProductOverview
+                    {
+                        ProductID = product.ProductID,
+                        SKU = product.SKU,
+                        Name = product.Name,
+                        Category = product.Category,
+                        Size = product.Size,
+                        Description = product.Description,
+                        Quantity = group.Count()
+                    });
                 }
             }
             catch (Exception ex)
@@ -434,7 +483,7 @@ namespace My_PortA.ViewModel
         }
         public async Task DeleteProduct()
         {
-            if (SelectedProduct == null)
+            if (SelectedOverviewProduct == null)
             {
                 _message.ShowError("Vælg venligst et produkt.");
                 return;
@@ -442,16 +491,26 @@ namespace My_PortA.ViewModel
 
             try
             {
-                await _repository.DeleteProduct(SelectedProduct.ProductID);
+                var matchingProducts = Products.Where(p =>
+                    p.Name == SelectedOverviewProduct.Name &&
+                    p.Category == SelectedOverviewProduct.Category &&
+                    p.Size == SelectedOverviewProduct.Size).ToList();
 
-                Products.Remove(SelectedProduct);
-                SelectedProduct = null;
+                foreach (var product in matchingProducts)
+                {
+                    await _repository.DeleteProduct(product.ProductID);
+                    Products.Remove(product);
+                }
 
-                _message.ShowInfo("Produktet er blevet slettet.");
+                await LoadProducts();
+
+                SelectedOverviewProduct = null;
+
+                _message.ShowInfo("Produktgruppen er blevet slettet.");
             }
             catch (Exception ex)
             {
-                _message.ShowError("Produktet kunne ikke slettes: " + ex.Message);
+                _message.ShowError("Produkterne kunne ikke slettes: " + ex.Message);
             }
         }
 

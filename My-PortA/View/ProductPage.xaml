@@ -75,9 +75,9 @@
                   ColumnHeaderHeight="40"
                   HorizontalScrollBarVisibility="Auto"
                   VerticalScrollBarVisibility="Auto" SelectionChanged="DataGrid_SelectionChanged"
-                  ItemsSource="{Binding Products}"
+                  ItemsSource="{Binding ProductOverviewList}"
                   Grid.ColumnSpan="5"
-                  SelectedItem="{Binding SelectedProduct, Mode=TwoWay}">
+                  SelectedItem="{Binding SelectedOverviewProduct, Mode=TwoWay}">
 
             <DataGrid.Columns>
 
@@ -103,6 +103,11 @@
 
                 <DataGridTextColumn Header="Beskrivelse"
                         Binding="{Binding Description}"
+                        Width="*"
+                        MinWidth="180"/>
+                
+                <DataGridTextColumn Header="Antal"
+                        Binding="{Binding Quantity}"
                         Width="*"
                         MinWidth="180"/>
 
