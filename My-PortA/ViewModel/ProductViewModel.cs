@@ -25,7 +25,7 @@ namespace My_PortA.ViewModel
         private readonly IMessage _message; 
 
 
-       
+        
         public ObservableCollection<Product> Products { get; set; }
         public ObservableCollection<ProductOverview> ProductOverviewList { get; set; }
 
@@ -164,18 +164,25 @@ namespace My_PortA.ViewModel
         }
 
 
-        private string _colour;
-        public string Colour
+        private string? _colour;
+        public string? Colour
         {
             get { return _colour; }
             set
             {
-
-                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit)) // hvis der ikke er tomme mellemrum eller indput værden ikke er et tal -RL
+                if(string.IsNullOrWhiteSpace(value))
                 {
-                    _message.ShowError("Et tal er ikke en farve");
-                    
+                    _colour = null;
+                    OnPropertyChanged(nameof(Colour)); //farve behøves ikke på alle produkter, derfor kan den være null
+
                 }
+
+
+                else if (value.Any(char.IsDigit)) //Farve kan ikke være et tal
+                {
+                    _message.ShowError("Et tal er ikke et slags materiale");
+                }
+
                 else if(value.Length > 50)
                 {
                     _message.ShowError("max 50 tegn");
@@ -188,21 +195,29 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private string _material;
-        public string Material
+        private string? _material;
+        public string? Material
         {
             get { return _material; }
             set
             {
-                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit))
+                if (string.IsNullOrWhiteSpace(value))
                 {
-                    _message.ShowError("Et tal er ikke et slags martiale");
-
+                    _material = null;
+                    OnPropertyChanged(nameof(Material)); //Materiale  behøves ikke på alle produkter, derfor kan den være null
                 }
+
+                else if (value.Any(char.IsDigit))
+                {
+                    _message.ShowError("Et tal er ikke et slags materiale"); //Materiale kan ikke være et tal
+                }
+
                 else if (value.Length > 50)
                 {
-                    _message.ShowError("max 50 tegn");
+                    _message.ShowError("Max 50 tegn");
                 }
+
+
                 else
                 {
                     _material = value;
@@ -217,14 +232,19 @@ namespace My_PortA.ViewModel
             get { return _size; }
             set
             {
-                if (value.Length < 30) 
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    _size = null;
+                    OnPropertyChanged(nameof(Size)); //størrelse behøves ikke på alle produkter, derfor kan den være null
+                }
+                else if (value.Length < 30)
                 {
                     _size = value;
                     OnPropertyChanged(nameof(Size));
                 }
                 else
                 {
-                    _message.ShowError("Størelse må max være 30 tegn");
+                    _message.ShowError("Størrelse må max være 30 tegn");
                 }
             }
         }
@@ -291,6 +311,13 @@ namespace My_PortA.ViewModel
 
         public async Task AddProduct()
         {
+            if (string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Category) || Price <= 0 ||  Quantity <=0 ||  string.IsNullOrWhiteSpace(Description) || string.IsNullOrWhiteSpace(COO))
+            {
+                _message.ShowError("Udfyld alle obligatoriske felter");
+
+                return;
+            }
+
             var ProductCount = Quantity;
 
 
@@ -522,20 +549,47 @@ namespace My_PortA.ViewModel
                 return;
             }
 
+            if (Quantity <= 0)
+            {
+                _message.ShowError("Du skal indtaste et antal større end 0");
+                return;
+            }
+
             try
             {
-                await _repository.UpdateProduct(
-                    SelectedProduct.ProductID,
-                    SelectedProduct.SKU,
-                    Name,
-                    Price,
-                    Category,
-                    Size,
-                    Description,
-                    Material,
-                    COO,
-                    Colour
-                );
+                var product = SelectedProduct;
+
+                // Finder alle produkter med samme navn
+                var matchingProducts = Products.Where(p => p.Name == product.Name).ToList();
+
+                // Opdaterer alt information givet
+                foreach (var p in matchingProducts)
+                {
+                    await _repository.UpdateProduct( p.ProductID, p.SKU, Name, Price, Category, Size, Description, Material, COO, Colour
+                    );
+                }
+
+                
+                if (Quantity > matchingProducts.Count)
+                {
+                 
+                    for (int i = matchingProducts.Count; i < Quantity; i++)
+                    {
+                        var newProduct = new Product(product.SKU, Name, Category, COO, Price, Description, Colour, Material, Size);
+
+                        await _repository.CreateProduct( newProduct.SKU,newProduct.Name,newProduct.Price,newProduct.Category,newProduct.Size,newProduct.Description, newProduct.Material, newProduct.COO, newProduct.ProductID, newProduct.Colour);
+                    }
+                }
+                else if (Quantity < matchingProducts.Count)
+                {
+                   
+                    for (int i = matchingProducts.Count; i > Quantity; i--)
+                    {
+                        var p = matchingProducts[i - 1];
+
+                        await _repository.DeleteProduct(p.ProductID);
+                    }
+                }
 
                 await LoadProducts();
 
@@ -547,6 +601,7 @@ namespace My_PortA.ViewModel
             }
         }
 
+    
 
 
     }
