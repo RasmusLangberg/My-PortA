@@ -142,14 +142,14 @@ namespace My_PortA.ViewModel
                     }
                 }
 
-                _message.ShowInfo("Slag genenmført");
+                _message.ShowInfo("Salg gennemført");
 
                 ProductsInCart.Clear();
 
             }
             else
             {
-                _message.ShowError("Din inkøbskurv er tom. du skal tilgøje produkter til indkøbskurven før du kan afslut dit køb");
+                _message.ShowError("Din inkøbskurv er tom. Du skal tilføje produkter til indkøbskurven før du kan afslutte dit køb");
             }
         }
 
@@ -187,7 +187,7 @@ namespace My_PortA.ViewModel
             }
             else
             {
-                _message.ShowError("du skal vælge en produckt du gerne vil tilføje");
+                _message.ShowError("Du skal vælge et produkt du gerne vil tilføje");
             }
 
 
