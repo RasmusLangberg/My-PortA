@@ -29,6 +29,8 @@ namespace My_PortA.ViewModel
         public ObservableCollection<Product> Products { get; set; }
         public ObservableCollection<ProductOverview> ProductOverviewList { get; set; }
 
+        private Product product1;
+
 
 
         public ICommand AddProductCommand { get; }
@@ -322,38 +324,17 @@ namespace My_PortA.ViewModel
 
 
 
-
-            string skuCat = "";
-
-            if (Category == "Tøj")
-            {
-                skuCat = "TOJ";
-            }
-            else if (Category == "Fiskegrej")
-            {
-                skuCat = "FIS";
-            }
-            else if (Category == "Skotøj")
-            {
-                skuCat = "SKO";
-            }
-            else if (Category == "Andet")
-            {
-                skuCat = "AND";
-            }
-
-
-            //the sku for category plus the four numbers so the program can make its own SKU
-            string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
+            var SKU = Product.GenerateSku(Name, Category);
+            
 
             for (int i = 0; i < ProductCount; i++)
             {
 
-                var product = new Product(sku, Name, Category, COO, Price, Description, Colour, Material, Size); // objekt in memory
+                var product = new Product(SKU, Name, Category, COO, Price, Description, Colour, Material, Size); // objekt in memory
 
                 var id = product.ProductID; // trækker id ud at det nye product som er oprettet (id bliver lavet ved hvert instans i constructor)
 
-                await _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour);
+                await _repository.CreateProduct(SKU, Name, Price, Category, Size, Description, Material, COO, id, Colour);
 
                 Products.Add(product);
         

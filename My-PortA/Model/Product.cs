@@ -1,6 +1,7 @@
 ﻿using Microsoft.Identity.Client;
 using System;
 using System.Collections.Generic;
+using System.Printing;
 using System.Text;
 
 namespace My_PortA.Model
@@ -9,6 +10,9 @@ namespace My_PortA.Model
     {
         public int ProductID { get; set;}
         private static int nextProductID = 1;
+
+        
+
         public string SKU { get; set; }
         public string Name { get; set; }
         public string Category { get; set; }
@@ -20,7 +24,7 @@ namespace My_PortA.Model
         public string? Size { get; set; }
 
 
-        public Product(string sku, string name, string category,string coo,decimal price ,string description, string colour, string material, string size)  // construcoter uden id paramter (laver selv)
+        public Product(string sku, string name, string category,string coo,decimal price ,string description, string colour, string material, string size)  // construcoter uden id og SKU paramter (laver selv)
         {
             SKU = sku;
             Name = name;
@@ -47,6 +51,28 @@ namespace My_PortA.Model
             Size = size;
             Colour = colour;
             ProductID = id;
+
+            if (id >= nextProductID)
+            {
+                nextProductID = id + 1;
+            }
+
+        }
+
+
+        public static string GenerateSku(string name, string category)
+        {
+            var cleanName = string.IsNullOrWhiteSpace(name) ? "XXX" : name.Trim();
+
+            var cleanCategory = string.IsNullOrWhiteSpace(category) ? "XXX" : category.Trim();
+
+            var skuName = cleanName[..Math.Min(3, cleanName.Length)].ToUpperInvariant();
+
+            var skuCategory = cleanCategory[..Math.Min(3, cleanCategory.Length)].ToUpperInvariant();
+
+            var skuNumber = Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
+
+            return $"{skuName}-{skuCategory}-{skuNumber}";
         }
 
 
