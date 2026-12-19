@@ -377,8 +377,7 @@ namespace My_PortA.ViewModel
                 return;
             }
 
-            var product = Products.FirstOrDefault(p =>
-                p.ProductID == SelectedOverviewProduct.ProductID);
+            var product = Products.FirstOrDefault(p => p.SKU == SelectedOverviewProduct.SKU);
 
             if (product == null)
             {
@@ -387,6 +386,10 @@ namespace My_PortA.ViewModel
             }
 
             SelectedProduct = product;
+
+            var matchingProducts = Products.Where(p => p.SKU == product.SKU).ToList();
+
+            Quantity = matchingProducts.Count;
 
             Name = product.Name;
             Category = product.Category;
@@ -467,7 +470,7 @@ namespace My_PortA.ViewModel
                     Products.Add(product);
                 }
 
-                var groupedProducts = products.GroupBy(p => new {p.Name, p.Category, p.Size});
+                var groupedProducts = products.GroupBy(p => new {p.Name});
 
                 foreach (var group in groupedProducts)
                 {
@@ -475,12 +478,17 @@ namespace My_PortA.ViewModel
 
                     ProductOverviewList.Add(new ProductOverview
                     {
-                        ProductID = product.ProductID,
                         SKU = product.SKU,
                         Name = product.Name,
                         Category = product.Category,
+                        Price = product.Price,
+                        COO = product.COO,
                         Size = product.Size,
+                        Material = product.Material,
+                        Colour = product.Colour,
                         Description = product.Description,
+
+
                         Quantity = group.Count()
                     });
                 }
@@ -545,27 +553,34 @@ namespace My_PortA.ViewModel
                 // Finder alle produkter med samme navn
                 var matchingProducts = Products.Where(p => p.Name == product.Name).ToList();
 
-                // Opdaterer alt information givet
+                // Opdaterer produktinformationen på alle eksisterende produkter
                 foreach (var p in matchingProducts)
                 {
-                    await _repository.UpdateProduct( p.ProductID, p.SKU, Name, Price, Category, Size, Description, Material, COO, Colour
-                    );
+                    await _repository.UpdateProduct(
+                        p.ProductID,
+                        p.SKU,
+                        Name,
+                        Price,
+                        Category,
+                        Size,
+                        Description,
+                        Material,
+                        COO,
+                        Colour);
                 }
 
-                
+                // Sammenligner det nye antal med det nuværende antal
                 if (Quantity > matchingProducts.Count)
                 {
-                 
                     for (int i = matchingProducts.Count; i < Quantity; i++)
                     {
-                        var newProduct = new Product(product.SKU, Name, Category, COO, Price, Description, Colour, Material, Size);
+                        var newProduct = new Product( product.SKU, Name, Category, COO, Price, Description, Colour, Material, Size);
 
-                        await _repository.CreateProduct( newProduct.SKU,newProduct.Name,newProduct.Price,newProduct.Category,newProduct.Size,newProduct.Description, newProduct.Material, newProduct.COO, newProduct.ProductID, newProduct.Colour);
+                        await _repository.CreateProduct(newProduct.SKU, newProduct.Name, newProduct.Price, newProduct.Category, newProduct.Size, newProduct.Description,  newProduct.Material, newProduct.COO, newProduct.ProductID, newProduct.Colour);
                     }
                 }
                 else if (Quantity < matchingProducts.Count)
                 {
-                   
                     for (int i = matchingProducts.Count; i > Quantity; i--)
                     {
                         var p = matchingProducts[i - 1];
@@ -584,7 +599,6 @@ namespace My_PortA.ViewModel
             }
         }
 
-    
 
 
     }
