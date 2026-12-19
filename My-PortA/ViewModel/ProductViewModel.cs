@@ -349,6 +349,7 @@ namespace My_PortA.ViewModel
                 _message.ShowInfo("Produkterne er blevet oprettet");
             }
             
+           await LoadProducts();
         }
 
 
@@ -356,7 +357,8 @@ namespace My_PortA.ViewModel
         {
             var Product = SelectedItem;
 
-            if(SelectedItem != null)
+
+            if (SelectedItem != null)
             {
                 await _repository.UpdateProduct(Product.ProductID, Product.SKU, Name, Price, Category, Size, Description, Material, COO, Colour);
                 await LoadProducts();

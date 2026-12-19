@@ -62,7 +62,7 @@ namespace My_PortA.Model
 
         public static string GenerateSku(string name, string category)
         {
-            var cleanName = string.IsNullOrWhiteSpace(name) ? "XXX" : name.Trim();
+            var cleanName = string.IsNullOrWhiteSpace(name) ? "XXX" : name.Trim(); // if navn er tom XXX ellers navn uden tomme tegn
 
             var cleanCategory = string.IsNullOrWhiteSpace(category) ? "XXX" : category.Trim();
 
@@ -70,7 +70,7 @@ namespace My_PortA.Model
 
             var skuCategory = cleanCategory[..Math.Min(3, cleanCategory.Length)].ToUpperInvariant();
 
-            var skuNumber = Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
+            var skuNumber = Guid.NewGuid().ToString("N")[..10].ToUpperInvariant();
 
             return $"{skuName}-{skuCategory}-{skuNumber}";
         }
