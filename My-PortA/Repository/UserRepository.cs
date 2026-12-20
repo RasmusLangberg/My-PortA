@@ -60,7 +60,7 @@ public class UserRepository : IUserRepository
         {
             // Opretter et User-objekt med oplysningerne fra den aktuelle række.
            
-            User user = new User(
+            User user = new User( 
                 reader.GetString(1),
                 reader.GetString(2),
                 reader.GetString(3),

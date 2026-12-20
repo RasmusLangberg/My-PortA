@@ -3,9 +3,9 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:My_PortA.View"
+      xmlns:local="clr-namespace:My_PortA.View" xmlns:viewmodel="clr-namespace:My_PortA.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:ProductViewModel}"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="500" d:DesignWidth="850"
       Title="ProductPage">
     <Grid Margin="30">
 
@@ -24,27 +24,41 @@
                    Foreground="SteelBlue"
                    Margin="0,0,0,25"/>
 
-        <!-- Søgefelt og opret-knap -->
+        <!-- Søgefelt og produkt-knapper -->
         <Grid Grid.Row="1" Margin="0,0,0,20">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <TextBox Grid.Column="0"
-                     Height="40"
-                     Width="300"
-                     HorizontalAlignment="Left"
-                     VerticalContentAlignment="Center"
-                     FontSize="14"
-                     Padding="10"
-                     ToolTip="Søg efter produkt" TextChanged="TextBox_TextChanged"/>
 
+            <Button Grid.Column="1"
+            Content="Tilføj produkt"
+            Height="35"
+            Width="130"
+            Margin="5"
+            Click="AddProductClick"/>
 
+            <Button Grid.Column="2"
+            Content="Rediger produkt"
+            Height="35"
+            Width="130"
+            Margin="5"
+            Click="EditProductClick"/>
+
+            <Button Grid.Column="3"
+            Content="Slet produkt"
+            Height="35"
+            Width="130"
+            Margin="5"
+            Command="{Binding DeleteProductCommand}"/>
 
         </Grid>
-
+        
+        
         <!-- Produktoversigt -->
         <DataGrid Grid.Row="2" AutoGenerateColumns="False"
                   CanUserAddRows="False"
@@ -59,13 +73,11 @@
                   ColumnHeaderHeight="40"
                   HorizontalScrollBarVisibility="Auto"
                   VerticalScrollBarVisibility="Auto" SelectionChanged="DataGrid_SelectionChanged"
-                  ItemsSource="{Binding Products}">
+                  ItemsSource="{Binding ProductOverviewList}"
+                  Grid.ColumnSpan="5"
+                  SelectedItem="{Binding SelectedOverviewProduct, Mode=TwoWay}">
 
             <DataGrid.Columns>
-
-                <DataGridTextColumn Header="Produkt ID"
-                        Binding="{Binding ProductID}"
-                        Width="100"/>
 
                 <DataGridTextColumn Header="SKU"
                         Binding="{Binding SKU}"
@@ -81,17 +93,36 @@
 
                 <DataGridTextColumn Header="Størrelse"
                         Binding="{Binding Size}"
-                        Width="100"/>
+                        Width="80"/>
 
                 <DataGridTextColumn Header="Beskrivelse"
                         Binding="{Binding Description}"
                         Width="*"
                         MinWidth="180"/>
+                
+                <DataGridTextColumn Header="Pris"
+                        Binding="{Binding Price}"
+                        Width="80"/>
+
+                <DataGridTextColumn Header="Materiale"
+                        Binding="{Binding Material}"
+                        Width="80"/>
+
+                <DataGridTextColumn Header="Farve"
+                        Binding="{Binding Colour}"
+                        Width="80"/>
+
+                <DataGridTextColumn Header="Antal"
+                        Binding="{Binding Quantity}"
+                        Width="*"
+                        MinWidth="80"/>
 
             </DataGrid.Columns>
 
         </DataGrid>
-        <Button Grid.Row="3" Content="Tilbage" Width="190" Height="35" HorizontalAlignment="Left" Margin="0,15,0,0" Click="Tilbage_Click"/>
+        
+
+        <Button Grid.Row="3" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Margin="5"/>
 
     </Grid>
 

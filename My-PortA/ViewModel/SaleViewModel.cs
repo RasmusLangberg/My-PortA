@@ -29,6 +29,10 @@ namespace My_PortA.ViewModel
         public ICommand ReturnToMainMenuCommand { get; }
 
 
+        //viewmodels
+       private ProductViewModel _productViewModel;
+
+
         
         //Interfaces
         private IMessage _message { get; }
@@ -40,7 +44,7 @@ namespace My_PortA.ViewModel
         //Lists
         private ObservableCollection<Product> _productsInCart;
 
-        public ObservableCollection<Product> ProductsFromProductViewModel { get; } 
+        public ObservableCollection<Product> ProductsFromProductViewModel { get; set; } 
 
 
 
@@ -110,6 +114,8 @@ namespace My_PortA.ViewModel
             ClearShoppingcartCommand = new RelayCommand(Parameter => ClearShoppingcart());
 
             AddToBasketCommand = new RelayCommand(Parameter => AddProductToCart());
+
+            _productViewModel = productViewModel;
         }
 
 
@@ -130,7 +136,7 @@ namespace My_PortA.ViewModel
 
                 foreach (var cartProduct in ProductsInCart) // Går igenem ProductsInCart én vare ad gangen og leder efter samme ProductID i lagerlisten, og sletter fra lageret -RL
                 {
-                    var stockProduct = ProductsFromProductViewModel.FirstOrDefault(p => p.ProductID == cartProduct.ProductID);
+                    var stockProduct = ProductsFromProductViewModel.FirstOrDefault(p => p.SKU == cartProduct.SKU);
 
                     if (stockProduct != null)
                     {
@@ -139,17 +145,19 @@ namespace My_PortA.ViewModel
 
                        await _productRepository.DeleteProduct(stockProduct.ProductID);
 
+                       await _productViewModel.LoadProducts();
+
                     }
                 }
 
-                _message.ShowInfo("Slag genenmført");
+                _message.ShowInfo("Salg gennemført");
 
                 ProductsInCart.Clear();
 
             }
             else
             {
-                _message.ShowError("Din inkøbskurv er tom. du skal tilgøje produkter til indkøbskurven før du kan afslut dit køb");
+                _message.ShowError("Din inkøbskurv er tom. Du skal tilføje produkter til indkøbskurven før du kan afslutte dit køb");
             }
         }
 
@@ -157,42 +165,33 @@ namespace My_PortA.ViewModel
 
         public void AddProductToCart()
         {
-
-            if (SelectedProduct != null) 
+            if (SelectedProduct != null)
             {
-               
-                var product = SelectedProduct;
-  
-                if(Quantity > 1) // finder produkter med samme navn og tilføjer dem hvis mere end 1 bliver tastet ind i mængde, ellers tilføjer den bare det ene produkt - RL
+                var product = ProductsFromProductViewModel.FirstOrDefault(p => p.SKU == SelectedProduct.SKU);
+
+                if (product != null)
                 {
+                    int availableStock = ProductsFromProductViewModel.Count(p => p.SKU == product.SKU);
 
-
-                    var matchingProducts = ProductsFromProductViewModel.Where(p => p.Name == product.Name);
-
-                    foreach (var matchingProduct in matchingProducts) 
+                    if (Quantity > availableStock)
                     {
-                        for(int i = 1; i < Quantity; i++)
-                        {
-                           ProductsInCart.Add(matchingProduct);
-                        }
-                       
+                        _message.ShowError("Du kan ikke tilføje flere produkter, end der er på lager.");
+                        return;
                     }
-                
+
+                    for (int i = 0; i < Quantity; i++)
+                    {
+                        ProductsInCart.Add(product);
+                    }
                 }
-                else
-                {
-                    ProductsInCart.Add(product);    
-                }
-            
             }
             else
             {
-                _message.ShowError("du skal vælge en produckt du gerne vil tilføje");
+                _message.ShowError("Du skal vælge et produkt du gerne vil tilføje");
+                return;
             }
 
-
-            OnPropertyChanged(nameof(TotalPrice)); // opdatere prisen
-
+            OnPropertyChanged(nameof(TotalPrice));
         }
 
         public void ClearShoppingcart()

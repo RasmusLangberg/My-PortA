@@ -54,8 +54,8 @@
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
 
                 <!-- First two buttons -->
-                <Button Content="Produkt Oversigt" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Produktoversigt_Click" Foreground="White" Background="SteelBlue" />
-                <Button Content="Administrer Produkt" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="AdministrerProdukt_Click" Foreground="White" Background="SteelBlue" />
+                <Button Foreground="White" Background="SteelBlue" Content="Produkt Oversigt" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Produktoversigt_Click"/>
+                <Button Foreground="White" Background="SteelBlue"  Content="Brugeradministration" Width="140" Height="30" FontFamily="Verdana" Margin="10" Click="Button_Click_1"/>
 
             </StackPanel>
 

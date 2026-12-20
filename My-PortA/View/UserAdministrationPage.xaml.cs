@@ -9,19 +9,21 @@ namespace My_PortA.View;
 
 public partial class UserAdministrationPage : Page
 {
-    public UserAdministrationPage()
+
+   private IMessage _messagebox;
+
+    private UserViewModel _userViewModel;
+
+   
+    
+    public UserAdministrationPage(UserViewModel userViewModel, IMessage message)
     {
         InitializeComponent();
 
-        // Opretter et repository-objekt, som kan kontakte databasen.
-        UserRepository userRepository = new UserRepository();
-
-        // Opretter beskedservicen (exceptions)
-        IMessage message = new Messages();
-
-
-        // Opretter ViewModel og giver den repository og beskedservice.
-        UserViewModel userViewModel = new UserViewModel(userRepository, message);
+      
+        _messagebox = message;
+        _userViewModel = userViewModel;
+        
 
         // Sidens bindinger skal hente oplysninger fra denne ViewModel.
         DataContext = userViewModel;
@@ -75,10 +77,11 @@ public partial class UserAdministrationPage : Page
             return;
         }
 
-        var svar = MessageBox.Show(
-            "Vil du slette " + viewModel.SelectedUser.Username + "?",
-            "Slet bruger",
-            MessageBoxButton.YesNo);
+
+        var besked = $"Vil du slette? {viewModel.SelectedUser.Username}";
+
+        var svar = _messagebox.ShowChoice(besked,"Slet bruger");
+
 
         // ViewModel håndterer sletningen og viser besked om resultatet.
         if (svar == MessageBoxResult.Yes)

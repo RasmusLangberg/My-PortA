@@ -1,6 +1,7 @@
 ﻿using My_PortA.Model;
 using My_PortA.Repository;
 using My_PortA.Services;
+using System.Threading.Tasks;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
@@ -13,6 +14,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Media3D;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Linq;
 
 namespace My_PortA.ViewModel
 {
@@ -23,15 +25,24 @@ namespace My_PortA.ViewModel
         private readonly IMessage _message; 
 
 
+        
         public ObservableCollection<Product> Products { get; set; }
+        public ObservableCollection<ProductOverview> ProductOverviewList { get; set; }
+
+        private Product product1;
+
+
 
         public ICommand AddProductCommand { get; }
 
         public ICommand EditProductCommand { get; }
 
         public ICommand DeleteProductCommand { get; }
-        
-    
+        public ICommand UpdateProductCommand { get; }
+        public ICommand SaveProductCommand { get; }
+
+
+
 
         private string _name;
         public string Name
@@ -155,18 +166,25 @@ namespace My_PortA.ViewModel
         }
 
 
-        private string _colour;
-        public string Colour
+        private string? _colour;
+        public string? Colour
         {
             get { return _colour; }
             set
             {
-
-                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit)) // hvis der ikke er tomme mellemrum eller indput værden ikke er et tal -RL
+                if(string.IsNullOrWhiteSpace(value))
                 {
-                    _message.ShowError("Et tal er ikke en farve");
-                    
+                    _colour = null;
+                    OnPropertyChanged(nameof(Colour)); //farve behøves ikke på alle produkter, derfor kan den være null
+
                 }
+
+
+                else if (value.Any(char.IsDigit)) //Farve kan ikke være et tal
+                {
+                    _message.ShowError("Et tal er ikke et slags materiale");
+                }
+
                 else if(value.Length > 50)
                 {
                     _message.ShowError("max 50 tegn");
@@ -179,21 +197,29 @@ namespace My_PortA.ViewModel
             }
         }
 
-        private string _material;
-        public string Material
+        private string? _material;
+        public string? Material
         {
             get { return _material; }
             set
             {
-                if (!string.IsNullOrEmpty(value) && value.Any(char.IsDigit))
+                if (string.IsNullOrWhiteSpace(value))
                 {
-                    _message.ShowError("Et tal er ikke et slags martiale");
-
+                    _material = null;
+                    OnPropertyChanged(nameof(Material)); //Materiale  behøves ikke på alle produkter, derfor kan den være null
                 }
+
+                else if (value.Any(char.IsDigit))
+                {
+                    _message.ShowError("Et tal er ikke et slags materiale"); //Materiale kan ikke være et tal
+                }
+
                 else if (value.Length > 50)
                 {
-                    _message.ShowError("max 50 tegn");
+                    _message.ShowError("Max 50 tegn");
                 }
+
+
                 else
                 {
                     _material = value;
@@ -208,14 +234,19 @@ namespace My_PortA.ViewModel
             get { return _size; }
             set
             {
-                if (value.Length < 30) 
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    _size = null;
+                    OnPropertyChanged(nameof(Size)); //størrelse behøves ikke på alle produkter, derfor kan den være null
+                }
+                else if (value.Length < 30)
                 {
                     _size = value;
                     OnPropertyChanged(nameof(Size));
                 }
                 else
                 {
-                    _message.ShowError("Størelse må max være 30 tegn");
+                    _message.ShowError("Størrelse må max være 30 tegn");
                 }
             }
         }
@@ -251,59 +282,60 @@ namespace My_PortA.ViewModel
         public ProductViewModel(IProductRepository productRepository, IMessage message)
         {
             _repository = productRepository;
-
             _message = message;
 
             Products = new ObservableCollection<Product>();
+            ProductOverviewList = new ObservableCollection<ProductOverview>();
 
-            AddProductCommand = new RelayCommand(parameter => CreateProduct());
 
-            EditProductCommand = new RelayCommand(parameter => EditProduct());
+            AddProductCommand = new RelayCommand(async parameter => await AddProduct());
+            EditProductCommand = new RelayCommand(parameter => LoadEditingProduct());
+            DeleteProductCommand = new RelayCommand(async parameter => await DeleteProduct());
+            UpdateProductCommand = new RelayCommand(async parameter => await UpdateProduct());
+
+            SaveProductCommand = new RelayCommand(async parameter =>
+            {
+                if (IsEditing)
+                {
+                    await UpdateProduct();
+                }
+                else
+                {
+                    await AddProduct();
+                }
+            });
+
 
             LoadProducts();
         }
 
 
-        public async void CreateProduct()
+
+        public async Task AddProduct()
         {
+            if (string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Category) || Price <= 0 ||  Quantity <=0 ||  string.IsNullOrWhiteSpace(Description) || string.IsNullOrWhiteSpace(COO))
+            {
+                _message.ShowError("Udfyld alle obligatoriske felter");
+
+                return;
+            }
+
             var ProductCount = Quantity;
 
 
 
-
-            string skuCat = "";
-
-            if (Category == "Tøj")
-            {
-                skuCat = "TOJ";
-            }
-            else if (Category == "Fiskegrej")
-            {
-                skuCat = "FIS";
-            }
-            else if (Category == "Skotøj")
-            {
-                skuCat = "SKO";
-            }
-            else if (Category == "Andet")
-            {
-                skuCat = "AND";
-            }
-
-
-            //the sku for category plus the four numbers so the program can make its own SKU
-            string sku = skuCat + "-" + (Products.Count + 1).ToString("D4");
+            var SKU = Product.GenerateSku(Name, Category);
+            
 
             for (int i = 0; i < ProductCount; i++)
             {
 
-                var product = new Product(sku, Name, Category, COO, Price, Description, Colour, Material, Size); // objekt in memory
+                var product = new Product(SKU, Name, Category, COO, Price, Description, Colour, Material, Size); // objekt in memory
 
                 var id = product.ProductID; // trækker id ud at det nye product som er oprettet (id bliver lavet ved hvert instans i constructor)
 
-                await _repository.CreateProduct(sku, Name, Price, Category, Size, Description, Material, COO, id, Colour ); // til databasen, som opretter objektet permenent
+                await _repository.CreateProduct(SKU, Name, Price, Category, Size, Description, Material, COO, id, Colour);
 
-                
                 Products.Add(product);
         
             }
@@ -317,24 +349,111 @@ namespace My_PortA.ViewModel
                 _message.ShowInfo("Produkterne er blevet oprettet");
             }
             
+           await LoadProducts();
         }
 
 
-        public async void EditProduct()
+        public async Task EditProduct()
         {
             var Product = SelectedItem;
 
-            if(SelectedItem != null)
+
+            if (SelectedItem != null)
             {
                 await _repository.UpdateProduct(Product.ProductID, Product.SKU, Name, Price, Category, Size, Description, Material, COO, Colour);
                 await LoadProducts();
             }
            else
            {
-                _message.ShowError("Du skal vælge et product fra listen der skal ændres");
+                _message.ShowError("Du skal vælge et produkt fra listen der skal ændres");
            }
         }
 
+        public void LoadEditingProduct()
+        {
+            if (SelectedOverviewProduct == null)
+            {
+                _message.ShowError("Vælg venligst et produkt.");
+                return;
+            }
+
+            var product = Products.FirstOrDefault(p => p.SKU == SelectedOverviewProduct.SKU);
+
+            if (product == null)
+            {
+                _message.ShowError("Produktet blev ikke fundet.");
+                return;
+            }
+
+            SelectedProduct = product;
+
+            var matchingProducts = Products.Where(p => p.SKU == product.SKU).ToList();
+
+            Quantity = matchingProducts.Count;
+
+            Name = product.Name;
+            Category = product.Category;
+            Price = product.Price;
+            COO = product.COO;
+            Description = product.Description;
+            Colour = product.Colour;
+            Material = product.Material;
+            Size = product.Size;
+        }
+
+
+        private Product? _selectedProduct;
+        public Product? SelectedProduct
+        {
+            get { return _selectedProduct; }
+            set
+            {
+                _selectedProduct = value;
+                OnPropertyChanged(nameof(SelectedProduct));
+            }
+        }
+
+        private ProductOverview? _selectedOverviewProduct;
+
+        public ProductOverview? SelectedOverviewProduct
+        {
+            get { return _selectedOverviewProduct; }
+            set
+            {
+                _selectedOverviewProduct = value;
+                OnPropertyChanged(nameof(SelectedOverviewProduct));
+            }
+        }
+
+
+
+        private bool _isEditing;
+
+        public bool IsEditing
+        {
+            get { return _isEditing; }
+            set
+            {
+                _isEditing = value;
+                OnPropertyChanged(nameof(IsEditing));
+                OnPropertyChanged(nameof(ButtonText));
+            }
+        }
+
+        public string ButtonText
+        {
+            get
+            {
+                if (IsEditing)
+                {
+                    return "Gem ændringer";
+                }
+                else
+                {
+                    return "Tilføj produkt";
+                }
+            }
+        }
 
 
         public async Task LoadProducts()
@@ -344,17 +463,143 @@ namespace My_PortA.ViewModel
                 List<Product> products = await _repository.ReadAll();
 
                 Products.Clear();
+                ProductOverviewList.Clear();
 
                 foreach (Product product in products)
                 {
                     Products.Add(product);
+                }
+
+                var groupedProducts = products.GroupBy(p => new {p.Name});
+
+                foreach (var group in groupedProducts)
+                {
+                    var product = group.First();
+
+                    ProductOverviewList.Add(new ProductOverview
+                    {
+                        SKU = product.SKU,
+                        Name = product.Name,
+                        Category = product.Category,
+                        Price = product.Price,
+                        COO = product.COO,
+                        Size = product.Size,
+                        Material = product.Material,
+                        Colour = product.Colour,
+                        Description = product.Description,
+
+
+                        Quantity = group.Count()
+                    });
                 }
             }
             catch (Exception ex)
             {
                 _message.ShowInfo($"Fejl ved indlæsning af produkter: {ex.Message}");
             }
+
         }
+        public async Task DeleteProduct()
+        {
+            if (SelectedOverviewProduct == null)
+            {
+                _message.ShowError("Vælg venligst et produkt.");
+                return;
+            }
+
+            try
+            {
+                var matchingProducts = Products.Where(p =>
+                    p.Name == SelectedOverviewProduct.Name &&
+                    p.Category == SelectedOverviewProduct.Category &&
+                    p.Size == SelectedOverviewProduct.Size).ToList();
+
+                foreach (var product in matchingProducts)
+                {
+                    await _repository.DeleteProduct(product.ProductID);
+                    Products.Remove(product);
+                }
+
+                await LoadProducts();
+
+                SelectedOverviewProduct = null;
+
+                _message.ShowInfo("Produktgruppen er blevet slettet.");
+            }
+            catch (Exception ex)
+            {
+                _message.ShowError("Produkterne kunne ikke slettes: " + ex.Message);
+            }
+        }
+
+        public async Task UpdateProduct()
+        {
+            if (SelectedProduct == null)
+            {
+                _message.ShowError("Vælg venligst et produkt.");
+                return;
+            }
+
+            if (Quantity <= 0)
+            {
+                _message.ShowError("Du skal indtaste et antal større end 0");
+                return;
+            }
+
+            try
+            {
+                var product = SelectedProduct;
+
+                // Finder alle produkter med samme navn
+                var matchingProducts = Products.Where(p => p.Name == product.Name).ToList();
+
+                // Opdaterer produktinformationen på alle eksisterende produkter
+                foreach (var p in matchingProducts)
+                {
+                    await _repository.UpdateProduct(
+                        p.ProductID,
+                        p.SKU,
+                        Name,
+                        Price,
+                        Category,
+                        Size,
+                        Description,
+                        Material,
+                        COO,
+                        Colour);
+                }
+
+                // Sammenligner det nye antal med det nuværende antal
+                if (Quantity > matchingProducts.Count)
+                {
+                    for (int i = matchingProducts.Count; i < Quantity; i++)
+                    {
+                        var newProduct = new Product( product.SKU, Name, Category, COO, Price, Description, Colour, Material, Size);
+
+                        await _repository.CreateProduct(newProduct.SKU, newProduct.Name, newProduct.Price, newProduct.Category, newProduct.Size, newProduct.Description,  newProduct.Material, newProduct.COO, newProduct.ProductID, newProduct.Colour);
+                    }
+                }
+                else if (Quantity < matchingProducts.Count)
+                {
+                    for (int i = matchingProducts.Count; i > Quantity; i--)
+                    {
+                        var p = matchingProducts[i - 1];
+
+                        await _repository.DeleteProduct(p.ProductID);
+                    }
+                }
+
+                await LoadProducts();
+
+                _message.ShowInfo("Produktet er blevet opdateret.");
+            }
+            catch (Exception ex)
+            {
+                _message.ShowError("Produktet kunne ikke opdateres: " + ex.Message);
+            }
+        }
+
+
 
     }
 }
