@@ -12,7 +12,7 @@
         <Viewbox Stretch="Uniform">
             <Grid Height="411" Width="756">
 
-                <ListBox FontSize="20" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" ItemsSource="{Binding ProductsFromProductViewModel}" SelectedItem="{Binding SelectedProduct}" Height="310" Width="391" Margin="11,45,0,0"/>
+                <ListBox FontSize="20" FontWeight="DemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" ItemsSource="{Binding ProductsForSale}" SelectedItem="{Binding SelectedProduct}" Height="310" Width="391" Margin="11,45,0,0"/>
                 <ListBox FontSize="20" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Top" ItemsSource="{Binding ProductsInCart}" Height="310" Width="307" Margin="0,45,10,0"/>
 
                 <Button FontFamily="Segoe UI" Background="SteelBlue" Foreground="WhiteSmoke" BorderThickness="0" FontWeight="Bold" FontSize="12" Content="Ryd kurv" Command="{Binding ClearShoppingcartCommand}" HorizontalAlignment="Left" Margin="116,0,0,12" VerticalAlignment="Bottom" Height="33" Width="92"/>

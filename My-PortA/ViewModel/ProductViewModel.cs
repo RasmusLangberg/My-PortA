@@ -470,7 +470,7 @@ namespace My_PortA.ViewModel
                     Products.Add(product);
                 }
 
-                var groupedProducts = products.GroupBy(p => new {p.Name});
+                var groupedProducts = products.GroupBy(p => new {p.SKU});
 
                 foreach (var group in groupedProducts)
                 {

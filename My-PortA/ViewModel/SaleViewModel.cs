@@ -46,6 +46,8 @@ namespace My_PortA.ViewModel
 
         public ObservableCollection<Product> ProductsFromProductViewModel { get; set; } 
 
+        public ObservableCollection<Product> ProductsForSale { get; set; }
+
 
 
 
@@ -101,6 +103,17 @@ namespace My_PortA.ViewModel
         {
             ProductsFromProductViewModel = productViewModel.Products;
 
+            ProductsForSale = new ObservableCollection<Product>();
+
+            ProductsFromProductViewModel.CollectionChanged += (sender, e) =>
+            {
+                ProductsForSale.Clear();
+                foreach (var group in ProductsFromProductViewModel.GroupBy(p => p.SKU))
+                {
+                    ProductsForSale.Add(group.First());
+                }
+            };
+
             _productsInCart = new ObservableCollection<Product>();
 
             _saleRepository = sale;
@@ -149,6 +162,12 @@ namespace My_PortA.ViewModel
 
                     }
                 }
+                ProductsForSale.Clear();
+
+                foreach (var group in ProductsFromProductViewModel.GroupBy(p=> p.SKU))
+                {
+                    ProductsForSale.Add(group.First());
+                }
 
                 _message.ShowInfo("Salg gennemført");
 
@@ -173,7 +192,16 @@ namespace My_PortA.ViewModel
                 {
                     int availableStock = ProductsFromProductViewModel.Count(p => p.SKU == product.SKU);
 
-                    if (Quantity > availableStock)
+                    int alreadyInCart = ProductsInCart.Count(p => p.SKU == product.SKU);
+
+                    if (Quantity<=0)
+                    {
+                        
+                            _message.ShowError("Antallet skal være større end 0.");
+                            return;
+                        
+                    }
+                    if (Quantity + alreadyInCart >availableStock)
                     {
                         _message.ShowError("Du kan ikke tilføje flere produkter, end der er på lager.");
                         return;
