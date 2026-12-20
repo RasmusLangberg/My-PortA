@@ -37,6 +37,11 @@ namespace My_PortA.View
 
         private void Tilbage_Click(object sender, RoutedEventArgs e)
         {
+            if (DataContext is ProductViewModel viewModel)
+            {
+                viewModel.SelectedOverviewProduct = null;
+                viewModel.SelectedProduct = null;
+            }
             NavigationService.GoBack();
         }
     }

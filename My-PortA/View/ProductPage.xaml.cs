@@ -47,13 +47,18 @@ namespace My_PortA.View
 
         private void EditProductClick(object sender, RoutedEventArgs e)
         {
-            if (_viewModel.SelectedProduct == null)
+              
+            if (_viewModel.SelectedOverviewProduct == null)
             {
-                _viewModel.LoadEditingProduct();
+                MessageBox.Show("Du skal vælge en vare.");
                 return;
             }
+            _viewModel.LoadEditingProduct();
+            if (_viewModel.SelectedProduct == null)
+            {
+                return;
 
-            _viewModel.EditProduct();
+            }
             NavigationService.Navigate(new AddProductPage(_viewModel, true));
         }
 
