@@ -27,9 +27,9 @@ namespace My_PortA.ViewModel
 
         
         public ObservableCollection<Product> Products { get; set; }
-        public ObservableCollection<ProductOverview> ProductOverviewList { get; set; }
+       
 
-        private Product product1;
+  
 
 
 
@@ -85,6 +85,7 @@ namespace My_PortA.ViewModel
         }
 
 
+       
         private decimal _price;
         public decimal Price
         {
@@ -105,24 +106,20 @@ namespace My_PortA.ViewModel
         }
 
 
+        public int StockCount => Products.Where(p => p.SKU == SelectedItem.SKU).Count();
+
         private int _quantity;
+
         public int Quantity
         {
             get { return _quantity; }
-            set
-            {
-                try
-                {
-                    _quantity = value;
-                    OnPropertyChanged(nameof(Quantity)); 
-                }
-                catch
-                {
-                    _message.ShowError("Du skal indtaste et tal");
-                }
-                
+            set 
+            { 
+                _quantity = value; 
+                OnPropertyChanged(nameof(_quantity));
             }
         }
+
 
 
         private string _coo;
@@ -285,25 +282,15 @@ namespace My_PortA.ViewModel
             _message = message;
 
             Products = new ObservableCollection<Product>();
-            ProductOverviewList = new ObservableCollection<ProductOverview>();
+            
 
 
             AddProductCommand = new RelayCommand(async parameter => await AddProduct());
-            EditProductCommand = new RelayCommand(parameter => LoadEditingProduct());
+           
             DeleteProductCommand = new RelayCommand(async parameter => await DeleteProduct());
             UpdateProductCommand = new RelayCommand(async parameter => await UpdateProduct());
 
-            SaveProductCommand = new RelayCommand(async parameter =>
-            {
-                if (IsEditing)
-                {
-                    await UpdateProduct();
-                }
-                else
-                {
-                    await AddProduct();
-                }
-            });
+            
 
 
             LoadProducts();
@@ -369,91 +356,7 @@ namespace My_PortA.ViewModel
            }
         }
 
-        public void LoadEditingProduct()
-        {
-            if (SelectedOverviewProduct == null)
-            {
-                _message.ShowError("Vælg venligst et produkt.");
-                return;
-            }
-
-            var product = Products.FirstOrDefault(p => p.SKU == SelectedOverviewProduct.SKU);
-
-            if (product == null)
-            {
-                _message.ShowError("Produktet blev ikke fundet.");
-                return;
-            }
-
-            SelectedProduct = product;
-
-            var matchingProducts = Products.Where(p => p.SKU == product.SKU).ToList();
-
-            Quantity = matchingProducts.Count;
-
-            Name = product.Name;
-            Category = product.Category;
-            Price = product.Price;
-            COO = product.COO;
-            Description = product.Description;
-            Colour = product.Colour;
-            Material = product.Material;
-            Size = product.Size;
-        }
-
-
-        private Product? _selectedProduct;
-        public Product? SelectedProduct
-        {
-            get { return _selectedProduct; }
-            set
-            {
-                _selectedProduct = value;
-                OnPropertyChanged(nameof(SelectedProduct));
-            }
-        }
-
-        private ProductOverview? _selectedOverviewProduct;
-
-        public ProductOverview? SelectedOverviewProduct
-        {
-            get { return _selectedOverviewProduct; }
-            set
-            {
-                _selectedOverviewProduct = value;
-                OnPropertyChanged(nameof(SelectedOverviewProduct));
-            }
-        }
-
-
-
-        private bool _isEditing;
-
-        public bool IsEditing
-        {
-            get { return _isEditing; }
-            set
-            {
-                _isEditing = value;
-                OnPropertyChanged(nameof(IsEditing));
-                OnPropertyChanged(nameof(ButtonText));
-            }
-        }
-
-        public string ButtonText
-        {
-            get
-            {
-                if (IsEditing)
-                {
-                    return "Gem ændringer";
-                }
-                else
-                {
-                    return "Tilføj produkt";
-                }
-            }
-        }
+       
 
 
         public async Task LoadProducts()
@@ -463,7 +366,7 @@ namespace My_PortA.ViewModel
                 List<Product> products = await _repository.ReadAll();
 
                 Products.Clear();
-                ProductOverviewList.Clear();
+                
 
                 foreach (Product product in products)
                 {
@@ -472,26 +375,7 @@ namespace My_PortA.ViewModel
 
                 var groupedProducts = products.GroupBy(p => new {p.Name});
 
-                foreach (var group in groupedProducts)
-                {
-                    var product = group.First();
-
-                    ProductOverviewList.Add(new ProductOverview
-                    {
-                        SKU = product.SKU,
-                        Name = product.Name,
-                        Category = product.Category,
-                        Price = product.Price,
-                        COO = product.COO,
-                        Size = product.Size,
-                        Material = product.Material,
-                        Colour = product.Colour,
-                        Description = product.Description,
-
-
-                        Quantity = group.Count()
-                    });
-                }
+             
             }
             catch (Exception ex)
             {
@@ -501,30 +385,43 @@ namespace My_PortA.ViewModel
         }
         public async Task DeleteProduct()
         {
-            if (SelectedOverviewProduct == null)
+            if (SelectedItem == null)
             {
-                _message.ShowError("Vælg venligst et produkt.");
+                _message.ShowError("Du skal vælge et produkt fra listen.");
+                return;
+            }
+
+            if (Quantity <= 0)
+            {
+                _message.ShowError("Du skal indtaste et antal større end 0.");
                 return;
             }
 
             try
             {
-                var matchingProducts = Products.Where(p =>
-                    p.Name == SelectedOverviewProduct.Name &&
-                    p.Category == SelectedOverviewProduct.Category &&
-                    p.Size == SelectedOverviewProduct.Size).ToList();
+                var matchingProducts = Products.Where(p => p.SKU == SelectedItem.SKU).Take(Quantity).ToList();
+
+                if (matchingProducts.Count == 0)
+                {
+                    _message.ShowError("Der er ingen produkter at slette.");
+                    return;
+                }
+
+                if (matchingProducts.Count < Quantity)
+                {
+                    _message.ShowError($"Der er kun {matchingProducts.Count} produkter på lager med SKU {SelectedItem.SKU}.");
+                    return;
+                }
 
                 foreach (var product in matchingProducts)
                 {
                     await _repository.DeleteProduct(product.ProductID);
-                    Products.Remove(product);
                 }
 
                 await LoadProducts();
+                
 
-                SelectedOverviewProduct = null;
-
-                _message.ShowInfo("Produktgruppen er blevet slettet.");
+                _message.ShowInfo($"{matchingProducts.Count} produkter er blevet slettet.");
             }
             catch (Exception ex)
             {
@@ -532,9 +429,13 @@ namespace My_PortA.ViewModel
             }
         }
 
+
+
+
+
         public async Task UpdateProduct()
         {
-            if (SelectedProduct == null)
+            if (SelectedItem == null)
             {
                 _message.ShowError("Vælg venligst et produkt.");
                 return;
@@ -548,25 +449,15 @@ namespace My_PortA.ViewModel
 
             try
             {
-                var product = SelectedProduct;
+                var product = SelectedItem;
 
                 // Finder alle produkter med samme navn
-                var matchingProducts = Products.Where(p => p.Name == product.Name).ToList();
+                var matchingProducts = Products.Where(p => p.SKU == product.SKU).ToList();
 
                 // Opdaterer produktinformationen på alle eksisterende produkter
                 foreach (var p in matchingProducts)
                 {
-                    await _repository.UpdateProduct(
-                        p.ProductID,
-                        p.SKU,
-                        Name,
-                        Price,
-                        Category,
-                        Size,
-                        Description,
-                        Material,
-                        COO,
-                        Colour);
+                    await _repository.UpdateProduct(p.ProductID,p.SKU,Name,Price,Category,Size,Description,Material, COO,Colour);
                 }
 
                 // Sammenligner det nye antal med det nuværende antal
@@ -600,6 +491,16 @@ namespace My_PortA.ViewModel
         }
 
 
+        public int FindProductCount()
+        {
 
-    }
+            var match = Products.Where(p => p.SKU == SelectedItem.SKU).Count();
+
+            return 1;
+        }
+   
+
+
+    }  
+
 }

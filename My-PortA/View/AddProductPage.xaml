@@ -3,7 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:My_PortA.View" xmlns:viewmodel="clr-namespace:My_PortA.ViewModel" 
+      xmlns:local="clr-namespace:My_PortA.View" xmlns:viewmodel="clr-namespace:My_PortA.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:ProductViewModel}"
       mc:Ignorable="d" 
       d:DesignHeight="700" d:DesignWidth="800"
       Title="AddProductPage" Background="White" >
@@ -85,9 +85,9 @@
             <TextBlock Text="Størrelse:" FontSize="15"/>
             <TextBox Text="{Binding Size}" Margin="5" Width="200" HorizontalAlignment="Left"/>
 
-            <Button Content="{Binding ButtonText}" Command="{Binding SaveProductCommand}" Height="20" Width="125" Margin="20"/>
+            <Button HorizontalAlignment="Left" Margin="45" Content="Tilføj produkt" Command="{Binding  AddProductCommand}" Height="20" Width="126"/>
 
-        </StackPanel>
+            </StackPanel>
 
 
             <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Foreground="White" Background="SteelBlue"  />

@@ -25,14 +25,14 @@ namespace My_PortA.View
         {
             InitializeComponent();
             DataContext = viewModel;
-            viewModel.IsEditing = false;
+            
         }
 
         public AddProductPage(ProductViewModel viewModel, bool isEditing)
         {
             InitializeComponent();
             DataContext = viewModel;
-            viewModel.IsEditing = isEditing;
+            
         }
 
         private void Tilbage_Click(object sender, RoutedEventArgs e)

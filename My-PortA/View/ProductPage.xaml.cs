@@ -47,14 +47,7 @@ namespace My_PortA.View
 
         private void EditProductClick(object sender, RoutedEventArgs e)
         {
-            if (_viewModel.SelectedProduct == null)
-            {
-                _viewModel.LoadEditingProduct();
-                return;
-            }
-
-            _viewModel.EditProduct();
-            NavigationService.Navigate(new AddProductPage(_viewModel, true));
+            NavigationService.Navigate(new EditProductPage(_viewModel));
         }
 
         private void AddProductClick(object sender, RoutedEventArgs e)

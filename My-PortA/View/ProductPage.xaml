@@ -6,7 +6,9 @@
       xmlns:local="clr-namespace:My_PortA.View" xmlns:viewmodel="clr-namespace:My_PortA.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:ProductViewModel}"
       mc:Ignorable="d" 
       d:DesignHeight="500" d:DesignWidth="850"
-      Title="ProductPage">
+      Title="ProductPage"
+      Background="White">
+
     <Grid Margin="30">
 
         <Grid.RowDefinitions>
@@ -28,12 +30,13 @@
         <Grid Grid.Row="1" Margin="0,0,0,20">
 
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="45"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-
 
             <Button Grid.Column="1"
             Content="Tilføj produkt"
@@ -56,9 +59,20 @@
             Margin="5"
             Command="{Binding DeleteProductCommand}"/>
 
+            <TextBlock Grid.Column="4"
+               Text="Antal:"
+               VerticalAlignment="Center"
+               Margin="10,0,5,0"/>
+
+            <TextBox Grid.Column="5"
+             Width="50"
+             Height="30"
+             VerticalAlignment="Center"
+             HorizontalContentAlignment="Center"  Text="{Binding Quantity}" />
+
         </Grid>
-        
-        
+
+
         <!-- Produktoversigt -->
         <DataGrid Grid.Row="2" AutoGenerateColumns="False"
                   CanUserAddRows="False"
@@ -73,9 +87,9 @@
                   ColumnHeaderHeight="40"
                   HorizontalScrollBarVisibility="Auto"
                   VerticalScrollBarVisibility="Auto" SelectionChanged="DataGrid_SelectionChanged"
-                  ItemsSource="{Binding ProductOverviewList}"
+                  ItemsSource="{Binding Products}"
                   Grid.ColumnSpan="5"
-                  SelectedItem="{Binding SelectedOverviewProduct, Mode=TwoWay}">
+                  SelectedItem="{Binding SelectedItem}">
 
             <DataGrid.Columns>
 
@@ -99,7 +113,7 @@
                         Binding="{Binding Description}"
                         Width="*"
                         MinWidth="180"/>
-                
+
                 <DataGridTextColumn Header="Pris"
                         Binding="{Binding Price}"
                         Width="80"/>
@@ -113,14 +127,14 @@
                         Width="80"/>
 
                 <DataGridTextColumn Header="Antal"
-                        Binding="{Binding Quantity}"
+                        Binding="{Binding ProductQuantity}"
                         Width="*"
                         MinWidth="80"/>
 
             </DataGrid.Columns>
 
         </DataGrid>
-        
+
 
         <Button Grid.Row="3" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Margin="5"/>
 
