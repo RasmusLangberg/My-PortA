@@ -18,5 +18,10 @@ namespace My_PortA.Services
             MessageBox.Show(message, "", MessageBoxButton.OK, MessageBoxImage.Information);
         }
      
+
+        public MessageBoxResult ShowChoice(string message,string Caption)
+        {
+            return MessageBox.Show(message, Caption, MessageBoxButton.YesNo, MessageBoxImage.Question);
+        }
     }
 }

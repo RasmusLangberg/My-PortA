@@ -14,16 +14,12 @@ namespace My_PortA.View
         private IProductRepository _productRepository;
         private ISaleRepository _saleRepository;
         private SaleViewModel _saleViewModel;
+
+        private UserViewModel _userViewModel;
         private readonly IMessage _msg;
 
         // Constructor modtager LoginViewModel.
-        public LoginView(
-            LoginViewModel loginViewModel,
-            IProductRepository productRepository,
-            IMessage msg,
-            SaleViewModel sale,
-            ISaleRepository saleRepo,
-            ProductViewModel productViewModel)
+        public LoginView(LoginViewModel loginViewModel, IProductRepository productRepository,IMessage msg,SaleViewModel sale,ISaleRepository saleRepo,ProductViewModel productViewModel,UserViewModel userViewModel)
         {
             InitializeComponent();
 
@@ -42,12 +38,13 @@ namespace My_PortA.View
 
             _saleViewModel = sale;
             _saleRepository = saleRepo;
+            _userViewModel = userViewModel;
         }
 
         // Åbner MainWindow efter succesfuldt login
         private void LoginViewModel_LoginSucceeded()
         {
-            MainWindow mainWindow = new MainWindow( _loginViewModel.LoginInstance,  _productRepository,     _msg, _saleViewModel,_saleRepository, _productViewModel, _loginViewModel);
+            MainWindow mainWindow = new MainWindow( _loginViewModel.LoginInstance,  _productRepository,_msg, _saleViewModel,_saleRepository, _productViewModel, _loginViewModel,_userViewModel);
 
             Application.Current.MainWindow = mainWindow;
             mainWindow.Show();

@@ -29,13 +29,15 @@ namespace My_PortA
 
         private ISaleRepository _sale;
 
+        private UserViewModel UserViewModel;
+
         private readonly LoginViewModel _loginViewModel;
 
 
         private readonly Login _login;
         public string CurrentUserInfo => $"{_login.CurrentUsername} - {_login.CurrentUserRole}";
 
-        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale, ProductViewModel pro, LoginViewModel loginViewModel)
+        public MainWindow(Login login, IProductRepository repo, IMessage msg, SaleViewModel saleViewModel, ISaleRepository sale, ProductViewModel pro, LoginViewModel loginViewModel, UserViewModel userViewModel)
         {
             InitializeComponent();
 
@@ -48,6 +50,7 @@ namespace My_PortA
             productRepository = repo;
             productViewModel = pro;
             SaleViewModel = saleViewModel;
+            UserViewModel = userViewModel;
         }
 
         // Skjuler Mainframe og viser hovedmenuens knapper igen
@@ -68,7 +71,7 @@ namespace My_PortA
             }
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
-            MainFrame.Navigate(new My_PortA.View.UserAdministrationPage());
+            MainFrame.Navigate(new My_PortA.View.UserAdministrationPage(UserViewModel,_msg));
         }
 
         private void Produktoversigt_Click(object sender, RoutedEventArgs e)
@@ -102,11 +105,19 @@ namespace My_PortA
             {
                 _login.Logout();
 
-                LoginView loginView = new LoginView(_loginViewModel, productRepository, _msg, SaleViewModel, _sale, productViewModel);  
+                LoginView loginView = new LoginView(_loginViewModel, productRepository, _msg, SaleViewModel, _sale, productViewModel,UserViewModel);  
                 Application.Current.MainWindow = loginView;
                 loginView.Show();
                 Close();
             }
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            HomePageGrid.Visibility = Visibility.Collapsed;
+            MainFrame.Visibility = Visibility.Visible;
+
+            MainFrame.Navigate(new UserAdministrationPage(UserViewModel,_msg));
         }
     }
 }
