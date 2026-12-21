@@ -20,30 +20,29 @@ namespace My_PortA.ViewModel
 {
     public class ProductViewModel : NotifyPropertyChanged
     {
-        private readonly IProductRepository _repository;
 
+        //interfaces
+        private readonly IProductRepository _repository;
         private readonly IMessage _message; 
 
 
-        
+        //lister
         public ObservableCollection<Product> Products { get; set; }
         public ObservableCollection<ProductOverview> ProductOverviewList { get; set; }
 
         private Product product1;
 
 
-
+        // ICommand
         public ICommand AddProductCommand { get; }
-
         public ICommand EditProductCommand { get; }
-
         public ICommand DeleteProductCommand { get; }
         public ICommand UpdateProductCommand { get; }
         public ICommand SaveProductCommand { get; }
 
 
 
-
+        //Properties
         private string _name;
         public string Name
         {
@@ -251,6 +250,58 @@ namespace My_PortA.ViewModel
             }
         }
 
+        private bool _isEditing;
+
+        public bool IsEditing
+        {
+            get { return _isEditing; }
+            set
+            {
+                _isEditing = value;
+                OnPropertyChanged(nameof(IsEditing));
+                OnPropertyChanged(nameof(ButtonText));
+            }
+        }
+
+        public string ButtonText
+        {
+            get
+            {
+                if (IsEditing)
+                {
+                    return "Gem ændringer";
+                }
+                else
+                {
+                    return "Tilføj produkt";
+                }
+            }
+        }
+
+        private Product? _selectedProduct;
+        public Product? SelectedProduct
+        {
+            get { return _selectedProduct; }
+            set
+            {
+                _selectedProduct = value;
+                OnPropertyChanged(nameof(SelectedProduct));
+            }
+        }
+
+        private ProductOverview? _selectedOverviewProduct;
+
+        public ProductOverview? SelectedOverviewProduct
+        {
+            get { return _selectedOverviewProduct; }
+            set
+            {
+                _selectedOverviewProduct = value;
+                OnPropertyChanged(nameof(SelectedOverviewProduct));
+            }
+        }
+
+
         private Product _selectedItem;
 
         public  Product SelectedItem
@@ -278,7 +329,7 @@ namespace My_PortA.ViewModel
 
 
 
-
+        //Constuctor
         public ProductViewModel(IProductRepository productRepository, IMessage message)
         {
             _repository = productRepository;
@@ -353,6 +404,8 @@ namespace My_PortA.ViewModel
         }
 
 
+
+
         public async Task EditProduct()
         {
             var Product = SelectedItem;
@@ -368,6 +421,8 @@ namespace My_PortA.ViewModel
                 _message.ShowError("Du skal vælge et produkt fra listen der skal ændres");
            }
         }
+
+
 
         public void LoadEditingProduct()
         {
@@ -399,60 +454,6 @@ namespace My_PortA.ViewModel
             Colour = product.Colour;
             Material = product.Material;
             Size = product.Size;
-        }
-
-
-        private Product? _selectedProduct;
-        public Product? SelectedProduct
-        {
-            get { return _selectedProduct; }
-            set
-            {
-                _selectedProduct = value;
-                OnPropertyChanged(nameof(SelectedProduct));
-            }
-        }
-
-        private ProductOverview? _selectedOverviewProduct;
-
-        public ProductOverview? SelectedOverviewProduct
-        {
-            get { return _selectedOverviewProduct; }
-            set
-            {
-                _selectedOverviewProduct = value;
-                OnPropertyChanged(nameof(SelectedOverviewProduct));
-            }
-        }
-
-
-
-        private bool _isEditing;
-
-        public bool IsEditing
-        {
-            get { return _isEditing; }
-            set
-            {
-                _isEditing = value;
-                OnPropertyChanged(nameof(IsEditing));
-                OnPropertyChanged(nameof(ButtonText));
-            }
-        }
-
-        public string ButtonText
-        {
-            get
-            {
-                if (IsEditing)
-                {
-                    return "Gem ændringer";
-                }
-                else
-                {
-                    return "Tilføj produkt";
-                }
-            }
         }
 
 
@@ -499,6 +500,8 @@ namespace My_PortA.ViewModel
             }
 
         }
+
+
         public async Task DeleteProduct()
         {
             if (SelectedOverviewProduct == null)
@@ -511,7 +514,21 @@ namespace My_PortA.ViewModel
             {
                 var matchingProducts = Products.Where(p => p.SKU == SelectedOverviewProduct.SKU).ToList();
 
-                foreach (var product in matchingProducts)
+                if (Quantity <= 0)
+                {
+                    _message.ShowError("Du skal vælge et antal du gerne vil slette");
+                    return;
+                }
+
+                if (Quantity > matchingProducts.Count)
+                {
+                    _message.ShowError("Antallet større end mængde på lager");
+                    return;
+                }
+
+                var productsToDelete = matchingProducts.Take(Quantity).ToList(); // tager antallet tilfældig var vores matching produter i listen over i en anden vaiable vi løber i igenenm og slettet, 
+
+                foreach (var product in productsToDelete)
                 {
                     await _repository.DeleteProduct(product.ProductID);
                     Products.Remove(product);
@@ -528,6 +545,7 @@ namespace My_PortA.ViewModel
                 _message.ShowError("Produkterne kunne ikke slettes: " + ex.Message);
             }
         }
+
 
         public async Task UpdateProduct()
         {
