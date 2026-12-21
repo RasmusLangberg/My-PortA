@@ -58,7 +58,7 @@
             <TextBlock Text="Oprindelsesland:" FontSize="15"/>
             <TextBox Text="{Binding COO}" Margin="5" Width="200" HorizontalAlignment="Left"/>
 
-            <TextBlock Text="Pris (DKK):" FontSize="15"/>
+            <TextBlock Text="Pris (USD):" FontSize="15"/>
             <TextBox Text="{Binding Price}" Margin="5" Width="200" HorizontalAlignment="Left"/>
 
 

@@ -48,6 +48,8 @@ namespace My_PortA.ViewModel
 
         public ObservableCollection<Product> ProductsForSale { get; set; }
 
+        
+
 
 
 
@@ -66,6 +68,8 @@ namespace My_PortA.ViewModel
 
 
         public decimal TotalPrice => ProductsInCart.Sum(p => p.Price);
+
+
 
         private Product _selectedProduct;
 
@@ -108,11 +112,14 @@ namespace My_PortA.ViewModel
             ProductsFromProductViewModel.CollectionChanged += (sender, e) =>
             {
                 ProductsForSale.Clear();
+
                 foreach (var group in ProductsFromProductViewModel.GroupBy(p => p.SKU))
                 {
                     ProductsForSale.Add(group.First());
                 }
             };
+
+
 
             _productsInCart = new ObservableCollection<Product>();
 
