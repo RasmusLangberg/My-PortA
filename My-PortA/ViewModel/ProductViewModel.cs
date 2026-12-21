@@ -509,10 +509,7 @@ namespace My_PortA.ViewModel
 
             try
             {
-                var matchingProducts = Products.Where(p =>
-                    p.Name == SelectedOverviewProduct.Name &&
-                    p.Category == SelectedOverviewProduct.Category &&
-                    p.Size == SelectedOverviewProduct.Size).ToList();
+                var matchingProducts = Products.Where(p => p.SKU == SelectedOverviewProduct.SKU).ToList();
 
                 foreach (var product in matchingProducts)
                 {
@@ -550,8 +547,8 @@ namespace My_PortA.ViewModel
             {
                 var product = SelectedProduct;
 
-                // Finder alle produkter med samme navn
-                var matchingProducts = Products.Where(p => p.Name == product.Name).ToList();
+                // Finder alle produkter med samme SKU
+                var matchingProducts = Products.Where(p => p.SKU == product.SKU).ToList();
 
                 // Opdaterer produktinformationen på alle eksisterende produkter
                 foreach (var p in matchingProducts)
