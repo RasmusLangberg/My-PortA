@@ -406,23 +406,6 @@ namespace My_PortA.ViewModel
 
 
 
-        public async Task EditProduct()
-        {
-            var Product = SelectedItem;
-
-
-            if (SelectedItem != null)
-            {
-                await _repository.UpdateProduct(Product.ProductID, Product.SKU, Name, Price, Category, Size, Description, Material, COO, Colour);
-                await LoadProducts();
-            }
-           else
-           {
-                _message.ShowError("Du skal vælge et produkt fra listen der skal ændres");
-           }
-        }
-
-
 
         public void LoadEditingProduct()
         {
@@ -488,9 +471,8 @@ namespace My_PortA.ViewModel
                         Material = product.Material,
                         Colour = product.Colour,
                         Description = product.Description,
-
-
                         Quantity = group.Count()
+
                     });
                 }
             }
@@ -571,17 +553,7 @@ namespace My_PortA.ViewModel
                 // Opdaterer produktinformationen på alle eksisterende produkter
                 foreach (var p in matchingProducts)
                 {
-                    await _repository.UpdateProduct(
-                        p.ProductID,
-                        p.SKU,
-                        Name,
-                        Price,
-                        Category,
-                        Size,
-                        Description,
-                        Material,
-                        COO,
-                        Colour);
+                    await _repository.UpdateProduct(p.ProductID,p.SKU,Name,Price,Category,Size,Description,Material,COO,Colour);
                 }
 
                 // Sammenligner det nye antal med det nuværende antal
