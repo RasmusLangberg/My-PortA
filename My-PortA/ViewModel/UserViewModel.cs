@@ -8,18 +8,21 @@ namespace My_PortA.ViewModel;
 public class UserViewModel : NotifyPropertyChanged
 {
     
-    
+    //Interfaces
     private readonly IUserRepository _userRepository;
     private readonly IMessage _message;
 
+    public RelayCommand UpdateUserCommand { get; }
 
+
+    //lists
     public ObservableCollection<User> Users { get; } = new ObservableCollection<User>();
     
 
-    private User? _selectedUser;
 
-// Forbundet til tabellens SelectedItem via bindingen SelectedUser.
-    public User? SelectedUser
+    //Properties
+    private User? _selectedUser;
+    public User? SelectedUser      // Forbundet til tabellens SelectedItem via bindingen SelectedUser.
     {
         get { return _selectedUser; }
         set
@@ -29,10 +32,7 @@ public class UserViewModel : NotifyPropertyChanged
         }
     }
 
-    public RelayCommand UpdateUserCommand { get; }
-
     public event Action? UpdateSucceeded;
-
     private UserRole _selectedRole;
     public UserRole SelectedRole
     {
@@ -43,16 +43,25 @@ public class UserViewModel : NotifyPropertyChanged
             OnPropertyChanged(nameof(SelectedRole));
         }
     }
+
     private string _password = "";
     public string Password
     {
         get { return _password; }
         set
         {
+           if(value.Length > 100)
+            {
+                _message.ShowError("max 100 tegn Password");
+                return;
+            }
+            
+            
             _password = value;
             OnPropertyChanged(nameof(Password));
         }
     }
+
     private string _repeatPassword = "";
     public string RepeatPassword
     {
@@ -66,7 +75,6 @@ public class UserViewModel : NotifyPropertyChanged
 
 
 
-
     // Konstruktør
     // Modtager repository og beskedservice.
     public UserViewModel(IUserRepository userRepository, IMessage message)
@@ -74,10 +82,7 @@ public class UserViewModel : NotifyPropertyChanged
         _userRepository = userRepository;
         _message = message;
 
-        UpdateUserCommand = new RelayCommand(async (parameter) =>
-        {
-            bool opdateret = await UpdateUser(Password, RepeatPassword);
-        });
+        UpdateUserCommand = new RelayCommand(async (parameter) =>{ bool opdateret = await UpdateUser(Password, RepeatPassword);});
     }
 
 
@@ -109,15 +114,12 @@ public class UserViewModel : NotifyPropertyChanged
 
 
 
-
-
-
     // Opretter en ny bruger og sender oplysningerne til repository.
-    public async Task<bool> CreateUser(string username,string firstName,string lastName, UserRole role,string password,string repeatPassword)
+    public async Task<bool> CreateUser(string username, string firstName, string lastName, UserRole role, string password, string repeatPassword)
     {
-        
-        
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) ||string.IsNullOrWhiteSpace(password))
+
+
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(password))
         {
             _message.ShowError("Alle felter skal udfyldes.");
             return false;
@@ -128,6 +130,11 @@ public class UserViewModel : NotifyPropertyChanged
         {
             _message.ShowError("Adgangskoderne er ikke ens.");
             return false;
+        }
+
+        if (username.Length > 100 || firstName.Length > 100 || lastName.Length > 100)
+        {
+            _message.ShowError("max 100 tegn");
         }
 
 
@@ -215,7 +222,6 @@ public class UserViewModel : NotifyPropertyChanged
         {
             _message.ShowError("Vælg en bruger.");
             return;
-
         }
 
         SelectedUser.Username = username.Trim();
