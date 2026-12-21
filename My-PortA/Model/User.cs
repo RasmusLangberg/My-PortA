@@ -7,7 +7,7 @@ namespace My_PortA.Model;
 public class User
 {
     public int UserId { get; set; }
-    public string Username { get; set; }
+    public string Username { get; set; }                  //Brugerens unikke ID, loginoplysninger og personligeoplysninger og rolle
     public string FirstName { get; set; }
     public string LastName { get; set; }
     public UserRole Role { get; set; }
@@ -23,7 +23,7 @@ public class User
     { 
 
         if (string.IsNullOrWhiteSpace(username))
-            throw new ArgumentException("Brugernavn må ikke være tomt.");
+            throw new ArgumentException("Brugernavn må ikke være tomt.");               //Exceptions der sørger for at de nødvendige felter ikke er tomme
 
         if (string.IsNullOrWhiteSpace(firstName))
             throw new ArgumentException("Fornavn må ikke være tomt.");

@@ -44,9 +44,9 @@ namespace My_PortA.ViewModel
         //Lists
         private ObservableCollection<Product> _productsInCart;
 
-        public ObservableCollection<Product> ProductsFromProductViewModel { get; set; } 
+        public ObservableCollection<Product> ProductsFromProductViewModel { get; set; }  //alle individuelle lagerenheder fra productviewmodel
 
-        public ObservableCollection<Product> ProductsForSale { get; set; }
+        public ObservableCollection<Product> ProductsForSale { get; set; } //kun EN repræsentation af hver produktvariant(samme SKU vises ikke flere gange)
 
         
 
@@ -66,7 +66,7 @@ namespace My_PortA.ViewModel
         private DateTime _dateOfSale = DateTime.Now;
 
 
-
+        //beregner den samlede pris i kurven
         public decimal TotalPrice => ProductsInCart.Sum(p => p.Price);
 
 
@@ -109,6 +109,7 @@ namespace My_PortA.ViewModel
 
             ProductsForSale = new ObservableCollection<Product>();
 
+            //når lagerlisten ændres bliver produktoversigtens opbygget igen med EN vare per SKU
             ProductsFromProductViewModel.CollectionChanged += (sender, e) =>
             {
                 ProductsForSale.Clear();
@@ -153,14 +154,13 @@ namespace My_PortA.ViewModel
 
                 await _saleRepository.AddSaleToDatabase(_dateOfSale, TotalPrice); //tilføjer tidspunkt og fulde pris til databasen, så man kan så det op senere eller lave månedopgørelse -RL
 
-
                 foreach (var cartProduct in ProductsInCart) // Går igenem ProductsInCart én vare ad gangen og leder efter samme ProductID i lagerlisten, og sletter fra lageret -RL
                 {
                     var stockProduct = ProductsFromProductViewModel.FirstOrDefault(p => p.SKU == cartProduct.SKU);
 
                     if (stockProduct != null)
                     {
-                            
+                            //fjerner den solgte produkt fra lagerlisten og databasen
                         ProductsFromProductViewModel.Remove(stockProduct);
 
                        await _productRepository.DeleteProduct(stockProduct.ProductID);
@@ -178,6 +178,7 @@ namespace My_PortA.ViewModel
 
                 _message.ShowInfo("Salg gennemført");
 
+                //genopbygger produktoversigten så den afspejler den opdaterede lager
                 ProductsInCart.Clear();
 
             }
@@ -197,10 +198,12 @@ namespace My_PortA.ViewModel
 
                 if (product != null)
                 {
+                    //tller hvor mange produkter af den valgte SKU der er på lager og allerede i kurven
                     int availableStock = ProductsFromProductViewModel.Count(p => p.SKU == product.SKU);
 
                     int alreadyInCart = ProductsInCart.Count(p => p.SKU == product.SKU);
 
+                    //kontrollerer at brugeren kun kan tilføje et positivt tal
                     if (Quantity<=0)
                     {
                         
@@ -208,12 +211,13 @@ namespace My_PortA.ViewModel
                             return;
                         
                     }
+                    //forhindrer at der tilføjes flere produkter til kurven end der findes på lager
                     if (Quantity + alreadyInCart >availableStock)
                     {
                         _message.ShowError("Du kan ikke tilføje flere produkter, end der er på lager.");
                         return;
                     }
-
+                    //tilføjer det valgte antal produkter til kurven
                     for (int i = 0; i < Quantity; i++)
                     {
                         ProductsInCart.Add(product);

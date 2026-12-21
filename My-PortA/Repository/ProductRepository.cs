@@ -12,7 +12,9 @@ namespace My_PortA.Repository
 {
     public class ProductRepository : IProductRepository
     {
-        private SqlConnection CreateConnection()
+        //Productrepo håndterer comms mellem systemet og databasen for produkter
+        //Klassen implementerer IProductRepo og indeholder metoderne til CRUD operationerne
+        private SqlConnection CreateConnection()            //opretter og returnerer forbindelse til vores sql server database
         {
             return new SqlConnection(
                 "Server=tcp:gruppe6.database.windows.net,1433;" +
@@ -22,11 +24,11 @@ namespace My_PortA.Repository
                 "Connection Timeout=30;" +
                 "Authentication=\"Active Directory Default\";");
         }
-
+        //opretter nyt produkt i databasen
         public async Task CreateProduct(string SKU, string Name, decimal Price, string Catagory, string Size, string Description, string Material, string COO, int id, string Colour)
         {
             
-
+            //opretter databaseforbindelse og åbner den asynkront
 
             using var connection = CreateConnection();
             await connection.OpenAsync();
@@ -34,6 +36,9 @@ namespace My_PortA.Repository
             using var command = new SqlCommand("UspCreateProduct", connection);
 
             command.CommandType = System.Data.CommandType.StoredProcedure; // her defineres at det er en stored procedure den kan finde med det navn
+
+
+            //tilføjer produkt oplysninger som parametre til vores stored procedured
 
             command.Parameters.AddWithValue("SKU", SKU);
             command.Parameters.AddWithValue("@NewId", id);
@@ -50,6 +55,7 @@ namespace My_PortA.Repository
 
         }
 
+        //sletter et produkt fra databasen ud fra produkt id
         public async Task DeleteProduct(int id)
         {
             using var connection = CreateConnection();

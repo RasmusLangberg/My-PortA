@@ -31,7 +31,7 @@ public class UserViewModel : NotifyPropertyChanged
             OnPropertyChanged(nameof(SelectedUser));
         }
     }
-
+    //event som bruges af View til at reagere på om en bruger er blevet opdateret 
     public event Action? UpdateSucceeded;
     private UserRole _selectedRole;
     public UserRole SelectedRole
@@ -81,7 +81,7 @@ public class UserViewModel : NotifyPropertyChanged
     {
         _userRepository = userRepository;
         _message = message;
-
+        //kobler opdateringskommando til updateuser metoden
         UpdateUserCommand = new RelayCommand(async (parameter) =>{ bool opdateret = await UpdateUser(Password, RepeatPassword);});
     }
 
@@ -223,7 +223,7 @@ public class UserViewModel : NotifyPropertyChanged
             _message.ShowError("Vælg en bruger.");
             return;
         }
-
+        //opdaterer oplysninger direkte på den valgte bruger
         SelectedUser.Username = username.Trim();
         SelectedUser.FirstName = firstName.Trim();
         SelectedUser.LastName = lastName.Trim();
@@ -258,6 +258,7 @@ public class UserViewModel : NotifyPropertyChanged
 
         try
         {
+            //sætter den valgte rolle og adgangskode før brugeren bliver gemt i databasen
             SelectedUser.Role = SelectedRole;
             SelectedUser.SetPassword(password);
 

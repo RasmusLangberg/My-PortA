@@ -39,10 +39,11 @@ namespace My_PortA.View
         {
             if (DataContext is ProductViewModel viewModel)
             {
+                //resetter de valgte produkter, så der ikke ligger gamle valg tilbage efter tilbage knap er trykket
                 viewModel.SelectedOverviewProduct = null;
                 viewModel.SelectedProduct = null;
             }
-            NavigationService.GoBack();
+            NavigationService.GoBack(); //returnerer til forrige side
         }
     }
 }

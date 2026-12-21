@@ -249,7 +249,7 @@ namespace My_PortA.ViewModel
                 }
             }
         }
-
+        //bestemmer om produktformularen bliver brugt til oprettelse eller redigering
         private bool _isEditing;
 
         public bool IsEditing
@@ -262,7 +262,7 @@ namespace My_PortA.ViewModel
                 OnPropertyChanged(nameof(ButtonText));
             }
         }
-
+        //ændrer knappens tekst afhængigt af om brugeren opretter eller redigerer et produkt
         public string ButtonText
         {
             get
@@ -312,7 +312,7 @@ namespace My_PortA.ViewModel
                 _selectedItem = value; 
                 OnPropertyChanged($"{nameof(SelectedItem)}");
 
-                if (_selectedItem != null)  // Når man vælger en item fra listen, så fylder dem data ud for brugen i textboxene
+                if (_selectedItem != null)  // Når man vælger en item fra listen, så fylder den data ud for brugen i textboxene
                 {
                     Name = _selectedItem.Name;
                     Category = _selectedItem.Category;
@@ -374,10 +374,10 @@ namespace My_PortA.ViewModel
             var ProductCount = Quantity;
 
 
-
+            //Genererer et SKU, som identificerer produktvarianten
             var SKU = Product.GenerateSku(Name, Category);
             
-
+            //Opretter et seperat produktobjekt for hver fysisk enhed på lageret
             for (int i = 0; i < ProductCount; i++)
             {
 
@@ -424,9 +424,10 @@ namespace My_PortA.ViewModel
             }
 
             SelectedProduct = product;
-
+            //finder alle lagerenheder der tilhører samme produktvariant
             var matchingProducts = Products.Where(p => p.SKU == product.SKU).ToList();
 
+            //indlæser det nuværende antal enheder på lageret i formularen
             Quantity = matchingProducts.Count;
 
             Name = product.Name;
@@ -453,7 +454,7 @@ namespace My_PortA.ViewModel
                 {
                     Products.Add(product);
                 }
-
+                //grupperer produkterne efter SKU, så hvert produktvariant kun vises en gang i oversigten
                 var groupedProducts = products.GroupBy(p => new {p.SKU});
 
                 foreach (var group in groupedProducts)
@@ -471,8 +472,8 @@ namespace My_PortA.ViewModel
                         Material = product.Material,
                         Colour = product.Colour,
                         Description = product.Description,
-                        Quantity = group.Count()
-
+                        Quantity = group.Count() //<-- Beregner lagerbeholdningen ved at tælle antallet af produkter i gruppen
+                        
                     });
                 }
             }

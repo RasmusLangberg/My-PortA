@@ -18,11 +18,12 @@ namespace My_PortA.View
     /// Interaction logic for ProductPage.xaml
     /// </summary>
     /// 
+    //håndterer visning af produktoversigten
     public partial class ProductPage : Page
     {
-        private ProductViewModel _viewModel;
+        private ProductViewModel _viewModel; //gemmer en reference til productviewmodel
 
-        public ProductPage(ProductViewModel viewModel)
+        public ProductPage(ProductViewModel viewModel) //constructor modtager productviewmodel
         {
             InitializeComponent();
 
@@ -34,21 +35,22 @@ namespace My_PortA.View
         {
             ((MainWindow)Application.Current.MainWindow).VisHovedMenu();
         }
-
+        //Event handler for ændringer i søgefeltet
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
 
         }
-
+        //Event handler aktiveres når valg i Datagrid ændres
         private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
 
         }
 
-        private void EditProductClick(object sender, RoutedEventArgs e)
+        private void EditProductClick(object sender, RoutedEventArgs e) //håndterer brugerens valg om at redigere et produkt
         {
-              
-            if (_viewModel.SelectedOverviewProduct == null)
+            //tjekker om brugeren har valgt et produkt
+
+            if (_viewModel.SelectedOverviewProduct == null) 
             {
                 MessageBox.Show("Du skal vælge en vare.");
                 return;

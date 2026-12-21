@@ -39,7 +39,7 @@ namespace My_PortA.Model
 
         }
         
-        public Product(string sku, string name, string category, string coo, decimal price, string description, string colour, string material, string size, int id) // construcoter med id parameter til når vi opretter opjekterne i hukomelsen fra databasen
+        public Product(string sku, string name, string category, string coo, decimal price, string description, string colour, string material, string size, int id) // construcoter med id parameter til når vi opretter opjekterne i hukommelsen fra databasen
         {
             SKU = sku;
             Name = name;
