@@ -1,4 +1,5 @@
 ﻿using My_PortA.Model;
+using My_PortA.Services;
 using System.Windows.Input;
 
 namespace My_PortA.ViewModel
@@ -9,15 +10,28 @@ namespace My_PortA.ViewModel
         // Login klassen står for at kontrollere brugerens login.
         private readonly Login _login;
 
+        IMessage _msg;
+
         public Login LoginInstance => _login;
 
         // Gemmer indtastet brugernavn
-        private string _username = "";
 
+
+        private string _username = "";
         public string Username
         {
             get { return _username; }
-            set { _username = value; OnPropertyChanged(nameof(Username)); }
+            set 
+            {
+                if(value.Length > 100)
+                {
+                    _msg.ShowError("max 100 tegn på brugernavn");
+                    return;
+                }
+                
+                _username = value; 
+                OnPropertyChanged(nameof(Username)); 
+            }
         }
 
         private string _password = "";
@@ -26,7 +40,14 @@ namespace My_PortA.ViewModel
             get { return _password; }
             set
             {
-                _password = value; OnPropertyChanged(nameof(Password));
+                if (value.Length > 100)
+                {
+                    _msg.ShowError("max 100 tegn på password");
+                    return;
+                }
+                _password = value; 
+                OnPropertyChanged(nameof(Password));
+
             }
         }
 
@@ -50,9 +71,11 @@ namespace My_PortA.ViewModel
         
 
         // Constructor modtager Login klassen.
-        public LoginViewModel(Login login)
+        public LoginViewModel(Login login, IMessage msg)
         {
             _login = login;
+
+            _msg = msg;
 
             LoginCommand = new RelayCommand(async parameter => await LoginUser());
         }
