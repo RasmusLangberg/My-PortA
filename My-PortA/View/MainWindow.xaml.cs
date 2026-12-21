@@ -62,17 +62,7 @@ namespace My_PortA
         }
 
         //Skjuler hovedmneu og åbner brugeradministration i Mainframe
-        private void Brugeradministration_Click(object sender, RoutedEventArgs e)
-        {
-            if (!_login.IsCurrentUserAdmin())
-            {
-                _msg.ShowError("Du har ikke adgang til brugeradministration.");
-                return;
-            }
-            HomePageGrid.Visibility = Visibility.Collapsed;
-            MainFrame.Visibility = Visibility.Visible;
-            MainFrame.Navigate(new My_PortA.View.UserAdministrationPage(UserViewModel,_msg));
-        }
+
 
         private void Produktoversigt_Click(object sender, RoutedEventArgs e)
         {
@@ -114,10 +104,14 @@ namespace My_PortA
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
+            if (!_login.IsCurrentUserAdmin())
+            {
+                _msg.ShowError("Du har ikke adgang til brugeradministration.");
+                return;
+            }
             HomePageGrid.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
-
-            MainFrame.Navigate(new UserAdministrationPage(UserViewModel,_msg));
+            MainFrame.Navigate(new My_PortA.View.UserAdministrationPage(UserViewModel, _msg));
         }
     }
 }
