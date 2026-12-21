@@ -53,13 +53,13 @@
 
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center">
-                <Button Content="Opret bruger"
+                    <Button Content="Opret bruger"
                         Click="OpretBruger_Click"
-                        Width="150" Height="35" Margin="5" Foreground="White" Background="SteelBlue" />
-                <Button Content="Annuller"
+                        Width="150" Height="35" Margin="5"/>
+                    <Button Content="Annuller"
                         Click="Annuller_Click"
-                        Width="150" Height="35" Margin="5" Foreground="White" Background="SteelBlue" />
-            </StackPanel>
+                        Width="150" Height="35" Margin="5"/>
+                </StackPanel>
         </StackPanel>
     </Grid>
     </ScrollViewer>

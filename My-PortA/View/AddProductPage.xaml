@@ -90,7 +90,7 @@
         </StackPanel>
 
 
-            <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click" Foreground="White" Background="SteelBlue"  />
+            <Button Grid.Row="2" Content="🡨 Tilbage" Width="120" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Click="Tilbage_Click"   />
 
     </Grid>
 
